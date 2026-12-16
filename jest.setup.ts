@@ -61,3 +61,21 @@ jest.mock('react-native-pdf', () => {
   return { __esModule: true, default: MockPdf };
 });
 jest.mock('react-native-blob-util', () => ({}));
+
+// react-native-webview is native: a View that keeps its props (tests read the
+// injected script and call onMessage / onNavigationStateChange themselves).
+jest.mock('react-native-webview', () => {
+  const ReactActual = require('react');
+  const { View } = require('react-native');
+  const MockWebView = ReactActual.forwardRef(
+    (props: Record<string, unknown>, ref: unknown) => {
+      ReactActual.useImperativeHandle(ref, () => ({
+        goBack: jest.fn(),
+        reload: jest.fn(),
+      }));
+      return ReactActual.createElement(View, props);
+    },
+  );
+  return { __esModule: true, WebView: MockWebView, default: MockWebView };
+});
+

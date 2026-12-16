@@ -1,5 +1,9 @@
 import React, { useRef, useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import {
+  useNavigation,
+  useRoute,
+  type RouteProp,
+} from '@react-navigation/native';
 import {
   FlatList,
   Image,
@@ -43,7 +47,16 @@ export const SLIDES: Slide[] = [
   },
 ];
 
-/** First launch only: three intro slides, then Sign in. Skip ends it at any point. */
+/** Mirrors RootStackParamList['WelcomeTour'] (features don't import from app/). */
+type OnboardingRoute = RouteProp<
+  { WelcomeTour: { replay?: boolean } | undefined },
+  'WelcomeTour'
+>;
+
+/**
+ * Three intro slides, then Sign in (first launch). Skip ends it at any point.
+ * Replayed from Account, it ends by going back there.
+ */
 export function OnboardingScreen() {
   const styles = useStyles();
   const dispatch = useAppDispatch();
@@ -53,7 +66,11 @@ export function OnboardingScreen() {
   const [index, setIndex] = useState(0);
   const last = index === SLIDES.length - 1;
 
+  const replay = useRoute<OnboardingRoute>().params?.replay;
+
   const finish = () => {
+    // replayed from Account: just go back there
+    if (replay) return navigation.goBack();
     dispatch(onboardingFinished());
     navigation.reset({ index: 0, routes: [{ name: 'SignIn' }] });
   };
@@ -136,7 +153,7 @@ export function OnboardingScreen() {
           testID="onboarding.dots"
         />
         <Button
-          label={last ? 'Get started' : 'Next'}
+          label={last ? (replay ? 'Done' : 'Get started') : 'Next'}
           onPress={next}
           style={styles.button}
           testID="onboarding.next"

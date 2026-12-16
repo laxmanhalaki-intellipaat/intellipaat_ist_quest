@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ApiError, errorCode, getErrorMessage } from '@services/api';
 import { secureStorage } from '@services/storage/secureStorage';
+import { webSession } from '@services/webSession';
 import { createAppAsyncThunk } from '@store/createAppAsyncThunk';
 import type { AppDispatch, RootState } from '@store/types';
 import { logger } from '@utils/logger';
@@ -69,12 +70,12 @@ export const login = createLoginThunk(
   'auth/login',
   async ({ username, password }: LoginArgs, { dispatch, rejectWithValue }) => {
     try {
-      const session = await authApi.login(
-        username.trim().toLowerCase(),
-        password,
-      );
+      const name = username.trim().toLowerCase();
+      const session = await authApi.login(name, password);
       const access = await authApi.access(session);
       await startSession(dispatch, session, access);
+      // the in-app WebView's own website session (background, best effort)
+      if (access.status === 'active') webSession.create(name, password);
       return session.user;
     } catch (e) {
       return rejectWithValue(loginErrorMessage(e), { reason: failureOf(e) });
@@ -99,13 +100,16 @@ export const resetPassword = createPasswordThunk(
     { dispatch, rejectWithValue },
   ) => {
     try {
+      const name = args.login.trim().toLowerCase();
       const session = await authApi.resetPassword(
-        args.login.trim().toLowerCase(),
+        name,
         args.code.trim(),
         args.newPassword,
       );
       const access = await authApi.access(session);
       await startSession(dispatch, session, access);
+      if (access.status === 'active')
+        webSession.create(name, args.newPassword);
       return session.user;
     } catch (e) {
       return rejectWithValue({ code: errorCode(e), message: getErrorMessage(e) });

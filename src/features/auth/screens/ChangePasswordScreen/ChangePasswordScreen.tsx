@@ -7,6 +7,8 @@ import { View, type TextInputInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { z } from 'zod';
 import { ApiError, errorCode, getErrorMessage } from '@services/api';
+import { webSession } from '@services/webSession';
+import { useAppSelector } from '@store/hooks';
 import { makeStyles, sizes } from '@theme';
 import {
   Button,
@@ -48,6 +50,7 @@ type Form = z.infer<typeof schema>;
 export function ChangePasswordScreen() {
   const styles = useStyles();
   const navigation = useNavigation();
+  const email = useAppSelector(st => st.auth.user?.email ?? '');
   const insets = useSafeAreaInsets();
   const form = useForm<Form>({
     resolver: zodResolver(schema),
@@ -61,6 +64,8 @@ export function ChangePasswordScreen() {
     toast.hide();
     try {
       await authApi.changePassword(v.current, v.newPassword);
+      // the server ended the website session too: start a new one
+      if (email) webSession.create(email, v.newPassword);
       toast.success('Password changed. Other devices are signed out.');
       navigation.goBack();
     } catch (e) {

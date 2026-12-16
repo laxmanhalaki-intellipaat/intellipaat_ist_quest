@@ -1,14 +1,13 @@
 import React, { type ReactNode } from 'react';
 import {
-  KeyboardAvoidingView,
   Modal,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useKeyboardHeight } from '@hooks/useKeyboardHeight';
 import { makeStyles } from '@theme';
 import { CloseButton, Text } from '@ui';
 
@@ -38,6 +37,7 @@ export function CompeteSheet({
 }: Props) {
   const styles = useStyles();
   const insets = useSafeAreaInsets();
+  const keyboard = useKeyboardHeight();
 
   return (
     <Modal
@@ -48,9 +48,11 @@ export function CompeteSheet({
       statusBarTranslucent
       navigationBarTranslucent
     >
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={[styles.root, { paddingTop: insets.top + 24 }]}
+      <View
+        style={[
+          styles.root,
+          { paddingTop: insets.top + 24, paddingBottom: keyboard },
+        ]}
       >
         <Pressable
           style={[StyleSheet.absoluteFill, styles.backdrop]}
@@ -87,7 +89,7 @@ export function CompeteSheet({
             {open ? children : null}
           </ScrollView>
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </Modal>
   );
 }

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useNavigation } from '@react-navigation/native';
 import {
@@ -9,12 +9,13 @@ import {
   ExternalLink,
   Link2,
   PenLine,
+  Plus,
   ShieldCheck,
 } from 'lucide-react-native';
-import { RefreshControl, ScrollView, View } from 'react-native';
+import { RefreshControl, ScrollView, Switch, View } from 'react-native';
 import { useAsyncData } from '@hooks/useAsyncData';
+import { getErrorMessage } from '@services/api';
 import { openExternal } from '@services/links/openLink';
-import { openWebApp, passportWebUrl } from '@services/links/webApp';
 import { makeStyles, useTheme } from '@theme';
 import {
   Avatar,
@@ -29,6 +30,10 @@ import {
   useDevScroll,
 } from '@ui';
 import { progressApi } from '../../api/progress.api';
+import {
+  AchievementFormSheet,
+  ProfileEditSheet,
+} from '../../components/passportEdit';
 import { PButton, Tag, useProto } from '../../components/proto';
 import type {
   PassportProfile,
@@ -37,7 +42,7 @@ import type {
 } from '../../models/progress.types';
 
 const PRIVATE_TIP =
-  'Your Passport is private. Turn on the public page on the IST website to share a link.';
+  'Your Passport is private. Turn on "Public page" to share a link.';
 
 /** IST Passport (prototype `passport`, `.card.pp`): the verified record only, shareable by link. */
 export function PassportScreen() {
@@ -56,14 +61,45 @@ export function PassportScreen() {
     refreshing,
   } = useAsyncData(() => progressApi.passport());
 
+  const [editingProfile, setEditingProfile] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [switching, setSwitching] = useState(false);
+
+  // back from an achievement (sent, withdrawn, edited): show the new state
+  const firstFocus = useRef(true);
+  const refreshRef = useRef(refresh);
+  refreshRef.current = refresh;
+  useEffect(
+    () =>
+      navigation.addListener('focus', () => {
+        if (firstFocus.current) firstFocus.current = false;
+        else refreshRef.current();
+      }),
+    [navigation],
+  );
+
   const openAchievement = (achievementId: string) =>
     navigation.navigate('PassportAchievement', { achievementId });
 
-  const openWeb = () =>
-    openWebApp(passportWebUrl()).then(opened => {
-      if (!opened)
-        toast.error("Couldn't open the IST website", { placement: 'bottom' });
-    });
+  const setPublic = async (on: boolean) => {
+    const portfolio = pp?.edit.portfolio;
+    if (!portfolio || switching) return;
+    setSwitching(true);
+    try {
+      await progressApi.setPublic(on, portfolio);
+      toast.success(
+        on
+          ? 'Your Passport page is public'
+          : 'Your Passport is private again. Copies people already saved stay with them.',
+        { placement: 'bottom' },
+      );
+      await refresh();
+    } catch (e) {
+      toast.error(getErrorMessage(e), { placement: 'bottom' });
+    } finally {
+      setSwitching(false);
+    }
+  };
 
   const back = () =>
     navigation.canGoBack()
@@ -340,14 +376,42 @@ export function PassportScreen() {
             testID="passport.copy"
           />
           <PButton
-            label="Edit on web"
+            label="Edit profile"
             icon={PenLine}
-            disabled={!pp}
-            // Editing the profile and adding achievements stays on the web
-            onPress={openWeb}
+            disabled={!pp?.edit.profile}
+            onPress={() => setEditingProfile(true)}
             testID="passport.edit"
           />
+          <PButton
+            label="Add achievement"
+            icon={Plus}
+            variant="p"
+            disabled={!pp}
+            onPress={() => setAdding(true)}
+            testID="passport.add"
+          />
         </View>
+        {pp?.edit.portfolio ? (
+          <Card style={styles.publicRow} testID="passport.public">
+            <View style={p.sp}>
+              <Text variant="bodyStrong">Public page</Text>
+              <Text variant="caption" color="textSecondary">
+                {pp.shareUrl
+                  ? 'On: anyone with the link can see your verified record.'
+                  : 'Off: only you can see your Passport.'}
+              </Text>
+            </View>
+            <Switch
+              value={!!pp.shareUrl}
+              onValueChange={setPublic}
+              disabled={switching}
+              trackColor={{ true: colors.primary, false: colors.border }}
+              thumbColor={colors.surface}
+              accessibilityLabel="Public page"
+              testID="passport.public.switch"
+            />
+          </Card>
+        ) : null}
 
         {loading ? (
           <View style={styles.gap} testID="passport.loading">
@@ -463,6 +527,19 @@ export function PassportScreen() {
           </Card>
         )}
       </ScrollView>
+      {pp ? (
+        <ProfileEditSheet
+          open={editingProfile}
+          edit={pp.edit}
+          onClose={() => setEditingProfile(false)}
+          onSaved={refresh}
+        />
+      ) : null}
+      <AchievementFormSheet
+        open={adding}
+        onClose={() => setAdding(false)}
+        onSaved={id => openAchievement(id)}
+      />
     </Screen>
   );
 }
@@ -478,6 +555,7 @@ const useStyles = makeStyles(t => ({
   hd: { gap: 6 },
   gap: { gap: 18 },
   actions: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
+  publicRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   /** `.pp-id` (phone: 18 side padding) */
   id: {
     flexDirection: 'row',

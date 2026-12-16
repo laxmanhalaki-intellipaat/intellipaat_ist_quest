@@ -79,4 +79,34 @@ describe('MentorScreen', () => {
       threadId: first.id,
     });
   });
+
+  it('asks about a task: the message goes to that task', async () => {
+    const { store } = await renderWithProviders(<MentorScreen />);
+    await fireEvent.press(await screen.findByTestId('mentor.ask'));
+    await fireEvent.press(screen.getByTestId('mentor.compose.about.task'));
+    const tasks = store
+      .getState()
+      .mentor.data!.threads.filter(
+        t => t.type === 'task' && t.status !== 'done',
+      );
+    const target = tasks[tasks.length > 1 ? 1 : 0];
+    if (tasks.length > 1)
+      await fireEvent.press(
+        screen.getByTestId(`mentor.compose.task.${target.id}`),
+      );
+    const before = target.messages.length;
+    await fireEvent.changeText(
+      screen.getByTestId('mentor.compose.text'),
+      'Can I split this into two pull requests?',
+    );
+    await fireEvent.press(screen.getByTestId('mentor.compose.send'));
+    expect(await screen.findByTestId('mentor.compose.sent')).toBeTruthy();
+    const after = store
+      .getState()
+      .mentor.data!.threads.find(t => t.id === target.id)!;
+    expect(after.messages.length).toBeGreaterThan(before);
+    expect(after.messages[after.messages.length - 1].text).toBe(
+      'Can I split this into two pull requests?',
+    );
+  });
 });

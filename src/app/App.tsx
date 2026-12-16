@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { Platform, StatusBar } from 'react-native';
 import BootSplash from 'react-native-bootsplash';
 import { AppGate } from '@features/appStatus';
-import { setPreviewer } from '@services/links/openLink';
+import { setPageOpener, setPreviewer } from '@services/links/openLink';
 import { persistor, store } from '@store';
 import { useTheme } from '@theme';
 import { initApp } from './bootstrap/initApp';
@@ -21,6 +21,15 @@ setPreviewer(req => {
   if (!navigationRef.getRootState()?.routeNames.includes('DocumentViewer'))
     return false;
   navigationRef.navigate('DocumentViewer', req);
+  return true;
+});
+
+// IST web and LMS pages open in the in-app WebView (signed-in stack only).
+setPageOpener(req => {
+  if (!navigationRef.isReady()) return false;
+  if (!navigationRef.getRootState()?.routeNames.includes('WebPage'))
+    return false;
+  navigationRef.navigate('WebPage', req);
   return true;
 });
 

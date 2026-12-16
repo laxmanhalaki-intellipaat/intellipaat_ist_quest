@@ -16,6 +16,7 @@ jest.mock('@react-navigation/native', () => ({
     navigate: mockNavigate,
     goBack: mockGoBack,
     canGoBack: () => true,
+    addListener: () => () => undefined,
   }),
 }));
 
@@ -83,15 +84,12 @@ describe('PassportScreen', () => {
     });
   });
 
-  it('opens an achievement and edits on the web', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  it('opens an achievement', async () => {
     await renderWithProviders(<PassportScreen />);
     await fireEvent.press(await screen.findByTestId('passport.row.a4'));
     expect(mockNavigate).toHaveBeenCalledWith('PassportAchievement', {
       achievementId: '4',
     });
-    await fireEvent.press(screen.getByTestId('passport.edit'));
-    expect(open).toHaveBeenCalledWith(expect.stringMatching(/\/passport$/));
   });
 
   it('still shows the record when the profile and skills fail', async () => {
@@ -123,7 +121,7 @@ describe('PassportScreen', () => {
     );
   });
 
-  it('copies the public link and opens the Passport on the web', async () => {
+  it('copies the public link', async () => {
     jest.spyOn(coreApi, 'passportPortfolio').mockResolvedValueOnce({
       public_enabled: true,
       slug: 'test-student',
@@ -133,7 +131,6 @@ describe('PassportScreen', () => {
     });
     const spy = jest.spyOn(toast, 'success');
     const copy = jest.spyOn(Clipboard, 'setString');
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await renderWithProviders(<PassportScreen />);
     await screen.findByTestId('passport.card');
     await fireEvent.press(screen.getByTestId('passport.copy'));
@@ -141,8 +138,6 @@ describe('PassportScreen', () => {
       'https://ist.example/passport/test-student',
     );
     expect(spy).toHaveBeenCalledWith('Passport link copied', expect.anything());
-    await fireEvent.press(screen.getByTestId('passport.edit'));
-    expect(open).toHaveBeenCalledWith(expect.stringMatching(/\/passport$/));
   });
 
   it('goes back to Progress', async () => {

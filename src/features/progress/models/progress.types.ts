@@ -211,6 +211,8 @@ export type Passport = {
   profile: PassportProfile | null;
   /** GET /passport/me/skills (falls back to the verified skills of /passport/me) */
   skillChips: PassportSkillChips;
+  /** the values the edit forms start from */
+  edit: PassportEditState;
 };
 
 /** A labelled fact: "Roll number" · "P001". */
@@ -223,7 +225,7 @@ export type PassportLink = {
   url: string;
 };
 
-/** The student's profile on the Passport (edited on the web). */
+/** The student's profile on the Passport. */
 export type PassportProfile = {
   name: string;
   initials: string;
@@ -301,6 +303,63 @@ export type AchievementDetail = {
   evidence: Evidence[];
   reviews: { id: ID; decision: string; note: string | null; date: string | null }[];
   history: { revision: number; source: string; date: string }[];
-  /** the student can add or change it (or ask for a correction) on the web */
-  canChangeOnWeb: boolean;
+  /** draft or sent back: details and evidence can change */
+  canEdit: boolean;
+  /** a draft (or changes requested) that can be sent to IST */
+  canSubmit: boolean;
+  /** verified: ask IST to correct it */
+  canRequestCorrection: boolean;
+  /** sent back as expected_version on edit / submit */
+  version: number;
+  /** the values the edit form starts from */
+  form: AchievementForm;
+};
+
+/** The fields a student fills in for a Passport achievement (web: claim form). */
+export type AchievementForm = {
+  /** category code; only on new ones */
+  category: string;
+  title: string;
+  issuer: string;
+  /** YYYY-MM-DD or "" */
+  startDate: string;
+  endDate: string;
+  role: string;
+  /** participation, winner, … or "" */
+  outcome: string;
+  description: string;
+  contribution: string;
+  /** a proof link (new ones only; later links are added as evidence) */
+  link: string;
+};
+
+/** A category a student can add an achievement in. */
+export type AchievementCategory = { code: string; name: string };
+
+/** The editable Passport profile (PATCH /passport/me/profile). */
+export type PassportProfileForm = {
+  headline: string;
+  bio: string;
+  github: string;
+  linkedin: string;
+  website: string;
+  /** comma separated in the form */
+  interests: string;
+  /** self-reported skills, comma separated (PUT /passport/me/skills) */
+  skills: string;
+};
+
+/** What the edit forms need beyond what the Passport shows. */
+export type PassportEditState = {
+  /** null when /passport/me/profile couldn't load (editing is off) */
+  profile: (PassportProfileForm & { version: number; portfolio: string[] }) | null;
+  /** self-reported skills with the student's own level labels */
+  selfSkills: { name: string; levelLabel: string }[];
+  /** null when /passport/me/portfolio couldn't load */
+  portfolio: {
+    publicEnabled: boolean;
+    slug: string;
+    sections: string[];
+    version: number | undefined;
+  } | null;
 };

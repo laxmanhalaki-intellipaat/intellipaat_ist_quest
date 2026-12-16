@@ -170,7 +170,7 @@ export function toMentorOverview(
       firstName: m ? name.split(/\s+/)[0] : 'your mentor',
       initials: m ? initials(name) : '?',
       replyNote: m
-        ? `Your mentor · ${m.cohort}`
+        ? 'Your mentor · usually replies within 24 working hours'
         : 'A mentor is assigned when you join a program',
     },
     goal: { percent: 0, title: '', note: '', stages: [] },

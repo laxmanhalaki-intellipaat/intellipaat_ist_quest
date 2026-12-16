@@ -18,7 +18,7 @@ import {
   ContestRoomScreen,
   HackathonScreen,
 } from '@features/compete';
-import { DocumentViewerScreen } from '@features/documents';
+import { DocumentViewerScreen, WebPageScreen } from '@features/documents';
 import { ExerciseScreen } from '@features/learnPath';
 import { MentorScreen, MentorThreadScreen } from '@features/mentor';
 import { NotificationsScreen } from '@features/notifications';
@@ -106,8 +106,16 @@ export function RootNavigator() {
       <Stack.Screen name="Account" component={AccountScreen} />
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+      {/* own name: a screen named like one in the signed-out set keeps the
+          intro open after signing in */}
+      <Stack.Screen
+        name="WelcomeTour"
+        component={OnboardingScreen}
+        initialParams={{ replay: true }}
+      />
       <Stack.Screen name="Passport" component={PassportScreen} />
       <Stack.Screen name="DocumentViewer" component={DocumentViewerScreen} />
+      <Stack.Screen name="WebPage" component={WebPageScreen} />
     </Stack.Navigator>
   );
 }

@@ -75,8 +75,13 @@ import type {
   LpSubjectDto,
   PassportAchievementDetailDto,
   PassportCategoryDto,
+  PassportClaimBodyDto,
+  PassportEvidenceBodyDto,
   PassportEvidenceFileDto,
+  PassportPortfolioBodyDto,
+  PassportProfileBodyDto,
   PassportProfileDto,
+  PassportSelfSkillDto,
   PassportSkillsDto,
   QuestHackathonDetailDto,
   QuestHackathonRegistrationDto,
@@ -105,6 +110,8 @@ const put = async <T>(path: string, body: object) =>
   handleResponse(await apiClient.put<T>(path, body));
 const del = async <T>(path: string) =>
   handleResponse(await apiClient.delete<T>(path));
+const patch = async <T>(path: string, body: object) =>
+  handleResponse(await apiClient.patch<T>(path, body));
 
 /** Drops undefined values and turns booleans into 1 / 0 for query strings. */
 function query(params?: object): Record<string, string | number> | undefined {
@@ -191,6 +198,66 @@ export const coreApi = {
   /** GET /passport/evidence/{id}: an uploaded file as base64 */
   passportEvidenceFile: (evidenceId: number | string) =>
     get<PassportEvidenceFileDto>(`/passport/evidence/${id(evidenceId)}`),
+
+  // Passport writes (same routes and bodies as the web app's passport client)
+  /** PATCH /passport/me/profile: headline, bio, interests, links */
+  updatePassportProfile: (body: PassportProfileBodyDto) =>
+    patch<PassportProfileDto>('/passport/me/profile', body),
+  /** PUT /passport/me/skills { skills }: the self-reported list (replaces it) */
+  savePassportSkills: (skills: PassportSelfSkillDto[]) =>
+    put<PassportSkillsDto>('/passport/me/skills', { skills }),
+  /** PUT /passport/me/portfolio: public page on / off, slug, sections */
+  savePassportPortfolio: (body: PassportPortfolioBodyDto) =>
+    put<PassportPortfolioDto>('/passport/me/portfolio', body),
+  /** POST /passport/me/achievements: a new claim (a draft until submitted) */
+  createPassportAchievement: (body: PassportClaimBodyDto) =>
+    post<PassportAchievementDetailDto>('/passport/me/achievements', body),
+  /** PATCH /passport/me/achievements/{id} (with expected_version) */
+  updatePassportAchievement: (
+    achievementId: number | string,
+    body: PassportClaimBodyDto,
+  ) =>
+    patch<PassportAchievementDetailDto>(
+      `/passport/me/achievements/${id(achievementId)}`,
+      body,
+    ),
+  /** DELETE /passport/me/achievements/{id}: withdraw a draft */
+  withdrawPassportAchievement: (achievementId: number | string) =>
+    del<unknown>(`/passport/me/achievements/${id(achievementId)}`),
+  /** POST /passport/me/achievements/{id}/evidence: a link or a file (base64, max 3 MB) */
+  addPassportEvidence: (
+    achievementId: number | string,
+    body: PassportEvidenceBodyDto,
+  ) =>
+    post<PassportAchievementDetailDto | null>(
+      `/passport/me/achievements/${id(achievementId)}/evidence`,
+      body,
+    ),
+  /** DELETE /passport/me/achievements/{id}/evidence/{evidenceId} */
+  removePassportEvidence: (
+    achievementId: number | string,
+    evidenceId: number | string,
+  ) =>
+    del<PassportAchievementDetailDto | null>(
+      `/passport/me/achievements/${id(achievementId)}/evidence/${id(
+        evidenceId,
+      )}`,
+    ),
+  /** POST /passport/me/achievements/{id}/submit { expected_version, declaration } */
+  submitPassportAchievement: (
+    achievementId: number | string,
+    expectedVersion: number,
+  ) =>
+    post<PassportAchievementDetailDto | null>(
+      `/passport/me/achievements/${id(achievementId)}/submit`,
+      { expected_version: expectedVersion, declaration: true },
+    ),
+  /** POST /passport/me/achievements/{id}/correction { reason } (10+ characters) */
+  requestPassportCorrection: (achievementId: number | string, reason: string) =>
+    post<unknown>(
+      `/passport/me/achievements/${id(achievementId)}/correction`,
+      { reason },
+    ),
   /** GET /me/github: whether GitHub is set up and connected */
   github: () => get<GithubStatusDto>('/me/github'),
   /** POST /me/github/connect → { url } to open; GitHub returns to istquest://github */

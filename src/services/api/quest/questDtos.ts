@@ -1519,7 +1519,57 @@ export type PassportPortfolioDto = {
   public_url: string | null;
   published_at: IsoDate | null;
   sections: string[];
+  /** sent back as expected_version when saving */
+  version?: number;
+  available_sections?: string[];
 };
+
+// ── Passport writes (ist-core, same bodies as the web app's passport client) ──
+
+/** PATCH /passport/me/profile */
+export type PassportProfileBodyDto = {
+  headline: string;
+  bio: string;
+  interests: string[];
+  links: {
+    github: string;
+    linkedin: string;
+    website: string;
+    portfolio: string[];
+  };
+  expected_version: number;
+};
+
+/** PUT /passport/me/skills { skills } */
+export type PassportSelfSkillDto = { name: string; level_label: string };
+
+/** PUT /passport/me/portfolio */
+export type PassportPortfolioBodyDto = {
+  public_enabled: boolean;
+  slug: string;
+  sections: string[];
+  expected_version?: number;
+};
+
+/** POST /passport/me/achievements (with category) and PATCH …/{id} (with expected_version) */
+export type PassportClaimBodyDto = {
+  category?: string;
+  title: string;
+  issuer: string;
+  start_date: string | null;
+  end_date: string | null;
+  student_role: string;
+  description: string;
+  contribution: string;
+  outcome_type: string;
+  links?: string[];
+  expected_version?: number;
+};
+
+/** POST /passport/me/achievements/{id}/evidence */
+export type PassportEvidenceBodyDto =
+  | { kind: 'url'; url: string }
+  | { kind: 'file'; file_name: string; data_base64: string };
 
 /** GET /quest/appeals: one of my appeals (contest, assessment, integrity, …) */
 export type QuestAppealDto = {

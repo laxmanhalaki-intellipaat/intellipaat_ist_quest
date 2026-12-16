@@ -16,7 +16,8 @@ export type ButtonVariant =
   | 'danger'
   | 'outline'
   | 'primaryOutline'
-  | 'primarySoftOutline';
+  | 'primarySoftOutline'
+  | 'dangerOutline';
 /** sm 32 · action 36 (card actions: Download / Open link) · md 44 */
 export type ButtonSize = 'sm' | 'action' | 'md';
 
@@ -47,6 +48,7 @@ const TEXT_COLOR: Record<ButtonVariant, ColorToken> = {
   outline: 'textPrimary',
   primaryOutline: 'primary',
   primarySoftOutline: 'primary',
+  dangerOutline: 'danger',
 };
 
 export function Button({
@@ -160,6 +162,12 @@ const useStyles = makeStyles(t => ({
   primarySoftOutline: {
     borderWidth: 1,
     borderColor: t.colors.primaryBorder,
+    backgroundColor: t.colors.surface,
+  },
+  /** white, grey border, red text: "Back to IST LMS" */
+  dangerOutline: {
+    borderWidth: 1,
+    borderColor: t.colors.borderStrong,
     backgroundColor: t.colors.surface,
   },
   disabled: { opacity: 0.5 },

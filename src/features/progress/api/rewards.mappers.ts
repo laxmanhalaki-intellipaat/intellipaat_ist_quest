@@ -2,6 +2,7 @@ import type {
   PassportAchievementDto,
   QuestAppealDto,
   PassportMeDto,
+  PassportPortfolioDto,
   PassportProfileDto,
   PassportSkillsDto,
   RewardBadgesDto,
@@ -36,6 +37,7 @@ import type {
 } from '../models/progress.types';
 import {
   skillChipsFromMe,
+  toPassportEditState,
   toPassportProfile,
   toPassportSkillChips,
 } from './passport.mappers';
@@ -299,6 +301,7 @@ const OUTCOME: Record<string, string> = {
 };
 
 function achievementDate(a: PassportAchievementDto): string {
+  if (a.status === 'draft') return 'Draft';
   if (PENDING.has(a.status)) return 'Pending';
   const iso = a.verified_at ?? a.end_date ?? a.start_date;
   return iso ? toIst(iso).format('D MMM') : '';
@@ -308,7 +311,11 @@ export function toAchievementRow(a: PassportAchievementDto): PassportRow {
   const detail = [
     a.issuer,
     a.student_role,
-    PENDING.has(a.status) ? 'waiting for IST to check' : 'verified',
+    a.status === 'draft'
+      ? 'not sent to IST yet'
+      : PENDING.has(a.status)
+      ? 'waiting for IST to check'
+      : 'verified',
   ]
     .filter(Boolean)
     .join(' · ');
@@ -317,7 +324,7 @@ export function toAchievementRow(a: PassportAchievementDto): PassportRow {
     title: a.title,
     detail: detail || (OUTCOME[a.outcome_type ?? ''] ?? a.category.name),
     date: achievementDate(a),
-    pending: PENDING.has(a.status),
+    pending: PENDING.has(a.status) || a.status === 'draft',
     achievementId: String(a.id),
   };
 }
@@ -359,6 +366,9 @@ export function toPassport(
   extra: {
     profile?: PassportProfileDto | null;
     skills?: PassportSkillsDto | null;
+    portfolio?: PassportPortfolioDto | null;
+    /** my drafts (GET /passport/me/achievements?status=draft) */
+    drafts?: PassportAchievementDto[];
   } = {},
 ): Passport {
   const o = d.profile?.official;
@@ -379,12 +389,25 @@ export function toPassport(
     updated: synced ? toIst(synced).format('D MMM YYYY') : '',
     shareUrl: publicUrl,
     skills: toPassportSkills(d),
-    contributions: toAchievementRows(d),
+    contributions: [
+      ...toAchievementRows(d),
+      ...(extra.drafts ?? [])
+        .filter(a => a.status === 'draft')
+        .filter(
+          a => ![...d.recent, ...d.pending].some(b => b.id === a.id),
+        )
+        .map(toAchievementRow),
+    ],
     contests,
     profile: extra.profile ? toPassportProfile(extra.profile) : null,
     skillChips: extra.skills
       ? toPassportSkillChips(extra.skills)
       : skillChipsFromMe(d),
+    edit: toPassportEditState(
+      extra.profile ?? null,
+      extra.skills ?? null,
+      extra.portfolio ?? null,
+    ),
   };
 }
 

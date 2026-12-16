@@ -1,6 +1,11 @@
 import { sample } from './__samples__';
 import type {
   AttemptAnswerDto,
+  PassportAchievementDetailDto,
+  PassportEvidenceDto,
+  PassportPortfolioDto,
+  PassportProfileDto,
+  PassportSkillsDto,
   QuestAccessRequestDto,
   QuestAttemptPaperDto,
   QuestDiagnosticSuggestionDto,
@@ -70,6 +75,12 @@ let hackathon: QuestHackathonDetailDto | null = null;
 let lpDone = new Set<number>();
 /** changed by /auth/change-password and /auth/reset-password */
 let password = DEMO_PASSWORD;
+/** Passport after writes (profile, skills, public page, new or edited claims) */
+let ppProfile: PassportProfileDto | null = null;
+let ppSkills: PassportSkillsDto | null = null;
+let ppPortfolio: PassportPortfolioDto | null = null;
+let ppClaims: Record<string, PassportAchievementDetailDto> = {};
+let ppWithdrawn = new Set<string>();
 
 /** Jest: forget runs, submissions, drafts and used SSO tokens between tests. */
 export function resetQuestMock() {
@@ -79,6 +90,11 @@ export function resetQuestMock() {
   draftRevision = 1;
   usedSsoTokens = new Set();
   password = DEMO_PASSWORD;
+  ppProfile = null;
+  ppSkills = null;
+  ppPortfolio = null;
+  ppClaims = {};
+  ppWithdrawn = new Set();
   attempts = {};
   mentorThreads = {};
   mentorTasks = {};
@@ -390,6 +406,107 @@ function weakPassword(pw: string): string | null {
   return null;
 }
 
+// ── Passport helpers ────────────────────────────────────────────────────────
+
+const ppProfileNow = () => ppProfile ?? sample('passportProfile');
+const ppSkillsNow = () => ppSkills ?? sample('passportSkills');
+const ppPortfolioNow = (): PassportPortfolioDto =>
+  ppPortfolio ?? sample('portfolio');
+const ppConflict = () =>
+  wpError(
+    409,
+    'istc_version_conflict',
+    'This was changed somewhere else. Pull down to refresh, then try again.',
+  );
+
+function linkEvidence(eid: number, url: string, at: string): PassportEvidenceDto {
+  return {
+    id: eid,
+    kind: 'link',
+    label: null,
+    url,
+    file_name: null,
+    mime: null,
+    size_bytes: null,
+    scan_status: 'clean',
+    created_at: at,
+  };
+}
+
+const opt = (v: unknown) => {
+  const t = String(v ?? '').trim();
+  return t || null;
+};
+
+/** The editable claim fields of a POST / PATCH body. */
+function claimFields(b: Record<string, unknown>) {
+  return {
+    title: String(b.title ?? '').trim(),
+    issuer: opt(b.issuer),
+    start_date: opt(b.start_date),
+    end_date: opt(b.end_date),
+    student_role: opt(b.student_role),
+    description: opt(b.description),
+    contribution: opt(b.contribution),
+    outcome_type: opt(b.outcome_type),
+  };
+}
+
+function claimProblem(b: Record<string, unknown>): MockReply | null {
+  if (!String(b.title ?? '').trim())
+    return wpError(422, 'istc_title_required', 'Add a title.');
+  const date = /^\d{4}-\d{2}-\d{2}$/;
+  const start = opt(b.start_date);
+  const end = opt(b.end_date);
+  if ((start && !date.test(start)) || (end && !date.test(end)))
+    return wpError(422, 'istc_invalid_date', 'Use dates like 2026-12-16.');
+  if (start && end && end < start)
+    return wpError(422, 'istc_invalid_date', 'The end date is before the start date.');
+  const links = Array.isArray(b.links) ? (b.links as unknown[]) : [];
+  if (links.some(u => !/^https:\/\/\S+$/.test(String(u))))
+    return wpError(422, 'istc_invalid_url', 'Links must start with https://');
+  return null;
+}
+
+/** GET /passport/me/achievements/{id}: my new or edited claims, then the samples. */
+function claimDetail(aid: string): PassportAchievementDetailDto | null {
+  if (ppWithdrawn.has(aid)) return null;
+  if (ppClaims[aid]) return ppClaims[aid];
+  const base = sample('passportAchievement');
+  if (aid === String(base.id)) return base;
+  const item = sample('achievements').items.find(a => String(a.id) === aid);
+  if (!item) return null;
+  const files =
+    item.status === 'submitted'
+      ? [
+          {
+            id: 90,
+            kind: 'file',
+            label: 'Certificate',
+            url: null,
+            file_name: 'certificate.pdf',
+            mime: 'application/pdf',
+            size_bytes: 48213,
+            scan_status: 'clean',
+            created_at: item.created_at,
+          },
+        ]
+      : [];
+  return {
+    ...base,
+    ...item,
+    description: '',
+    details: {},
+    evidence: files,
+    history: [],
+    reviews: [],
+    can_edit: item.status === 'submitted',
+    can_submit: false,
+    // verified facts can't be edited, only corrected
+    can_request_correction: item.status === 'verified',
+  };
+}
+
 const routes: [string, RegExp, Handler][] = [
   // ist-core
   [
@@ -539,10 +656,28 @@ const routes: [string, RegExp, Handler][] = [
         : wpError(404, 'istc_not_found', 'Leaderboard not found.'),
   ],
   ['GET', /^\/rewards\/grants$/, () => [200, sample('grants')]],
-  ['GET', /^\/passport\/me$/, () => [200, sample('passport')]],
-  ['GET', /^\/passport\/me\/portfolio$/, () => [200, sample('portfolio')]],
-  ['GET', /^\/passport\/me\/profile$/, () => [200, sample('passportProfile')]],
-  ['GET', /^\/passport\/me\/skills$/, () => [200, sample('passportSkills')]],
+  [
+    'GET',
+    /^\/passport\/me$/,
+    () => {
+      const me = sample('passport');
+      const mine = Object.values(ppClaims).filter(c => c.status !== 'verified');
+      return [
+        200,
+        {
+          ...me,
+          pending: [...mine, ...me.pending],
+          portfolio: {
+            ...me.portfolio,
+            public_enabled: ppPortfolioNow().public_enabled,
+          },
+        },
+      ];
+    },
+  ],
+  ['GET', /^\/passport\/me\/portfolio$/, () => [200, ppPortfolioNow()]],
+  ['GET', /^\/passport\/me\/profile$/, () => [200, ppProfileNow()]],
+  ['GET', /^\/passport\/me\/skills$/, () => [200, ppSkillsNow()]],
   [
     'GET',
     /^\/passport\/categories$/,
@@ -552,43 +687,293 @@ const routes: [string, RegExp, Handler][] = [
     'GET',
     /^\/passport\/me\/achievements\/(\d+)$/,
     m => {
-      const base = sample('passportAchievement');
-      if (m[1] === String(base.id)) return [200, base];
-      const item = sample('achievements').items.find(
-        a => String(a.id) === m[1],
+      const a = claimDetail(m[1]);
+      return a
+        ? [200, a]
+        : wpError(404, 'istc_not_found', 'Achievement not found.');
+    },
+  ],
+  [
+    'PATCH',
+    /^\/passport\/me\/profile$/,
+    (_m, { body }) => {
+      const cur = ppProfileNow();
+      if (body.expected_version !== cur.version) return ppConflict();
+      const links = (body.links ?? {}) as Record<string, unknown>;
+      const urls = ['github', 'linkedin', 'website'].map(k =>
+        String(links[k] ?? '').trim(),
       );
-      if (!item)
-        return wpError(404, 'istc_not_found', 'Achievement not found.');
-      const files =
-        item.status === 'submitted'
-          ? [
-              {
-                id: 90,
-                kind: 'file',
-                label: 'Certificate',
-                url: null,
-                file_name: 'certificate.pdf',
-                mime: 'application/pdf',
-                size_bytes: 48213,
-                scan_status: 'clean',
-                created_at: item.created_at,
-              },
-            ]
-          : [];
-      return [
-        200,
-        {
-          ...base,
-          ...item,
-          description: '',
-          details: {},
-          evidence: files,
-          history: [],
-          reviews: [],
-          can_edit: item.status === 'submitted',
-          can_submit: false,
+      const portfolio = Array.isArray(links.portfolio)
+        ? (links.portfolio as unknown[]).map(u => String(u).trim()).filter(Boolean)
+        : [];
+      if ([...urls, ...portfolio].some(u => u && !/^https:\/\/\S+$/.test(u)))
+        return wpError(
+          422,
+          'istc_invalid_url',
+          'Links must start with https://',
+        );
+      const headline = String(body.headline ?? '').trim();
+      const bio = String(body.bio ?? '').trim();
+      if (headline.length > 140)
+        return wpError(422, 'istc_too_long', 'Keep the headline under 140 characters.');
+      const interests = Array.isArray(body.interests)
+        ? (body.interests as unknown[]).map(x => String(x).trim()).filter(Boolean)
+        : [];
+      ppProfile = {
+        ...cur,
+        headline: headline || null,
+        bio: bio || null,
+        interests,
+        links: {
+          github: urls[0],
+          linkedin: urls[1],
+          website: urls[2],
+          portfolio,
         },
-      ];
+        version: cur.version + 1,
+        updated_at: new Date().toISOString(),
+        completeness: Math.min(
+          100,
+          40 +
+            (headline ? 15 : 0) +
+            (bio ? 15 : 0) +
+            (interests.length ? 10 : 0) +
+            (urls.some(Boolean) ? 20 : 0),
+        ),
+      };
+      return [200, ppProfile];
+    },
+  ],
+  [
+    'PUT',
+    /^\/passport\/me\/skills$/,
+    (_m, { body }) => {
+      const list = Array.isArray(body.skills)
+        ? (body.skills as { name?: unknown; level_label?: unknown }[])
+        : [];
+      const cur = ppSkillsNow();
+      ppSkills = {
+        ...cur,
+        self_reported: list
+          .map(x => ({
+            name: String(x.name ?? '').trim(),
+            label: String(x.level_label ?? '').trim(),
+          }))
+          .filter(x => x.name)
+          .map(x => ({
+            skill_key: x.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+            name: x.name,
+            group: null,
+            framework_version: '',
+            level: 0,
+            level_label: x.label || null,
+            self_reported: true,
+            evidence_achievement_id: null,
+            assessed_at: null,
+          })),
+      };
+      return [200, ppSkills];
+    },
+  ],
+  [
+    'PUT',
+    /^\/passport\/me\/portfolio$/,
+    (_m, { body }) => {
+      const cur = ppPortfolioNow();
+      if (
+        body.expected_version !== undefined &&
+        body.expected_version !== cur.version
+      )
+        return ppConflict();
+      const on = !!body.public_enabled;
+      const slug = String(body.slug ?? '').trim() || cur.slug || 'test-student';
+      ppPortfolio = {
+        ...cur,
+        public_enabled: on,
+        slug,
+        sections: Array.isArray(body.sections)
+          ? (body.sections as string[])
+          : cur.sections,
+        public_url: on
+          ? `https://tlms.intellipaat.com/ist/p/${slug}`
+          : cur.public_url,
+        published_at: on ? new Date().toISOString() : cur.published_at,
+        version: (cur.version ?? 1) + 1,
+      };
+      return [200, ppPortfolio];
+    },
+  ],
+  [
+    'POST',
+    /^\/passport\/me\/achievements$/,
+    (_m, { body }) => {
+      const cat = sample('passportCategories').items.find(
+        c => c.code === body.category,
+      );
+      if (!cat || !cat.manual_allowed)
+        return wpError(422, 'istc_invalid_category', 'Choose a category.');
+      const bad = claimProblem(body);
+      if (bad) return bad;
+      const now = new Date().toISOString();
+      const newId = nextId++;
+      const links = Array.isArray(body.links) ? (body.links as string[]) : [];
+      const claim: PassportAchievementDetailDto = {
+        ...sample('passportAchievement'),
+        id: newId,
+        category: { id: cat.id, code: cat.code, name: cat.name, group: cat.group },
+        achievement_type: 'self_reported',
+        source_system: 'student',
+        source_label: 'You',
+        self_reported: true,
+        status: 'draft',
+        submitted_at: null,
+        verified_at: null,
+        created_at: now,
+        updated_at: now,
+        revision: 1,
+        version: 1,
+        details: {},
+        evidence: links.map((u, i) => linkEvidence(newId * 10 + i, u, now)),
+        history: [{ revision: 1, change_source: 'student', created_at: now, snapshot: {} }],
+        reviews: [],
+        corrections: [],
+        can_edit: true,
+        can_submit: true,
+        can_request_correction: false,
+        can_nominate: false,
+        ...claimFields(body),
+      };
+      ppClaims[String(newId)] = claim;
+      return [201, claim];
+    },
+  ],
+  [
+    'PATCH',
+    /^\/passport\/me\/achievements\/(\d+)$/,
+    (m, { body }) => {
+      const a = claimDetail(m[1]);
+      if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
+      if (!a.can_edit)
+        return wpError(409, 'istc_not_editable', 'This achievement can no longer be changed.');
+      if (body.expected_version !== a.version) return ppConflict();
+      const bad = claimProblem(body);
+      if (bad) return bad;
+      const next = {
+        ...a,
+        ...claimFields(body),
+        version: a.version + 1,
+        revision: a.revision + 1,
+        updated_at: new Date().toISOString(),
+      };
+      ppClaims[m[1]] = next;
+      return [200, next];
+    },
+  ],
+  [
+    'DELETE',
+    /^\/passport\/me\/achievements\/(\d+)$/,
+    m => {
+      const a = claimDetail(m[1]);
+      if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
+      if (a.status !== 'draft')
+        return wpError(409, 'istc_not_draft', 'Only drafts can be withdrawn.');
+      delete ppClaims[m[1]];
+      ppWithdrawn.add(m[1]);
+      return [200, { ok: true }];
+    },
+  ],
+  [
+    'POST',
+    /^\/passport\/me\/achievements\/(\d+)\/evidence$/,
+    (m, { body }) => {
+      const a = claimDetail(m[1]);
+      if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
+      if (!a.can_edit)
+        return wpError(409, 'istc_not_editable', 'This achievement can no longer be changed.');
+      const now = new Date().toISOString();
+      let ev: PassportEvidenceDto;
+      if (body.kind === 'url') {
+        const url = String(body.url ?? '').trim();
+        if (!/^https:\/\/\S+$/.test(url))
+          return wpError(422, 'istc_invalid_url', 'Links must start with https://');
+        ev = linkEvidence(nextId++, url, now);
+      } else if (body.kind === 'file') {
+        ev = {
+          id: nextId++,
+          kind: 'file',
+          label: null,
+          url: null,
+          file_name: String(body.file_name ?? 'file'),
+          mime: 'application/pdf',
+          size_bytes: Math.round((String(body.data_base64 ?? '').length * 3) / 4),
+          scan_status: 'pending',
+          created_at: now,
+        };
+      } else return wpError(422, 'istc_invalid_evidence', 'Add a link or a file.');
+      const next = { ...a, evidence: [...a.evidence, ev] };
+      ppClaims[m[1]] = next;
+      return [201, next];
+    },
+  ],
+  [
+    'DELETE',
+    /^\/passport\/me\/achievements\/(\d+)\/evidence\/(\d+)$/,
+    m => {
+      const a = claimDetail(m[1]);
+      if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
+      if (!a.can_edit)
+        return wpError(409, 'istc_not_editable', 'This achievement can no longer be changed.');
+      const next = {
+        ...a,
+        evidence: a.evidence.filter(e => String(e.id) !== m[2]),
+      };
+      ppClaims[m[1]] = next;
+      return [200, next];
+    },
+  ],
+  [
+    'POST',
+    /^\/passport\/me\/achievements\/(\d+)\/submit$/,
+    (m, { body }) => {
+      const a = claimDetail(m[1]);
+      if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
+      if (!a.can_submit)
+        return wpError(409, 'istc_not_submittable', 'This achievement was already sent.');
+      if (body.declaration !== true)
+        return wpError(422, 'istc_declaration_required', 'Confirm the declaration first.');
+      if (body.expected_version !== a.version) return ppConflict();
+      const now = new Date().toISOString();
+      const next = {
+        ...a,
+        status: 'submitted',
+        submitted_at: now,
+        version: a.version + 1,
+        can_edit: false,
+        can_submit: false,
+      };
+      ppClaims[m[1]] = next;
+      return [200, next];
+    },
+  ],
+  [
+    'POST',
+    /^\/passport\/me\/achievements\/(\d+)\/correction$/,
+    (m, { body }) => {
+      const a = claimDetail(m[1]);
+      if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
+      if (!a.can_request_correction)
+        return wpError(409, 'istc_no_correction', 'You can’t ask for a correction on this one.');
+      const reason = String(body.reason ?? '').trim();
+      if (reason.length < 10)
+        return wpError(422, 'istc_reason_short', 'Say what is wrong in at least 10 characters.');
+      ppClaims[m[1]] = {
+        ...a,
+        corrections: [
+          ...a.corrections,
+          { id: nextId++, status: 'open', reason, created_at: new Date().toISOString() },
+        ],
+      };
+      return [201, { ok: true }];
     },
   ],
   [
@@ -783,7 +1168,12 @@ const routes: [string, RegExp, Handler][] = [
       const all = sample('achievements');
       const status = query.get('status');
       const perPage = Number(query.get('per_page') ?? 20);
-      const items = all.items.filter(a => !status || a.status === status);
+      const items = [
+        ...Object.values(ppClaims).filter(
+          c => !all.items.some(a => a.id === c.id),
+        ),
+        ...all.items.map(a => ppClaims[String(a.id)] ?? a),
+      ].filter(a => !status || a.status === status);
       return [
         200,
         {

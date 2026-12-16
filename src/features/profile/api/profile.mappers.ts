@@ -32,13 +32,7 @@ export function toAccount(
   now: Dayjs = dayjs(),
 ): AccountSummary {
   return {
-    student: {
-      fullName: student.fullName,
-      initials: student.initials,
-      program: student.program,
-      campus: student.academic.campus,
-      rollNo: student.rollNo,
-    },
+    student: accountStudent(student),
     feeDue: dto.fee_due
       ? {
           amountLabel: formatCurrency(dto.fee_due.amount, dto.fee_due.currency),
@@ -191,15 +185,30 @@ export function toProfileFromMe(
 }
 
 /** Account menu from the profile. Fees, dues and tickets have no IST API: none shown. */
+/** The Account card's identity: name, programme · section · semester. */
+function accountStudent(student: StudentProfile): AccountSummary['student'] {
+  const known = (v: string) => (v && v !== '—' ? v : null);
+  const sem = known(student.semesterLabel)?.replace(/^semester\s*/i, 'Sem ');
+  const section = known(student.section);
+  return {
+    fullName: student.fullName,
+    initials: student.initials,
+    program: student.program,
+    campus: student.academic.campus,
+    rollNo: student.rollNo,
+    detail: [
+      known(student.program),
+      section ? `Section ${section.replace(/^section\s*/i, '')}` : null,
+      sem,
+    ]
+      .filter(Boolean)
+      .join(' · '),
+  };
+}
+
 export function toAccountFromProfile(student: StudentProfile): AccountSummary {
   return {
-    student: {
-      fullName: student.fullName,
-      initials: student.initials,
-      program: student.program,
-      campus: student.academic.campus,
-      rollNo: student.rollNo,
-    },
+    student: accountStudent(student),
     feeDue: null,
     duesCount: 0,
     passwordLabel: 'Keep your account secure',

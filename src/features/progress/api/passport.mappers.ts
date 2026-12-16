@@ -1,20 +1,29 @@
 import dayjs from 'dayjs';
 import type {
   PassportAchievementDetailDto,
+  PassportCategoryDto,
+  PassportClaimBodyDto,
   PassportEvidenceDto,
   PassportEvidenceFileDto,
   PassportMeDto,
+  PassportPortfolioDto,
+  PassportProfileBodyDto,
   PassportProfileDto,
+  PassportSelfSkillDto,
   PassportSkillsDto,
 } from '@services/api/quest';
 import { toIst } from '@services/api/quest';
 import type {
+  AchievementCategory,
   AchievementDetail,
+  AchievementForm,
   AchievementStatus,
   Evidence,
   Fact,
+  PassportEditState,
   PassportLink,
   PassportProfile,
+  PassportProfileForm,
   PassportSkillChips,
 } from '../models/progress.types';
 
@@ -145,12 +154,18 @@ const STATUS: Record<AchievementStatus, string> = {
   revoked: 'Revoked',
 };
 
-const OUTCOME: Record<string, string> = {
-  completion: 'Completed',
+/** outcome_type → label (web: the claim form's Outcome list) */
+export const OUTCOME: Record<string, string> = {
+  participation: 'Took part',
+  qualification: 'Qualified',
+  selection: 'Selected',
   finalist: 'Finalist',
   winner: 'Winner',
-  selection: 'Selected',
-  participation: 'Took part',
+  rank: 'Ranked',
+  award: 'Award',
+  completion: 'Completed',
+  publication: 'Published',
+  other: 'Other',
 };
 
 const CHANGE_SOURCE: Record<string, string> = {
@@ -299,10 +314,163 @@ export function toAchievementDetail(
         source: CHANGE_SOURCE[h.change_source] ?? humanize(h.change_source),
         date: toIst(h.created_at).format('D MMM YYYY'),
       })),
-    canChangeOnWeb: !!(d.can_edit || d.can_request_correction),
+    canEdit: !!d.can_edit,
+    canSubmit: !!d.can_submit,
+    canRequestCorrection: !!d.can_request_correction,
+    version: d.version,
+    form: {
+      category: d.category.code,
+      title: d.title,
+      issuer: d.issuer ?? '',
+      startDate: d.start_date?.slice(0, 10) ?? '',
+      endDate: d.end_date?.slice(0, 10) ?? '',
+      role: d.student_role ?? '',
+      outcome: d.outcome_type ?? '',
+      description: d.description ?? '',
+      contribution: d.contribution ?? '',
+      link: '',
+    },
   };
 }
 
 /** An evidence file → a data: URI the in-app viewer can show (PDF or image). */
 export const evidenceDataUri = (f: PassportEvidenceFileDto): string =>
   `data:${f.mime || 'application/octet-stream'};base64,${f.data_base64}`;
+
+// ── Editing ────────────────────────────────────────────────────────────────
+
+/**
+ * Categories the app can add in: the ones students may add by hand whose
+ * form has no extra section (startup, open source and award details are
+ * longer forms, still on the web).
+ */
+export const toAchievementCategories = (
+  items: PassportCategoryDto[],
+): AchievementCategory[] =>
+  items
+    .filter(c => c.manual_allowed && c.section === 'general')
+    .map(c => ({ code: c.code, name: c.name }));
+
+export const EMPTY_ACHIEVEMENT: AchievementForm = {
+  category: '',
+  title: '',
+  issuer: '',
+  startDate: '',
+  endDate: '',
+  role: '',
+  outcome: '',
+  description: '',
+  contribution: '',
+  link: '',
+};
+
+/** The form → POST /passport/me/achievements (new) or PATCH (with expected_version). */
+export function toClaimBody(
+  f: AchievementForm,
+  edit?: { version: number },
+): PassportClaimBodyDto {
+  const link = f.link.trim();
+  return {
+    ...(edit ? { expected_version: edit.version } : { category: f.category }),
+    title: f.title.trim(),
+    issuer: f.issuer.trim(),
+    start_date: f.startDate.trim() || null,
+    end_date: f.endDate.trim() || null,
+    student_role: f.role.trim(),
+    description: f.description.trim(),
+    contribution: f.contribution.trim(),
+    outcome_type: f.outcome,
+    ...(!edit && link ? { links: [link] } : {}),
+  };
+}
+
+const commaList = (s: string) =>
+  s
+    .split(',')
+    .map(x => x.trim())
+    .filter(Boolean);
+
+/** Profile, skills and portfolio → the values the edit forms start from. */
+export function toPassportEditState(
+  profile: PassportProfileDto | null,
+  skills: PassportSkillsDto | null,
+  portfolio: PassportPortfolioDto | null,
+): PassportEditState {
+  const self = (skills?.self_reported ?? []).map(s => ({
+    name: s.name,
+    levelLabel: s.level_label ?? '',
+  }));
+  const links = profile?.links;
+  return {
+    profile: profile
+      ? {
+          headline: profile.headline ?? '',
+          bio: profile.bio ?? '',
+          github: links?.github ?? '',
+          linkedin: links?.linkedin ?? '',
+          website: links?.website ?? '',
+          interests: (profile.interests ?? []).join(', '),
+          skills: self.map(s => s.name).join(', '),
+          version: profile.version,
+          portfolio: ((links?.portfolio ?? []) as ({ url: string } | string)[])
+            .map(p => (typeof p === 'string' ? p : p.url))
+            .filter(Boolean),
+        }
+      : null,
+    selfSkills: self,
+    portfolio: portfolio
+      ? {
+          publicEnabled: portfolio.public_enabled,
+          slug: portfolio.slug ?? '',
+          sections: portfolio.sections ?? [],
+          version: portfolio.version,
+        }
+      : null,
+  };
+}
+
+/** The profile form → PATCH /passport/me/profile (portfolio links kept as they are). */
+export function toProfileBody(
+  f: PassportProfileForm,
+  version: number,
+  portfolio: string[],
+): PassportProfileBodyDto {
+  return {
+    headline: f.headline.trim(),
+    bio: f.bio.trim(),
+    interests: commaList(f.interests),
+    links: {
+      github: f.github.trim(),
+      linkedin: f.linkedin.trim(),
+      website: f.website.trim(),
+      portfolio,
+    },
+    expected_version: version,
+  };
+}
+
+/** "Python, Git" → PUT /passport/me/skills, keeping the level labels of skills kept. */
+export function toSkillsBody(
+  text: string,
+  current: { name: string; levelLabel: string }[],
+): PassportSelfSkillDto[] {
+  return commaList(text)
+    .filter(
+      (n, i, all) =>
+        all.findIndex(m => m.toLowerCase() === n.toLowerCase()) === i,
+    )
+    .map(name => ({
+      name,
+      level_label:
+        current.find(c => c.name.toLowerCase() === name.toLowerCase())
+          ?.levelLabel ?? '',
+    }));
+}
+
+/** true when the skills text names a different list than the current one */
+export const skillsChanged = (
+  text: string,
+  current: { name: string }[],
+): boolean =>
+  commaList(text).join('\u0000').toLowerCase() !==
+  current.map(c => c.name).join('\u0000').toLowerCase();

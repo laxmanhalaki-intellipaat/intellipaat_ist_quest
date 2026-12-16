@@ -1,8 +1,16 @@
 import { Linking } from 'react-native';
-import { fileNameOf, openLink, previewKind, setPreviewer } from '../openLink';
+import {
+  fileNameOf,
+  isIstPage,
+  openLink,
+  previewKind,
+  setPageOpener,
+  setPreviewer,
+} from '../openLink';
 
 afterEach(() => {
   setPreviewer(null);
+  setPageOpener(null);
   jest.restoreAllMocks();
 });
 
@@ -57,5 +65,35 @@ describe('openLink', () => {
     setPreviewer(() => false);
     await openLink('https://x.in/c.pdf');
     expect(open).toHaveBeenCalledWith('https://x.in/c.pdf');
+  });
+
+  it('IST web and LMS pages → the in-app WebView; other sites → the browser', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    open.mockClear();
+    const pages: unknown[] = [];
+    setPageOpener(req => {
+      pages.push(req);
+      return true;
+    });
+    expect(isIstPage('https://web.test.local/ist/quest/problems/two-sum')).toBe(
+      true,
+    );
+    expect(isIstPage('https://lms.test.local/fees')).toBe(true);
+    expect(isIstPage('https://evil.test/ist')).toBe(false);
+    await openLink('https://web.test.local/ist/passport', { title: 'Passport' });
+    await openLink('https://lms.test.local/fees');
+    await openLink('https://github.com/x');
+    expect(pages).toEqual([
+      { url: 'https://web.test.local/ist/passport', title: 'Passport' },
+      { url: 'https://lms.test.local/fees', title: undefined },
+    ]);
+    expect(open.mock.calls).toEqual([['https://github.com/x']]);
+  });
+
+  it('IST pages fall back to the browser when signed out (no WebView)', async () => {
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+    setPageOpener(() => false);
+    await openLink('https://lms.test.local/fees');
+    expect(open).toHaveBeenCalledWith('https://lms.test.local/fees');
   });
 });

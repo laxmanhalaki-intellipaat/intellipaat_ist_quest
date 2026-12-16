@@ -37,6 +37,8 @@ export type CodeLabMode = 'practice' | 'quest' | 'contest';
 export type RootStackParamList = {
   /** First launch only: intro slides before Sign in */
   Onboarding: undefined;
+  /** the intro slides again, from Account (ends by going back) */
+  WelcomeTour: { replay?: boolean } | undefined;
   /** Logged out: LMS username / email + password */
   SignIn: undefined;
   /** Logged out: Sign in → "Forgot your password?" (emailed code + new password) */
@@ -71,6 +73,8 @@ export type RootStackParamList = {
   AssessmentAttempt: { assessmentId: string; diagnostic?: boolean };
   /** in-app PDF / image viewer (services/links/openLink) */
   DocumentViewer: { url: string; kind: 'pdf' | 'image'; title?: string };
+  /** an IST web / LMS page in the in-app WebView */
+  WebPage: { url: string; title?: string };
   /** one program (GSoC, ICPC, hackathon cohort): apply, stages, milestones, reports, reviews, PRs, interview */
   Program: { programId: string };
   /** one learning-path exercise: reading, video, PDF or quiz (code labs open on the web) */

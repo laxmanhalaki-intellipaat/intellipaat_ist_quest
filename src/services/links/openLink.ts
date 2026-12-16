@@ -1,4 +1,5 @@
 import { Linking } from 'react-native';
+import { env } from '@config/env';
 import { logger } from '@utils/logger';
 
 /** What the in-app viewer can show. Anything else opens in the browser. */
@@ -55,6 +56,26 @@ export function setPreviewer(fn: Previewer | null) {
   previewer = fn;
 }
 
+/** Shows an IST web page in the app; false when it can't (e.g. signed out). */
+type PageOpener = (req: { url: string; title?: string }) => boolean;
+let pageOpener: PageOpener | null = null;
+
+/** The app registers the in-app WebView here (it owns navigation). */
+export function setPageOpener(fn: PageOpener | null) {
+  pageOpener = fn;
+}
+
+const originOf = (url: string) =>
+  /^https?:\/\/[^/]+/i.exec(url)?.[0]?.toLowerCase() ?? null;
+
+/** IST's own sites (web app, LMS): their pages open in the in-app WebView. */
+export function isIstPage(url: string): boolean {
+  const o = originOf(url);
+  return (
+    !!o && (o === originOf(env.WEB_APP_URL) || o === originOf(env.LMS_URL))
+  );
+}
+
 /** Opens a link in the browser (or the app that handles it). */
 export async function openExternal(url: string): Promise<boolean> {
   try {
@@ -67,9 +88,9 @@ export async function openExternal(url: string): Promise<boolean> {
 }
 
 /**
- * The app's one rule for links: PDFs and images open in the in-app viewer;
- * everything else (web pages, other files) opens in the browser. Resolves
- * false when nothing could open it.
+ * The app's one rule for links: PDFs and images open in the in-app viewer,
+ * IST web and LMS pages in the in-app WebView; everything else (other sites,
+ * other files) opens in the browser. Resolves false when nothing could open it.
  */
 export async function openLink(
   url: string,
@@ -77,5 +98,7 @@ export async function openLink(
 ): Promise<boolean> {
   const kind = previewKind(url, opts.mime);
   if (kind && previewer?.({ url, kind, title: opts.title })) return true;
+  if (!kind && isIstPage(url) && pageOpener?.({ url, title: opts.title }))
+    return true;
   return openExternal(url);
 }

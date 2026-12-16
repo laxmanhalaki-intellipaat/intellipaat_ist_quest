@@ -132,7 +132,16 @@ describe('passport mappers', () => {
       history: [
         { revision: 1, source: 'Added automatically', date: '2 Dec 2026' },
       ],
-      canChangeOnWeb: true,
+      canEdit: false,
+      canSubmit: false,
+      canRequestCorrection: true,
+      version: expect.any(Number),
+      form: expect.objectContaining({
+        category: 'skill_level',
+        issuer: 'IST Quest',
+        endDate: '2026-12-02',
+        link: '',
+      }),
     });
   });
 
@@ -191,7 +200,13 @@ describe('passport mappers', () => {
       outcome: 'Selected',
       description: 'Ran weekly sessions.',
       facts: [{ label: 'Team size', value: '5' }],
-      canChangeOnWeb: true,
+      canEdit: true,
+      canRequestCorrection: false,
+      form: expect.objectContaining({
+        role: 'Technical lead',
+        outcome: 'selection',
+        description: 'Ran weekly sessions.',
+      }),
     });
     expect(a.evidence).toEqual([
       expect.objectContaining({

@@ -41,6 +41,8 @@ export const secureStorage = {
       return null;
     }
   },
+  /** false when "Keep me logged in" was off (tokens live in memory only). */
+  isPersisted: (): boolean => persistToDevice,
   async clearTokens(): Promise<void> {
     current = null;
     persistToDevice = true;

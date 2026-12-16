@@ -1,16 +1,28 @@
 import { coreApi, questApi } from '@services/api/quest';
 import type {
+  AchievementCategory,
   AchievementDetail,
+  AchievementForm,
   Appeal,
   Badge,
   BoardInfo,
   BoardPrivacy,
   Leaderboard,
   Passport,
+  PassportEditState,
+  PassportProfileForm,
   ProgressOverview,
   XpHistory,
 } from '../models/progress.types';
-import { evidenceDataUri, toAchievementDetail } from './passport.mappers';
+import {
+  evidenceDataUri,
+  skillsChanged,
+  toAchievementCategories,
+  toAchievementDetail,
+  toClaimBody,
+  toProfileBody,
+  toSkillsBody,
+} from './passport.mappers';
 import {
   toAchievements,
   toActivity,
@@ -123,23 +135,88 @@ export const progressApi = {
   },
   /** /passport/me with the profile, skills, public link and contest results. */
   passport: async (): Promise<Passport> => {
-    const [pp, portfolio, results, profile, skills] = await Promise.all([
-      coreApi.passport(),
-      coreApi.passportPortfolio().catch(() => null),
-      contestResults().catch(() => []),
-      coreApi.passportProfile().catch(() => null),
-      coreApi.passportSkills().catch(() => null),
-    ]);
+    const [pp, portfolio, results, profile, skills, drafts] =
+      await Promise.all([
+        coreApi.passport(),
+        coreApi.passportPortfolio().catch(() => null),
+        contestResults().catch(() => []),
+        coreApi.passportProfile().catch(() => null),
+        coreApi.passportSkills().catch(() => null),
+        coreApi
+          .passportAchievements({ status: 'draft', per_page: 20 })
+          .then(d => d.items)
+          .catch(() => []),
+      ]);
     return toPassport(
       pp,
       toContestRows(results),
       portfolio?.public_enabled ? portfolio.public_url : null,
-      { profile, skills },
+      { profile, skills, portfolio, drafts },
     );
   },
   /** GET /passport/me/achievements/{id}: details, evidence, reviews, history */
   achievement: async (id: string): Promise<AchievementDetail> =>
     toAchievementDetail(await coreApi.passportAchievement(id)),
+  // ── Editing (ist-core, same routes as the web app) ──────────────────────
+
+  /** Categories the app can add an achievement in. */
+  achievementCategories: async (): Promise<AchievementCategory[]> =>
+    toAchievementCategories((await coreApi.passportCategories()).items),
+  /** Profile (PATCH /passport/me/profile), then self-reported skills if they changed. */
+  saveProfile: async (
+    form: PassportProfileForm,
+    edit: PassportEditState,
+  ): Promise<void> => {
+    if (!edit.profile) throw new Error("Your profile couldn't load. Refresh and try again.");
+    await coreApi.updatePassportProfile(
+      toProfileBody(form, edit.profile.version, edit.profile.portfolio),
+    );
+    if (skillsChanged(form.skills, edit.selfSkills))
+      await coreApi.savePassportSkills(
+        toSkillsBody(form.skills, edit.selfSkills),
+      );
+  },
+  /** Public page on / off; returns the public link (null when private). */
+  setPublic: async (
+    on: boolean,
+    portfolio: NonNullable<PassportEditState['portfolio']>,
+  ): Promise<string | null> => {
+    const d = await coreApi.savePassportPortfolio({
+      public_enabled: on,
+      slug: portfolio.slug,
+      sections: portfolio.sections,
+      ...(portfolio.version !== undefined
+        ? { expected_version: portfolio.version }
+        : {}),
+    });
+    return d.public_enabled ? d.public_url : null;
+  },
+  /** A new achievement (a draft); returns its id. */
+  createAchievement: async (form: AchievementForm): Promise<string> =>
+    String((await coreApi.createPassportAchievement(toClaimBody(form))).id),
+  updateAchievement: async (
+    id: string,
+    form: AchievementForm,
+    version: number,
+  ): Promise<void> => {
+    await coreApi.updatePassportAchievement(id, toClaimBody(form, { version }));
+  },
+  addEvidenceLink: async (id: string, url: string): Promise<void> => {
+    await coreApi.addPassportEvidence(id, { kind: 'url', url: url.trim() });
+  },
+  removeEvidence: async (id: string, evidenceId: string): Promise<void> => {
+    await coreApi.removePassportEvidence(id, evidenceId);
+  },
+  /** Send to IST for checking (the student has ticked the declaration). */
+  submitAchievement: async (id: string, version: number): Promise<void> => {
+    await coreApi.submitPassportAchievement(id, version);
+  },
+  withdrawAchievement: async (id: string): Promise<void> => {
+    await coreApi.withdrawPassportAchievement(id);
+  },
+  requestCorrection: async (id: string, reason: string): Promise<void> => {
+    await coreApi.requestPassportCorrection(id, reason.trim());
+  },
   /** An uploaded evidence file as a data: URI for the in-app viewer. */
   evidenceFile: async (
     evidenceId: string,

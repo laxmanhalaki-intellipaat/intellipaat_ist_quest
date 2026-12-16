@@ -31,6 +31,7 @@ describe('profile mappers', () => {
       program: 'B.Tech CSE',
       campus: 'IST Chennai',
       rollNo: 'IST24CS017',
+      detail: 'B.Tech CSE · Section A · Sem 3',
     });
     expect(a.feeDue).toEqual({ amountLabel: '₹42,500', dueLabel: '15 Nov' });
     expect(a.passwordLabel).toBe('Last changed 3 months ago');

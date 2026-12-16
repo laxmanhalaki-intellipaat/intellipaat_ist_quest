@@ -11,17 +11,23 @@ import {
   ExternalLink,
   FileText,
   Link2,
+  MessageSquareWarning,
   PenLine,
+  Plus,
+  Send,
   ShieldCheck,
+  Trash2,
+  X,
 } from 'lucide-react-native';
 import { ActivityIndicator, View } from 'react-native';
 import { useAsyncData } from '@hooks/useAsyncData';
+import { getErrorMessage } from '@services/api';
 import { openLink, previewKind } from '@services/links/openLink';
-import { openWebApp, passportWebUrl } from '@services/links/webApp';
 import { makeStyles, useTheme } from '@theme';
 import {
   Button,
   Card,
+  ConfirmDialog,
   ErrorState,
   Screen,
   Skeleton,
@@ -30,6 +36,11 @@ import {
   toast,
 } from '@ui';
 import { progressApi } from '../../api/progress.api';
+import {
+  AchievementFormSheet,
+  InputSheet,
+  SubmitSheet,
+} from '../../components/passportEdit';
 import { PButton, Tag, useProto, type TagTone } from '../../components/proto';
 import type {
   AchievementDetail,
@@ -63,17 +74,44 @@ export function AchievementScreen() {
     useAsyncData(() => progressApi.achievement(achievementId), [achievementId]);
   const [opening, setOpening] = useState<string | null>(null);
   const [showHistory, setShowHistory] = useState(false);
+  type SheetName = 'edit' | 'link' | 'submit' | 'correction' | 'withdraw';
+  const [sheet, setSheet] = useState<SheetName | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [withdrawing, setWithdrawing] = useState(false);
+  const close = () => setSheet(null);
 
   const back = () =>
     navigation.canGoBack()
       ? navigation.goBack()
       : navigation.navigate('Passport');
 
-  const openWeb = () =>
-    openWebApp(passportWebUrl()).then(opened => {
-      if (!opened)
-        toast.error("Couldn't open the IST website", { placement: 'bottom' });
-    });
+  const removeEvidence = async (e: Evidence) => {
+    if (removing) return;
+    setRemoving(e.id);
+    try {
+      await progressApi.removeEvidence(achievementId, e.id);
+      toast.success('Proof removed', { placement: 'bottom' });
+      await refresh();
+    } catch (err) {
+      toast.error(getErrorMessage(err), { placement: 'bottom' });
+    } finally {
+      setRemoving(null);
+    }
+  };
+
+  const withdraw = async () => {
+    setWithdrawing(true);
+    try {
+      await progressApi.withdrawAchievement(achievementId);
+      toast.success('Draft withdrawn', { placement: 'bottom' });
+      close();
+      back();
+    } catch (err) {
+      toast.error(getErrorMessage(err), { placement: 'bottom' });
+    } finally {
+      setWithdrawing(false);
+    }
+  };
 
   const openEvidence = async (e: Evidence) => {
     if (e.kind === 'link' && e.url) {
@@ -112,7 +150,7 @@ export function AchievementScreen() {
       </View>
     ) : null;
 
-  const evidenceRow = (e: Evidence, i: number) => {
+  const evidenceRow = (e: Evidence, i: number, canRemove: boolean) => {
     const Icon = e.kind === 'record' ? ShieldCheck : e.kind === 'link' ? Link2 : FileText;
     const body = (
       <>
@@ -135,6 +173,21 @@ export function AchievementScreen() {
         ) : (
           <ExternalLink size={14} color={colors.secondary} />
         )}
+        {canRemove && e.kind !== 'record' ? (
+          removing === e.id ? (
+            <ActivityIndicator size="small" color={colors.danger} />
+          ) : (
+            <Touchable
+              onPress={() => removeEvidence(e)}
+              accessibilityRole="button"
+              accessibilityLabel={`Remove ${e.label}`}
+              hitSlop={10}
+              testID={`achievement.evidence.${e.id}.remove`}
+            >
+              <X size={16} color={colors.textSecondary} />
+            </Touchable>
+          )
+        ) : null}
       </>
     );
     return e.kind === 'record' ? (
@@ -249,11 +302,65 @@ export function AchievementScreen() {
           Evidence
         </Text>
         {a.evidence.length ? (
-          a.evidence.map(evidenceRow)
+          a.evidence.map((e, i) => evidenceRow(e, i, a.canEdit))
         ) : (
           <Text color="textSecondary">No evidence added.</Text>
         )}
+        {a.canEdit ? (
+          <PButton
+            label="Add a proof link"
+            icon={Plus}
+            small
+            onPress={() => setSheet('link')}
+            style={styles.addLink}
+            testID="achievement.addLink"
+          />
+        ) : null}
       </Card>
+
+      {a.canEdit || a.canSubmit || a.status === 'draft' || a.canRequestCorrection ? (
+        <Card testID="achievement.actions">
+          {a.canSubmit ? (
+            <Text color="textSecondary" style={styles.note}>
+              {a.status === 'draft'
+                ? 'This is a draft. Only you can see it until you send it to IST.'
+                : 'IST asked for changes. Fix them, then send it again.'}
+            </Text>
+          ) : null}
+          {a.status === 'verified' && a.canRequestCorrection ? (
+            <Text color="textSecondary" style={styles.note}>
+              Verified facts can't be edited. If something is wrong, ask IST to
+              correct it.
+            </Text>
+          ) : null}
+          <View style={styles.actions}>
+            {a.canEdit ? (
+              <PButton
+                label="Edit details"
+                icon={PenLine}
+                onPress={() => setSheet('edit')}
+                testID="achievement.edit"
+              />
+            ) : null}
+            {a.status === 'draft' ? (
+              <PButton
+                label="Withdraw draft"
+                icon={Trash2}
+                onPress={() => setSheet('withdraw')}
+                testID="achievement.withdraw"
+              />
+            ) : null}
+            {a.canRequestCorrection ? (
+              <PButton
+                label="Ask for a correction"
+                icon={MessageSquareWarning}
+                onPress={() => setSheet('correction')}
+                testID="achievement.correction"
+              />
+            ) : null}
+          </View>
+        </Card>
+      ) : null}
 
       {a.reviews.length ? (
         <Card testID="achievement.reviews">
@@ -346,13 +453,12 @@ export function AchievementScreen() {
         />
       }
       footer={
-        data?.canChangeOnWeb ? (
+        data?.canSubmit ? (
           <Button
-            label="Add or change on web"
-            icon={PenLine}
-            variant="outline"
-            onPress={openWeb}
-            testID="achievement.web"
+            label="Send to IST to check"
+            icon={Send}
+            onPress={() => setSheet('submit')}
+            testID="achievement.submit"
           />
         ) : undefined
       }
@@ -374,6 +480,84 @@ export function AchievementScreen() {
           content(data)
         )}
       </View>
+      {data ? (
+        <>
+          <AchievementFormSheet
+            open={sheet === 'edit'}
+            onClose={close}
+            editing={{ id: data.id, version: data.version, form: data.form }}
+            onSaved={() => refresh()}
+          />
+          <InputSheet
+            open={sheet === 'link'}
+            onClose={close}
+            title="Add a proof link"
+            intro="A certificate, result page or post that shows this achievement."
+            label="Link"
+            placeholder="https://…"
+            submitLabel="Add link"
+            inputProps={{
+              autoCapitalize: 'none',
+              autoCorrect: false,
+              keyboardType: 'url',
+            }}
+            validate={t =>
+              /^https:\/\/\S+$/.test(t)
+                ? null
+                : 'Use a full link starting with https://'
+            }
+            onSubmit={async t => {
+              await progressApi.addEvidenceLink(data.id, t);
+              toast.success('Link added', { placement: 'bottom' });
+              await refresh();
+            }}
+            testID="achievement.linkSheet"
+          />
+          <InputSheet
+            open={sheet === 'correction'}
+            onClose={close}
+            title="Ask for a correction"
+            intro="An IST administrator reads it and fixes the record if needed."
+            label="What is wrong?"
+            placeholder="e.g. The end date should be 23 Nov 2026"
+            submitLabel="Send request"
+            inputProps={{ multiline: true, maxLength: 1000 }}
+            validate={t =>
+              t.length >= 10 ? null : 'Write at least 10 characters'
+            }
+            onSubmit={async t => {
+              await progressApi.requestCorrection(data.id, t);
+              toast.success('Correction requested. IST will review it.', {
+                placement: 'bottom',
+              });
+              await refresh();
+            }}
+            testID="achievement.correctionSheet"
+          />
+          <SubmitSheet
+            open={sheet === 'submit'}
+            onClose={close}
+            noEvidence={!data.evidence.some(e => e.kind !== 'record')}
+            onSubmit={async () => {
+              await progressApi.submitAchievement(data.id, data.version);
+              toast.success('Sent to IST to check', { placement: 'bottom' });
+              await refresh();
+            }}
+          />
+          <ConfirmDialog
+            visible={sheet === 'withdraw'}
+            icon={Trash2}
+            tone="danger"
+            title="Withdraw this draft?"
+            message="It is deleted and can't be brought back."
+            confirmLabel="Withdraw"
+            onConfirm={withdraw}
+            onCancel={close}
+            loading={withdrawing}
+            testID="achievement.withdrawDialog"
+          />
+        </>
+      ) : null}
     </Screen>
   );
 }
@@ -399,4 +583,7 @@ const useStyles = makeStyles(() => ({
     paddingVertical: 10,
   },
   review: { gap: 4, paddingVertical: 10 },
+  addLink: { alignSelf: 'flex-start', marginTop: 10 },
+  note: { marginBottom: 12 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 }));
