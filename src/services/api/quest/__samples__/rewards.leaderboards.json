@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "key": "ist_xp_all_time",
+      "title": "IST XP leaderboard",
+      "description": "All XP earned on IST Quest: practice problems, Mini Quests, streaks and contests.",
+      "metric": "xp",
+      "period": "all_time",
+      "current_period_key": "all"
+    },
+    {
+      "id": 2,
+      "key": "pune_weekly_xp",
+      "title": "Pune campus: this week",
+      "description": "XP earned this week (Monday to Sunday, India time) by Pune students.",
+      "metric": "xp",
+      "period": "week",
+      "current_period_key": "2026-W51"
+    }
+  ]
+}

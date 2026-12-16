@@ -1,0 +1,50 @@
+{
+ "verified": [
+  {
+   "skill_key": "c_programming",
+   "name": "C Programming",
+   "group": "Programming",
+   "framework_version": "2026.1",
+   "level": 2,
+   "level_label": "Intermediate",
+   "self_reported": false,
+   "evidence_achievement_id": 2,
+   "assessed_at": "2026-12-02T10:30:00+00:00"
+  }
+ ],
+ "self_reported": [
+  {
+   "skill_key": "git-github",
+   "name": "Git & GitHub",
+   "group": null,
+   "framework_version": "",
+   "level": 0,
+   "level_label": "Intermediate",
+   "self_reported": true,
+   "evidence_achievement_id": null,
+   "assessed_at": null
+  },
+  {
+   "skill_key": "html-css",
+   "name": "HTML & CSS",
+   "group": null,
+   "framework_version": "",
+   "level": 0,
+   "level_label": "Intermediate",
+   "self_reported": true,
+   "evidence_achievement_id": null,
+   "assessed_at": null
+  },
+  {
+   "skill_key": "python",
+   "name": "Python",
+   "group": null,
+   "framework_version": "",
+   "level": 0,
+   "level_label": "Beginner",
+   "self_reported": true,
+   "evidence_achievement_id": null,
+   "assessed_at": null
+  }
+ ]
+}

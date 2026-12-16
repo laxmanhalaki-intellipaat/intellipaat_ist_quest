@@ -1,0 +1,278 @@
+{
+  "provisioned": true,
+  "profile": {
+    "official": {
+      "name": "Test Student",
+      "roll_number": "P001",
+      "programs": [
+        {
+          "key": "ist",
+          "label": "IST"
+        }
+      ],
+      "college": {
+        "id": 1,
+        "name": "Test Campus Pune"
+      },
+      "batch": "Test 2026-2030",
+      "semester": {
+        "id": 1,
+        "name": "Year 1"
+      },
+      "class": {
+        "id": 1,
+        "name": "CSE-A"
+      },
+      "enrollment_status": "active"
+    },
+    "headline": "First-year CSE student | Learning C and data structures",
+    "bio": "I am in my first year of Computer Science at Test Campus Pune. I practise on IST Quest most evenings, mainly arrays, strings and recursion, and I am building a small expense-tracker web app to learn HTML, CSS and JavaScript.",
+    "photo_url": null,
+    "links": {
+      "github": "https://github.com/teststudent-p001",
+      "linkedin": "https://www.linkedin.com/in/teststudent-p001",
+      "website": "",
+      "portfolio": []
+    },
+    "interests": ["Competitive programming", "Web development", "Open source"],
+    "lifecycle_status": "active",
+    "public_enabled": false,
+    "version": 2,
+    "last_synced_at": "2026-12-15T09:24:15+00:00",
+    "updated_at": "2026-12-04T06:30:38+00:00"
+  },
+  "completeness": 80,
+  "entitlement": "active",
+  "counts": {
+    "verified": 3,
+    "in_review": 1,
+    "changes_requested": 0,
+    "drafts": 0,
+    "rejected": 0,
+    "revoked": 0,
+    "verified_by_group": {
+      "academic": 1,
+      "technical": 2
+    }
+  },
+  "highlights": [],
+  "recent": [
+    {
+      "id": 4,
+      "student_id": 16,
+      "category": {
+        "id": 13,
+        "code": "leadership",
+        "name": "Leadership / club role",
+        "group": "leadership",
+        "section": "general",
+        "manual_allowed": true,
+        "secondary_review": false,
+        "secondary_review_mode": "none",
+        "default_visibility": "public_eligible"
+      },
+      "achievement_type": "leadership",
+      "source_system": "manual",
+      "source_label": "Student submission",
+      "self_reported": true,
+      "title": "Technical lead, CodeChef Campus Chapter",
+      "issuer": "CodeChef Campus Chapter, Test Campus Pune",
+      "start_date": "2026-10-05",
+      "end_date": null,
+      "student_role": "Technical lead",
+      "outcome_type": "selection",
+      "status": "submitted",
+      "revision": 1,
+      "version": 2,
+      "visibility": "public_eligible",
+      "semester_id": 1,
+      "possible_duplicate_of": null,
+      "submitted_at": "2026-12-12T16:20:00+00:00",
+      "verified_at": null,
+      "revoked_at": null,
+      "created_at": "2026-12-12T16:05:00+00:00",
+      "updated_at": "2026-12-12T16:20:00+00:00"
+    },
+    {
+      "id": 2,
+      "student_id": 16,
+      "category": {
+        "id": 3,
+        "code": "skill_level",
+        "name": "Skill level",
+        "group": "technical",
+        "section": "skill",
+        "manual_allowed": false,
+        "secondary_review": false,
+        "secondary_review_mode": "none",
+        "default_visibility": "public_eligible"
+      },
+      "achievement_type": "skill_level",
+      "source_system": "quest",
+      "source_label": "IST Quest",
+      "self_reported": false,
+      "title": "C Programming: level 2",
+      "issuer": "IST Quest",
+      "start_date": null,
+      "end_date": "2026-12-02",
+      "student_role": null,
+      "outcome_type": "completion",
+      "status": "verified",
+      "revision": 1,
+      "version": 1,
+      "visibility": "public_eligible",
+      "semester_id": 1,
+      "possible_duplicate_of": null,
+      "submitted_at": null,
+      "verified_at": "2026-12-02T10:30:00+00:00",
+      "revoked_at": null,
+      "created_at": "2026-12-02T10:30:04+00:00",
+      "updated_at": "2026-12-02T10:30:04+00:00"
+    },
+    {
+      "id": 3,
+      "student_id": 16,
+      "category": {
+        "id": 5,
+        "code": "hackathon",
+        "name": "Hackathon",
+        "group": "technical",
+        "section": "general",
+        "manual_allowed": true,
+        "secondary_review": true,
+        "secondary_review_mode": "high_impact",
+        "default_visibility": "public_eligible"
+      },
+      "achievement_type": "hackathon",
+      "source_system": "manual",
+      "source_label": "Student submission",
+      "self_reported": false,
+      "title": "Smart India Hackathon 2026 internal round: finalist",
+      "issuer": "Test Campus Pune Innovation Cell",
+      "start_date": "2026-11-22",
+      "end_date": "2026-11-23",
+      "student_role": "Frontend developer",
+      "outcome_type": "finalist",
+      "status": "verified",
+      "revision": 1,
+      "version": 4,
+      "visibility": "public_eligible",
+      "semester_id": 1,
+      "possible_duplicate_of": null,
+      "submitted_at": "2026-11-28T14:00:00+00:00",
+      "verified_at": "2026-12-01T09:00:00+00:00",
+      "revoked_at": null,
+      "created_at": "2026-11-28T13:40:00+00:00",
+      "updated_at": "2026-12-01T09:00:00+00:00"
+    },
+    {
+      "id": 1,
+      "student_id": 16,
+      "category": {
+        "id": 1,
+        "code": "certification",
+        "name": "Certification",
+        "group": "academic",
+        "section": "general",
+        "manual_allowed": true,
+        "secondary_review": false,
+        "secondary_review_mode": "none",
+        "default_visibility": "public_eligible"
+      },
+      "achievement_type": "certification",
+      "source_system": "lms",
+      "source_label": "LMS",
+      "self_reported": false,
+      "title": "Programming in C: Course Certificate",
+      "issuer": "Intellipaat",
+      "start_date": null,
+      "end_date": "2026-11-19",
+      "student_role": null,
+      "outcome_type": "completion",
+      "status": "verified",
+      "revision": 1,
+      "version": 1,
+      "visibility": "public_eligible",
+      "semester_id": 1,
+      "possible_duplicate_of": null,
+      "submitted_at": null,
+      "verified_at": "2026-11-19T06:00:00+00:00",
+      "revoked_at": null,
+      "created_at": "2026-11-19T06:00:05+00:00",
+      "updated_at": "2026-11-19T06:00:05+00:00"
+    }
+  ],
+  "pending": [
+    {
+      "id": 4,
+      "student_id": 16,
+      "category": {
+        "id": 13,
+        "code": "leadership",
+        "name": "Leadership / club role",
+        "group": "leadership",
+        "section": "general",
+        "manual_allowed": true,
+        "secondary_review": false,
+        "secondary_review_mode": "none",
+        "default_visibility": "public_eligible"
+      },
+      "achievement_type": "leadership",
+      "source_system": "manual",
+      "source_label": "Student submission",
+      "self_reported": true,
+      "title": "Technical lead, CodeChef Campus Chapter",
+      "issuer": "CodeChef Campus Chapter, Test Campus Pune",
+      "start_date": "2026-10-05",
+      "end_date": null,
+      "student_role": "Technical lead",
+      "outcome_type": "selection",
+      "status": "submitted",
+      "revision": 1,
+      "version": 2,
+      "visibility": "public_eligible",
+      "semester_id": 1,
+      "possible_duplicate_of": null,
+      "submitted_at": "2026-12-12T16:20:00+00:00",
+      "verified_at": null,
+      "revoked_at": null,
+      "created_at": "2026-12-12T16:05:00+00:00",
+      "updated_at": "2026-12-12T16:20:00+00:00"
+    }
+  ],
+  "skills": {
+    "verified": [
+      {
+        "skill_key": "c_programming",
+        "name": "C Programming",
+        "group": "Programming",
+        "framework_version": "2026.1",
+        "level": 2,
+        "level_label": "Intermediate",
+        "self_reported": false,
+        "evidence_achievement_id": 2,
+        "assessed_at": "2026-12-02T10:30:00+00:00"
+      }
+    ],
+    "self_reported_count": 3,
+    "verified_count": 1
+  },
+  "sections": {
+    "startups": 0,
+    "open_source": {
+      "submitted": 0,
+      "merged": 0,
+      "open": 0,
+      "closed_unmerged": 0,
+      "repos": 0,
+      "orgs": 0
+    },
+    "outstanding": 0
+  },
+  "portfolio": {
+    "public_enabled": false,
+    "active_links": 0
+  },
+  "export_enabled": false,
+  "last_synced_at": "2026-12-15T09:24:15+00:00"
+}

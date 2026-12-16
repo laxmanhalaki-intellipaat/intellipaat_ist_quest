@@ -1,0 +1,117 @@
+{
+  "user": {
+    "id": 16,
+    "display_name": "Test Student",
+    "first_name": "Test",
+    "last_name": "",
+    "email": "teststudent@example.test",
+    "avatar_url": "https://secure.gravatar.com/avatar/0701382567c98f488f6dc70bf38b4824c689b63fb649ad67206ced3a88e0afca?s=96&d=mm&r=g",
+    "roles": ["subscriber"]
+  },
+  "status": "active",
+  "student": {
+    "roll_number": "P001",
+    "programs": ["ist"],
+    "college": {
+      "id": 1,
+      "name": "Test Campus Pune"
+    },
+    "batch": {
+      "id": 1,
+      "title": "Test 2026-2030"
+    },
+    "semester": {
+      "id": 1,
+      "name": "Year 1"
+    },
+    "class": {
+      "id": 1,
+      "name": "CSE-A"
+    },
+    "subjects": [
+      {
+        "id": 2,
+        "title": "Data Structures",
+        "class_id": 1,
+        "course_id": null
+      },
+      {
+        "id": 1,
+        "title": "Programming in C",
+        "class_id": 1,
+        "course_id": null
+      }
+    ]
+  },
+  "programs": ["ist"],
+  "is_staff": false,
+  "roles": [],
+  "capabilities": [],
+  "apps": [
+    {
+      "key": "buildearn",
+      "title": "Build & Earn",
+      "summary": "BUILD and RUN seasons: join, team up, deliver projects and track your milestones.",
+      "path": "/seasons",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "run",
+      "title": "RUN Business Lab",
+      "summary": "Business simulations, challenges, discovery, sales pipeline and weekly mentor reviews.",
+      "path": "/run",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "creator",
+      "title": "Creator Studio",
+      "summary": "Create, publish on your own channels, get reviewed and grow as a creator.",
+      "path": "/creator",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "hardware",
+      "title": "Hardware Innovation",
+      "summary": "Labs, equipment, prototypes and mentoring for hardware projects (Startup Studio).",
+      "path": "/hardware",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "passport",
+      "title": "Passport",
+      "summary": "Your verified achievements, skills and portfolio.",
+      "path": "/passport",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "quest",
+      "title": "IST Quest",
+      "summary": "Practice coding, take part in contests and ICPC training, keep your streak.",
+      "path": "/quest",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "rewards",
+      "title": "XP & badges",
+      "summary": "Your XP, badges and leaderboards.",
+      "path": "/rewards",
+      "audience": "student",
+      "status": "live"
+    },
+    {
+      "key": "startup",
+      "title": "Startup Studio",
+      "summary": "Launchpad applications, your startup workspace, maturity levels, mentorship and incubation resources.",
+      "path": "/startup",
+      "audience": "student",
+      "status": "live"
+    }
+  ],
+  "unread_notifications": 3
+}

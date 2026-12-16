@@ -1,0 +1,60 @@
+{
+  "title": "PRAC-01 Practice: For you",
+  "description": "Suggested problems with reasons and the 'Pick up where you stopped' list.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "Three cards show reasons 'Task from Neha, your mentor', \"Counts for today's quest\" and 'Next step for Python L3', each with a 'Solve problem' button",
+      "type": "assert"
+    },
+    {
+      "title": "The first card shows 'Hostel Room Allocation', 'Medium · DSA L2 · Greedy', '~25 min' and 'Due Wednesday'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "A card 'Pick up where you stopped' lists 'Campus Shuttle Pairs' and 'Metro Card Recharge Log', each with a '~' status circle and a bookmark button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Metro Card Recharge Log'",
+      "type": "act"
+    },
+    {
+      "title": "Code Lab opens with the title 'Metro Card Recharge Log'",
+      "type": "assert"
+    }
+  ]
+}

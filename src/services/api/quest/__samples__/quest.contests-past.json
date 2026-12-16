@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "slug": "weekly-contest-1",
+      "title": "Weekly Contest #1",
+      "description": "Two problems, 90 minutes, ICPC scoring. Good luck!",
+      "rules_text": "Individual contest. ICPC scoring: problems solved first, then penalty time (20 minutes per wrong attempt before the accepted one). Do not share code during the contest.",
+      "contest_kind": "weekly",
+      "participation": "individual",
+      "team_min": 1,
+      "team_max": 3,
+      "scoring": "icpc",
+      "penalty_minutes": 20,
+      "tie_rule": "penalty",
+      "counted_verdicts": [
+        "wrong_answer",
+        "time_limit",
+        "memory_limit",
+        "runtime_error",
+        "output_limit",
+        "partial"
+      ],
+      "registration_opens_at": "2026-11-30T04:30:00+00:00",
+      "registration_closes_at": "2026-12-07T13:30:00+00:00",
+      "starts_at": "2026-12-07T13:30:00+00:00",
+      "ends_at": "2026-12-07T15:00:00+00:00",
+      "freeze_at": null,
+      "capacity": null,
+      "allow_waitlist": false,
+      "allowed_runtimes": null,
+      "upsolve_enabled": true,
+      "status": "final",
+      "phase": "final",
+      "college_id": null,
+      "registered_count": 4,
+      "revision": 3,
+      "server_time": "2026-12-14T10:25:26+00:00",
+      "registration": {
+        "status": "registered",
+        "participant_key": "u:16",
+        "team_id": null,
+        "ends_at": "2026-12-07T15:00:00+00:00",
+        "registered_at": "2026-12-03T10:00:00+00:00"
+      },
+      "can_register": false
+    }
+  ],
+  "server_time": "2026-12-14T10:25:26+00:00"
+}

@@ -1,0 +1,121 @@
+{
+  "state": "final",
+  "frozen": false,
+  "phase": "final",
+  "rows": [
+    {
+      "rank": 1,
+      "participant_key": "u:17",
+      "name": "Asha Pune",
+      "team_id": null,
+      "user_id": 17,
+      "solved": 2,
+      "penalty": 79,
+      "score": 2,
+      "problems": [
+        {
+          "label": "A",
+          "solved": true,
+          "attempts": 0,
+          "minute": 12,
+          "pending": 0,
+          "points": 100
+        },
+        {
+          "label": "B",
+          "solved": true,
+          "attempts": 1,
+          "minute": 47,
+          "pending": 0,
+          "points": 100
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "participant_key": "u:16",
+      "name": "Test Student",
+      "team_id": null,
+      "user_id": 16,
+      "solved": 2,
+      "penalty": 109,
+      "score": 2,
+      "problems": [
+        {
+          "label": "A",
+          "solved": true,
+          "attempts": 1,
+          "minute": 18,
+          "pending": 0,
+          "points": 100
+        },
+        {
+          "label": "B",
+          "solved": true,
+          "attempts": 0,
+          "minute": 71,
+          "pending": 0,
+          "points": 100
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "participant_key": "u:18",
+      "name": "Ravi Pune",
+      "team_id": null,
+      "user_id": 18,
+      "solved": 1,
+      "penalty": 25,
+      "score": 1,
+      "problems": [
+        {
+          "label": "A",
+          "solved": true,
+          "attempts": 0,
+          "minute": 25,
+          "pending": 0,
+          "points": 100
+        },
+        {
+          "label": "B",
+          "solved": false,
+          "attempts": 2,
+          "minute": null,
+          "pending": 0,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "participant_key": "u:19",
+      "name": "Dev Delhi",
+      "team_id": null,
+      "user_id": 19,
+      "solved": 0,
+      "penalty": 0,
+      "score": 0,
+      "problems": [
+        {
+          "label": "A",
+          "solved": false,
+          "attempts": 1,
+          "minute": null,
+          "pending": 0,
+          "points": 0
+        },
+        {
+          "label": "B",
+          "solved": false,
+          "attempts": 0,
+          "minute": null,
+          "pending": 0,
+          "points": 0
+        }
+      ]
+    }
+  ],
+  "labels": ["A", "B"],
+  "server_time": "2026-12-14T10:25:49+00:00"
+}

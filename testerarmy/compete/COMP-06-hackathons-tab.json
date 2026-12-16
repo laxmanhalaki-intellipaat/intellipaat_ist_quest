@@ -1,0 +1,68 @@
+{
+  "title": "COMP-06 Hackathons tab and outside claim",
+  "description": "Hackathon card; claim an outside hackathon with proof.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Hackathons'",
+      "type": "act"
+    },
+    {
+      "title": "'Build for Bharat Hackathon' shows with 'View details'",
+      "type": "assert"
+    },
+    {
+      "title": "'Took part in a hackathon outside IST?' shows 'Add an outside hackathon'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Add an outside hackathon'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Submit for checking' without typing anything",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Please add the event name'",
+      "type": "assert"
+    },
+    {
+      "title": "Type 'Smart India Hackathon 2026' in 'Event name', tap 'Finalist' and tap 'Submit for checking'",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Sent for checking' and the card shows 'Smart India Hackathon 2026 · Finalist' with 'Claimed · waiting for campus check'",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": 5,
+ "program": "icpc",
+ "title": "ICPC 2027 Advanced Squad: Pune",
+ "season": "2027",
+ "description": "Twelve places for students who already solve medium problems: mock regionals every Saturday, team strategy sessions and a coach for each team. Selection is the qualifier contest and a 30-minute coach interview.",
+ "summary": "Twelve places for students who already solve medium problems: mock regionals every Saturday, team strategy sessions and a coach for each team. Selection is the qualifier contest and a 30-minute coach interview.",
+ "applications_open_at": "2026-11-25T06:41:15+00:00",
+ "applications_close_at": "2026-12-10T06:41:15+00:00",
+ "starts_at": "2027-01-04T12:30:00+00:00",
+ "ends_at": "2027-05-04T12:30:00+00:00",
+ "capacity": 12,
+ "seats_left": 12,
+ "participation": "individual",
+ "status": "screening",
+ "questions": [
+  "Which contests have you taken part in this year, and how did you do?",
+  "Which topics do you want the coaches to help you with?"
+ ],
+ "stages": [
+  {
+   "id": 6,
+   "ordinal": 1,
+   "title": "Qualifier contest",
+   "stage_type": "contest",
+   "status": "results_published"
+  },
+  {
+   "id": 7,
+   "ordinal": 2,
+   "title": "Coach interview",
+   "stage_type": "interview",
+   "status": "open"
+  }
+ ],
+ "can_apply": false,
+ "teams": null,
+ "application": {
+  "id": 3,
+  "status": "shortlisted",
+  "submitted_at": "2026-12-06T06:41:15+00:00",
+  "answers": {
+   "0": "The December Speed Round on Quest (rank 2) and two weekly contests.",
+   "1": "Dynamic programming on trees and segment trees."
+  },
+  "team": null
+ },
+ "is_mentee": false,
+ "mentor": null,
+ "milestones": [],
+ "can_report": false,
+ "report_weeks": [],
+ "weekly_reports": [],
+ "reviews": [],
+ "can_add_pull_request": false,
+ "pull_requests": [],
+ "server_time": "2026-12-15T14:36:22+00:00"
+}

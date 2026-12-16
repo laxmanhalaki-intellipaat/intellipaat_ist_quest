@@ -1,0 +1,1 @@
+export { SkillTabs } from './SkillTabs';

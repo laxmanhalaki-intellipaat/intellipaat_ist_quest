@@ -1,0 +1,14 @@
+{
+  "user_id": 16,
+  "programs": ["ist"],
+  "college": {
+    "id": 1,
+    "name": "Test Campus Pune"
+  },
+  "profile": {
+    "display_alias": null,
+    "public_opt_out": false,
+    "provisioned_at": "2026-12-14T06:30:59+00:00"
+  },
+  "is_icpc": false
+}

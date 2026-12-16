@@ -1,0 +1,88 @@
+{
+  "title": "COMP-07 Register a hackathon team",
+  "description": "Register a team; submission, team and problem choice unlock.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Hackathons' and tap 'View details'",
+      "type": "act"
+    },
+    {
+      "title": "'Build for Bharat Hackathon' shows 'Register your team', 'How it runs' and 'Pick a problem'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Register your team'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Continue'",
+      "type": "act"
+    },
+    {
+      "title": "'Step 2 of 3 · Your team' shows 'Team name' and 'Invite teammates'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Continue', tick 'I agree to the contest rules' and tap 'Register'",
+      "type": "act"
+    },
+    {
+      "title": "The sheet shows 'Registered' and 'We sent invites to your teammates'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Done'",
+      "type": "act"
+    },
+    {
+      "title": "A 'Byte Brigade registered' chip shows",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Choose' on 'AI for Agriculture'",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Your team chose AI for Agriculture' and the row shows 'Your pick'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll to 'Your submission' and tap 'Upload a new version'",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Version 3 saved. Earlier versions are kept' and 'Version 3' is marked 'Latest'",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+ "configured": false,
+ "account": null,
+ "callback_url": "https://tlms.intellipaat.com/ist/api/wp-json/ist/v1/github/callback"
+}

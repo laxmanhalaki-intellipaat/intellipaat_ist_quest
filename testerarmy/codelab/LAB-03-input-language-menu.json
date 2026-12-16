@@ -1,0 +1,100 @@
+{
+  "title": "LAB-03 Code Lab: custom input, language and menu",
+  "description": "Custom input run, switching language, My submissions and Start over.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'All problems'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Campus Shuttle Pairs'",
+      "type": "act"
+    },
+    {
+      "title": "Code Lab opens with the title 'Campus Shuttle Pairs' and the tags 'Easy', 'DSA L2', 'Hashing' and '~15 min'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down to the panel with 'INPUT', 'OUTPUT' and 'ERROR'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'INPUT'",
+      "type": "act"
+    },
+    {
+      "title": "'CUSTOM INPUT' shows '6 3' and '1 4 7 10 4 1', with 'Use this input when I press Run' and 'Custom input is never graded.'",
+      "type": "assert"
+    },
+    {
+      "title": "Tick 'Use this input when I press Run' and tap 'Run'",
+      "type": "act"
+    },
+    {
+      "title": "The output shows 'Ran with your custom input' and 'Run is never graded'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Python 3.12' and choose 'Java 21'",
+      "type": "act"
+    },
+    {
+      "title": "The file name changes to 'Main.java' and the editor shows Java starter code",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the '...' More options button",
+      "type": "act"
+    },
+    {
+      "title": "The menu shows 'Show hints', 'Ask Neha', 'My submissions' and 'Start over'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'My submissions'",
+      "type": "act"
+    },
+    {
+      "title": "'My submissions' lists 'Not accepted' with 'Python · Today, 9:12 AM' and 'Only you can see your code.'",
+      "type": "assert"
+    },
+    {
+      "title": "Close it, open More options again and tap 'Start over'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Back to the starting code' appears",
+      "type": "assert"
+    }
+  ]
+}

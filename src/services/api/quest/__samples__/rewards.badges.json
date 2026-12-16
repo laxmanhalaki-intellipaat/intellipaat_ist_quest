@@ -1,0 +1,94 @@
+{
+  "earned": [
+    {
+      "id": 7,
+      "badge_id": 2,
+      "badge_key": "century_club",
+      "title": "Century Club",
+      "description": "Earned 100 XP from practice, Mini Quests and contests.",
+      "image_url": null,
+      "tier": "silver",
+      "version_no": 1,
+      "occurrence_key": "once",
+      "source": "auto",
+      "status": "active",
+      "awarded_at": "2026-12-13T04:30:04+00:00",
+      "revoked_at": null,
+      "revoked_reason": null
+    },
+    {
+      "id": 2,
+      "badge_id": 1,
+      "badge_key": "first_accepted_solution",
+      "title": "First Accepted Solution",
+      "description": "Got your first practice problem accepted on IST Quest.",
+      "image_url": null,
+      "tier": "bronze",
+      "version_no": 1,
+      "occurrence_key": "once",
+      "source": "auto",
+      "status": "active",
+      "awarded_at": "2026-11-26T05:10:04+00:00",
+      "revoked_at": null,
+      "revoked_reason": null
+    }
+  ],
+  "catalogue": [
+    {
+      "badge_id": 1,
+      "badge_key": "first_accepted_solution",
+      "title": "First Accepted Solution",
+      "description": "Got your first practice problem accepted on IST Quest.",
+      "image_url": null,
+      "tier": "bronze",
+      "recurrence": "none",
+      "auto_award": true,
+      "earned_count": 1,
+      "last_earned_at": "2026-11-26T05:10:04+00:00",
+      "progress": null
+    },
+    {
+      "badge_id": 2,
+      "badge_key": "century_club",
+      "title": "Century Club",
+      "description": "Earned 100 XP from practice, Mini Quests and contests.",
+      "image_url": null,
+      "tier": "silver",
+      "recurrence": "none",
+      "auto_award": true,
+      "earned_count": 1,
+      "last_earned_at": "2026-12-13T04:30:04+00:00",
+      "progress": null
+    },
+    {
+      "badge_id": 3,
+      "badge_key": "seven_day_streak",
+      "title": "Seven-Day Streak",
+      "description": "Practised on IST Quest seven days in a row.",
+      "image_url": null,
+      "tier": "gold",
+      "recurrence": "none",
+      "auto_award": true,
+      "earned_count": 0,
+      "last_earned_at": null,
+      "progress": {
+        "current": 0,
+        "target": 1,
+        "label": "Times rewarded for quest_streak_7"
+      }
+    },
+    {
+      "badge_id": 4,
+      "badge_key": "peer_mentor",
+      "title": "Peer Mentor",
+      "description": "Recognised by faculty for helping classmates learn. Awarded on a faculty request.",
+      "image_url": null,
+      "tier": "special",
+      "recurrence": "none",
+      "auto_award": false,
+      "earned_count": 0,
+      "last_earned_at": null,
+      "progress": null
+    }
+  ]
+}

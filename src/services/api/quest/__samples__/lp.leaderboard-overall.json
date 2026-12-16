@@ -1,0 +1,74 @@
+{
+ "period": {
+  "type": "semester",
+  "name": "Year 1",
+  "startsAt": null,
+  "endsAt": null,
+  "status": "active",
+  "daysRemaining": 0,
+  "isNewWeek": false,
+  "lastWeek": null
+ },
+ "currentLearner": {
+  "rank": 2,
+  "hasXp": true,
+  "score": 113,
+  "totalStudents": 3,
+  "rankedStudents": 3,
+  "batchRankLabel": "#2 of 3",
+  "topPercent": 67,
+  "nextRank": 1,
+  "xpToNextRank": 223,
+  "topScore": 335,
+  "xpToFirst": 222,
+  "isFirst": false,
+  "leadOverNext": 0
+ },
+ "entries": [
+  {
+   "rank": 1,
+   "displayName": "Asha P.",
+   "className": "CSE-A",
+   "score": 335,
+   "isCurrentUser": false,
+   "topPercent": 33,
+   "badges": [
+    {
+     "name": "Century Club",
+     "color": "#DD672A",
+     "type": "points",
+     "threshold": 100
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "userId": 16,
+   "displayName": "Test Student",
+   "className": "CSE-A",
+   "score": 113,
+   "isCurrentUser": true,
+   "topPercent": 67,
+   "badges": [
+    {
+     "name": "Century Club",
+     "color": "#DD672A",
+     "type": "points",
+     "threshold": 100
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "displayName": "Ravi P.",
+   "className": "CSE-B",
+   "score": 65,
+   "isCurrentUser": false,
+   "topPercent": 100,
+   "badges": []
+  }
+ ],
+ "unranked": [],
+ "unrankedTotal": 0,
+ "unrankedLimit": 10
+}

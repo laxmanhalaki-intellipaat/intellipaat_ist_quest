@@ -1,0 +1,53 @@
+{
+ "id": 4,
+ "program": "gsoc",
+ "title": "GSoC 2027 Preparation: Pune",
+ "season": "2027",
+ "description": "Sixteen weeks to get ready for Google Summer of Code 2027: choose an organisation, land three or more pull requests in its repositories, and write a proposal with a mentor who reviews every draft. About six hours a week.",
+ "summary": "Sixteen weeks to get ready for Google Summer of Code 2027: choose an organisation, land three or more pull requests in its repositories, and write a proposal with a mentor who reviews every draft. About six hours a week.",
+ "applications_open_at": "2026-12-14T06:41:15+00:00",
+ "applications_close_at": "2026-12-27T18:29:00+00:00",
+ "starts_at": "2027-01-04T04:30:00+00:00",
+ "ends_at": "2027-04-26T12:30:00+00:00",
+ "capacity": 20,
+ "seats_left": 20,
+ "participation": "individual",
+ "status": "applications_open",
+ "questions": [
+  "Which open-source project or GSoC organisation would you like to contribute to, and why?",
+  "Share a link to code you have written (GitHub profile, a project or a Quest solution) and say what you are proud of in it."
+ ],
+ "stages": [],
+ "can_apply": true,
+ "teams": null,
+ "application": null,
+ "is_mentee": false,
+ "mentor": null,
+ "milestones": [],
+ "can_report": false,
+ "report_weeks": [],
+ "weekly_reports": [],
+ "reviews": [],
+ "can_add_pull_request": false,
+ "pull_requests": [
+  {
+   "id": 1,
+   "repo": "ist-demo/events-core",
+   "number": 231,
+   "title": "Add the PYTHONPATH step to CONTRIBUTING.md",
+   "url": "https://github.com/ist-demo/events-core/pull/231",
+   "state": "merged",
+   "is_draft": false,
+   "additions": 6,
+   "deletions": 1,
+   "opened_at": "2026-11-29T06:41:15+00:00",
+   "merged_at": "2026-12-03T06:41:15+00:00",
+   "closed_at": "2026-12-03T06:41:15+00:00",
+   "source": "api",
+   "verification": "auto",
+   "tracked_repo": true,
+   "created_at": "2026-11-29T06:41:15+00:00"
+  }
+ ],
+ "server_time": "2026-12-15T14:36:22+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "title": "AUTH-01 Empty sign-in shows errors",
+  "description": "Tapping Sign in with both fields empty shows field errors and does not sign in.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If the Today screen is showing instead of 'Sign in to IST Quest', tap the avatar at the top right, scroll down, tap 'Logout' and confirm 'Log out'",
+      "type": "act"
+    },
+    {
+      "title": "The screen shows 'Sign in to IST Quest', an 'LMS username or email' field, a 'Password' field and a 'Sign in' button",
+      "type": "assert"
+    },
+    {
+      "title": "Without typing anything, tap 'Sign in'",
+      "type": "act"
+    },
+    {
+      "title": "'Enter your LMS username or email' and 'Enter your password' are shown under the fields",
+      "type": "assert"
+    },
+    {
+      "title": "The app is still on 'Sign in to IST Quest'",
+      "type": "assert"
+    }
+  ]
+}

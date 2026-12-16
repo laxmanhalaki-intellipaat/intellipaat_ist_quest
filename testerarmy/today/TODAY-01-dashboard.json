@@ -1,0 +1,56 @@
+{
+  "title": "TODAY-01 Today dashboard cards",
+  "description": "Plan, streak, weekly goal, skills, coming up and mentor note load on Today.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "'Your plan for today' shows 3 numbered steps and a ring like '1/3'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "A streak card shows a number of days, 'Your best is' and 7 day circles M T W T F S S",
+      "type": "assert"
+    },
+    {
+      "title": "A 'Weekly goal' card shows a ring like '5/8' and 'Find a problem'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "'Your skills' shows skill cards such as Python, DSA, Java and SQL, each with 'Next:'",
+      "type": "assert"
+    },
+    {
+      "title": "'Coming up' and 'Mentor note' cards are shown",
+      "type": "assert"
+    }
+  ]
+}

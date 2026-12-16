@@ -1,0 +1,304 @@
+{
+  "attempt_id": 1,
+  "attempt_no": 1,
+  "instance_id": 3,
+  "title": "Loops and conditions checkpoint",
+  "instructions": "20 minutes, 10 questions, one mark each, no negative marking.\nYou can move between questions freely. Results are shown when the window closes.",
+  "state": "evaluated",
+  "started_at": "2026-12-06T11:35:00+00:00",
+  "ends_at": "2026-12-06T11:55:00+00:00",
+  "submitted_at": "2026-12-06T11:53:00+00:00",
+  "server_time": "2026-12-15T06:53:54+00:00",
+  "duration_minutes": 20,
+  "navigation": "free",
+  "integrity": {},
+  "total_marks": 10,
+  "sections": [
+    {
+      "id": 4,
+      "title": "Loops and conditions",
+      "questions": [
+        {
+          "id": 1,
+          "type": "mcq_single",
+          "text": "How many times does the body of this loop run?\n\nfor i in range(5):\n    ...",
+          "options": [
+            {
+              "key": "a",
+              "text": "4"
+            },
+            {
+              "key": "b",
+              "text": "5"
+            },
+            {
+              "key": "c",
+              "text": "6"
+            },
+            {
+              "key": "d",
+              "text": "Forever"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 2,
+          "type": "mcq_single",
+          "text": "What does this print?\n\nx = 10\nif x > 5:\n    print(\"big\")\nelse:\n    print(\"small\")",
+          "options": [
+            {
+              "key": "a",
+              "text": "big"
+            },
+            {
+              "key": "b",
+              "text": "small"
+            },
+            {
+              "key": "c",
+              "text": "big and small"
+            },
+            {
+              "key": "d",
+              "text": "Nothing"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 3,
+          "type": "mcq_single",
+          "text": "Which statement leaves a loop straight away?",
+          "options": [
+            {
+              "key": "a",
+              "text": "continue"
+            },
+            {
+              "key": "b",
+              "text": "pass"
+            },
+            {
+              "key": "c",
+              "text": "break"
+            },
+            {
+              "key": "d",
+              "text": "else"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 4,
+          "type": "mcq_single",
+          "text": "What does continue do inside a loop?",
+          "options": [
+            {
+              "key": "a",
+              "text": "Stops the whole program"
+            },
+            {
+              "key": "b",
+              "text": "Skips the rest of this round and goes to the next one"
+            },
+            {
+              "key": "c",
+              "text": "Leaves the loop"
+            },
+            {
+              "key": "d",
+              "text": "Restarts the loop from its first round"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 5,
+          "type": "mcq_single",
+          "text": "What does this print?\n\ni = 0\nwhile i < 3:\n    i += 1\nprint(i)",
+          "options": [
+            {
+              "key": "a",
+              "text": "2"
+            },
+            {
+              "key": "b",
+              "text": "4"
+            },
+            {
+              "key": "c",
+              "text": "0"
+            },
+            {
+              "key": "d",
+              "text": "3"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 6,
+          "type": "mcq_single",
+          "text": "What is the value of this expression?\n\nnot (3 > 2 and 2 > 3)",
+          "options": [
+            {
+              "key": "a",
+              "text": "True"
+            },
+            {
+              "key": "b",
+              "text": "False"
+            },
+            {
+              "key": "c",
+              "text": "None"
+            },
+            {
+              "key": "d",
+              "text": "It raises an error"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 7,
+          "type": "mcq_single",
+          "text": "What does elif mean in an if statement?",
+          "options": [
+            {
+              "key": "a",
+              "text": "\"else if\": checked only when the conditions above it were False"
+            },
+            {
+              "key": "b",
+              "text": "An error handler"
+            },
+            {
+              "key": "c",
+              "text": "A kind of loop"
+            },
+            {
+              "key": "d",
+              "text": "The end of the if block"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 8,
+          "type": "mcq_single",
+          "text": "What does this return?\n\nsum(range(1, 5))",
+          "options": [
+            {
+              "key": "a",
+              "text": "15"
+            },
+            {
+              "key": "b",
+              "text": "10"
+            },
+            {
+              "key": "c",
+              "text": "4"
+            },
+            {
+              "key": "d",
+              "text": "5"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 9,
+          "type": "mcq_single",
+          "text": "What does this print?\n\nfor c in \"abc\":\n    print(c.upper(), end=\"\")",
+          "options": [
+            {
+              "key": "a",
+              "text": "abc"
+            },
+            {
+              "key": "b",
+              "text": "A B C"
+            },
+            {
+              "key": "c",
+              "text": "ABC"
+            },
+            {
+              "key": "d",
+              "text": "It raises an error"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        },
+        {
+          "id": 10,
+          "type": "mcq_single",
+          "text": "What does this print?\n\nx = 5\nx = x if x % 2 == 0 else x + 1\nprint(x)",
+          "options": [
+            {
+              "key": "a",
+              "text": "5"
+            },
+            {
+              "key": "b",
+              "text": "6"
+            },
+            {
+              "key": "c",
+              "text": "7"
+            },
+            {
+              "key": "d",
+              "text": "It raises an error"
+            }
+          ],
+          "marks": 1,
+          "negative_marks": 0
+        }
+      ]
+    }
+  ],
+  "answers": {
+    "1": "b",
+    "2": "a",
+    "3": "a",
+    "4": "b",
+    "5": "d",
+    "6": "b",
+    "7": "a",
+    "8": "b",
+    "9": "b",
+    "10": "b"
+  },
+  "result": {
+    "attempt_id": 1,
+    "state": "evaluated",
+    "submitted_at": "2026-12-06T11:53:00+00:00",
+    "released": true,
+    "result_state": "pass",
+    "score": 7,
+    "max_score": 10,
+    "pass_mark": 40,
+    "by_topic": [
+      {
+        "topic": "General",
+        "score": 7,
+        "max": 10
+      }
+    ],
+    "faculty_note": null
+  }
+}

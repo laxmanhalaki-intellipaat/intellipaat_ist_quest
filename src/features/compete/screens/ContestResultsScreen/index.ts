@@ -1,0 +1,1 @@
+export { ContestResultsScreen } from './ContestResultsScreen';

@@ -1,0 +1,56 @@
+{
+  "title": "COMP-01 Contests tab",
+  "description": "Live contest with ticking clock and open-for-registration cards.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "'Happening now' shows a 'Live' card 'Weekly ICPC Drill #14' with 'Time left' and a clock like '1:42:18'",
+      "type": "assert"
+    },
+    {
+      "title": "A few seconds later the clock shows a smaller time than before",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "'Open for registration' shows 'IST Code Sprint: December' with '412 / 600' and 'Register · takes 1 min'",
+      "type": "assert"
+    },
+    {
+      "title": "'SQL Speed Cup' shows 'Remind me' and 'ICPC Practice Cup' shows 'Join waitlist'",
+      "type": "assert"
+    }
+  ]
+}

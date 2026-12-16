@@ -1,0 +1,258 @@
+{
+ "id": 1,
+ "slug": "ist-build-sprint-2027",
+ "title": "IST Build Sprint 2027",
+ "origin": "internal",
+ "mode": "hybrid",
+ "organiser": "IST Quest team",
+ "external_url": null,
+ "summary": "A 30-hour build sprint for IST students. Pick a track, form a team of 2 to 4 from your campus and build something that makes campus life better. Mentors drop&hellip;",
+ "registration_opens_at": "2026-12-11T15:49:10+00:00",
+ "registration_closes_at": "2026-12-26T18:29:00+00:00",
+ "starts_at": "2026-12-28T03:30:00+00:00",
+ "ends_at": "2026-12-29T12:30:00+00:00",
+ "team_min": 2,
+ "team_max": 4,
+ "status": "registration_open",
+ "registration": null,
+ "description": "A 30-hour build sprint for IST students. Pick a track, form a team of 2 to 4 from your campus and build something that makes campus life better. Mentors drop in during the build, and the top teams pitch to a jury on the second evening.",
+ "rules_text": "Teams of 2 to 4 students from one campus. Start building only after the sprint opens; you may reuse open-source libraries but say so in your submission. Submit a repository link and a short demo video before each round deadline. The jury decision is final.",
+ "cross_campus_teams": false,
+ "mentor_enabled": true,
+ "certificate_enabled": true,
+ "leaderboard_enabled": true,
+ "tracks": [
+  {
+   "id": 1,
+   "title": "Campus Life",
+   "description": "Tools that make a student's day easier: food, travel, timetables, clubs.",
+   "ordinal": 1
+  },
+  {
+   "id": 2,
+   "title": "Sustainability",
+   "description": "Measure and cut the campus footprint: energy, water, waste.",
+   "ordinal": 2
+  }
+ ],
+ "statements": [
+  {
+   "id": 1,
+   "code": "CL-01",
+   "title": "Beat the canteen queue",
+   "body": "The campus canteen serves 1,200 students between 12:30 and 14:00 and the queue often takes 20 minutes. Build a way for students to see the wait, pre-order and pick up at a time slot, and for the canteen to see demand ahead of time. Show it working for at least one real menu.",
+   "resources": [
+    {
+     "title": "Sample menu and hourly footfall (CSV)",
+     "url": "https://example.test/hackathon/canteen-sample.csv"
+    }
+   ],
+   "track": {
+    "id": 1,
+    "title": "Campus Life"
+   },
+   "is_open_innovation": false,
+   "status": "published",
+   "version_no": 1,
+   "change_note": null,
+   "updated_at": "2026-12-10T15:49:10+00:00",
+   "team_capacity": 15,
+   "teams_taken": 0,
+   "can_choose": true,
+   "versions": [
+    {
+     "version_no": 1,
+     "title": "Beat the canteen queue",
+     "body": "The campus canteen serves 1,200 students between 12:30 and 14:00 and the queue often takes 20 minutes. Build a way for students to see the wait, pre-order and pick up at a time slot, and for the canteen to see demand ahead of time. Show it working for at least one real menu.",
+     "resources": [
+      {
+       "title": "Sample menu and hourly footfall (CSV)",
+       "url": "https://example.test/hackathon/canteen-sample.csv"
+      }
+     ],
+     "change_note": null,
+     "created_at": "2026-12-10T15:49:10+00:00"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "code": "CL-02",
+   "title": "Lost and found on campus",
+   "body": "Students lose ID cards, bottles and chargers every day and the security desk keeps a paper register. Build a way to report a found item with a photo, search for a lost one and hand it back with a pickup code. The security desk must be able to use it on a shared tablet without a personal login, and items unclaimed for 30 days should be flagged for donation.",
+   "resources": [
+    {
+     "title": "Security desk register, sample month (CSV)",
+     "url": "https://example.test/hackathon/lost-found-sample.csv"
+    }
+   ],
+   "track": {
+    "id": 1,
+    "title": "Campus Life"
+   },
+   "is_open_innovation": false,
+   "status": "published",
+   "version_no": 2,
+   "change_note": "Added the shared-tablet requirement for the security desk, the 30-day donation rule and a sample register.",
+   "updated_at": "2026-12-14T06:41:15+00:00",
+   "team_capacity": 10,
+   "teams_taken": 0,
+   "can_choose": true,
+   "versions": [
+    {
+     "version_no": 2,
+     "title": "Lost and found on campus",
+     "body": "Students lose ID cards, bottles and chargers every day and the security desk keeps a paper register. Build a way to report a found item with a photo, search for a lost one and hand it back with a pickup code. The security desk must be able to use it on a shared tablet without a personal login, and items unclaimed for 30 days should be flagged for donation.",
+     "resources": [
+      {
+       "title": "Security desk register, sample month (CSV)",
+       "url": "https://example.test/hackathon/lost-found-sample.csv"
+      }
+     ],
+     "change_note": "Added the shared-tablet requirement for the security desk, the 30-day donation rule and a sample register.",
+     "created_at": "2026-12-14T06:41:15+00:00"
+    },
+    {
+     "version_no": 1,
+     "title": "Lost and found on campus",
+     "body": "Students lose ID cards, bottles and chargers every day and the security desk keeps a paper register. Build a way to report a found item with a photo, search for a lost one and hand it back with a pickup code.",
+     "resources": [],
+     "change_note": null,
+     "created_at": "2026-12-11T06:41:15+00:00"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "code": "SU-01",
+   "title": "Campus energy tracker",
+   "body": "Classrooms and labs often stay lit and cooled when nobody is inside. Using the sample meter readings and the class timetable, show each building's waste per day, flag rooms left on after hours and suggest a weekly saving target. A dashboard and one alert channel are enough.",
+   "resources": [
+    {
+     "title": "Sample meter readings, one week (CSV)",
+     "url": "https://example.test/hackathon/meter-readings.csv"
+    },
+    {
+     "title": "Sample timetable (JSON)",
+     "url": "https://example.test/hackathon/timetable.json"
+    }
+   ],
+   "track": {
+    "id": 2,
+    "title": "Sustainability"
+   },
+   "is_open_innovation": false,
+   "status": "published",
+   "version_no": 1,
+   "change_note": null,
+   "updated_at": "2026-12-10T15:49:10+00:00",
+   "team_capacity": 15,
+   "teams_taken": 0,
+   "can_choose": true,
+   "versions": [
+    {
+     "version_no": 1,
+     "title": "Campus energy tracker",
+     "body": "Classrooms and labs often stay lit and cooled when nobody is inside. Using the sample meter readings and the class timetable, show each building's waste per day, flag rooms left on after hours and suggest a weekly saving target. A dashboard and one alert channel are enough.",
+     "resources": [
+      {
+       "title": "Sample meter readings, one week (CSV)",
+       "url": "https://example.test/hackathon/meter-readings.csv"
+      },
+      {
+       "title": "Sample timetable (JSON)",
+       "url": "https://example.test/hackathon/timetable.json"
+      }
+     ],
+     "change_note": null,
+     "created_at": "2026-12-10T15:49:10+00:00"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "code": "OPEN",
+   "title": "Open innovation",
+   "body": "Bring your own problem. Tell the jury who has it, how you know, and show a working first version by the end of the sprint.",
+   "resources": [],
+   "track": null,
+   "is_open_innovation": true,
+   "status": "published",
+   "version_no": 1,
+   "change_note": null,
+   "updated_at": "2026-12-10T15:49:10+00:00",
+   "team_capacity": null,
+   "teams_taken": 0,
+   "can_choose": true,
+   "versions": [
+    {
+     "version_no": 1,
+     "title": "Open innovation",
+     "body": "Bring your own problem. Tell the jury who has it, how you know, and show a working first version by the end of the sprint.",
+     "resources": [],
+     "change_note": null,
+     "created_at": "2026-12-10T15:49:10+00:00"
+    }
+   ]
+  }
+ ],
+ "rounds": [
+  {
+   "id": 1,
+   "ordinal": 1,
+   "title": "Idea pitch",
+   "opens_at": "2026-12-11T15:49:10+00:00",
+   "deadline_at": "2026-12-26T18:29:00+00:00",
+   "status": "open",
+   "accepting_submissions": true,
+   "submission_schema": {
+    "repo_url": false,
+    "demo_url": false,
+    "video_url": false,
+    "fields": [
+     {
+      "key": "pitch",
+      "label": "Your idea in 200 words",
+      "max": 2000
+     }
+    ]
+   },
+   "my_submission": null,
+   "my_result": null
+  },
+  {
+   "id": 2,
+   "ordinal": 2,
+   "title": "Final build and demo",
+   "opens_at": "2026-12-28T03:30:00+00:00",
+   "deadline_at": "2026-12-29T09:30:00+00:00",
+   "status": "draft",
+   "accepting_submissions": false,
+   "submission_schema": {
+    "repo_url": true,
+    "demo_url": false,
+    "video_url": true,
+    "fields": [
+     {
+      "key": "summary",
+      "label": "What you built",
+      "max": 2000
+     }
+    ]
+   },
+   "my_submission": null,
+   "my_result": null
+  }
+ ],
+ "my_team": null,
+ "awards": [],
+ "can_register": false,
+ "register_blockers": [
+  {
+   "code": "team_required",
+   "message": "Form a team of 2\u20134 first."
+  }
+ ],
+ "can_withdraw": false,
+ "server_time": "2026-12-15T14:36:23+00:00"
+}

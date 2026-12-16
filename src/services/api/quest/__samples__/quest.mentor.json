@@ -1,0 +1,176 @@
+{
+  "mentor": {
+    "id": 10,
+    "name": "Ethan External Mentor",
+    "program": "gsoc",
+    "cohort": "Open Source Mentorship: Pune Winter 2026",
+    "since": "2026-11-23T06:30:38+00:00"
+  },
+  "tasks": [
+    {
+      "id": 2,
+      "title": "Fix issue #214: event dates show in UTC",
+      "description": "The events page shows start times in UTC. Convert them to the viewer's time zone in the template helper and add a test for India time (UTC+05:30).",
+      "type": "pull_request",
+      "program": "gsoc",
+      "due_at": "2026-12-16T06:30:38+00:00",
+      "status": "changes_requested",
+      "blocked_reason": null,
+      "review": {
+        "state": "changes_requested",
+        "comment": "The fix works, but please add a test that checks an event at 23:30 UTC shows on the next day in India time, and keep the helper in utils/dates.py instead of the template.",
+        "reviewed_at": "2026-12-13T10:30:38+00:00",
+        "submitted_at": "2026-12-12T06:30:38+00:00"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Draft the outline of your proposal",
+      "description": "One page: the problem you want to solve, three or four deliverables and a rough week-by-week plan. Bullet points are fine.",
+      "type": "document",
+      "program": "gsoc",
+      "due_at": "2027-01-01T06:30:38+00:00",
+      "status": "assigned",
+      "blocked_reason": null,
+      "review": null
+    },
+    {
+      "id": 3,
+      "title": "Pick your second issue and post a plan on it",
+      "description": "Choose one more good first issue, comment on it with your plan (what you will change and how you will test it) and link the comment here.",
+      "type": "general",
+      "program": "gsoc",
+      "due_at": "2026-12-18T06:30:38+00:00",
+      "status": "in_progress",
+      "blocked_reason": null,
+      "review": null
+    },
+    {
+      "id": 1,
+      "title": "Set up the dev environment and run the test suite",
+      "description": "Clone your fork, create a virtual environment, install the dev requirements and run the full test suite. Write down every step that was not in the README.",
+      "type": "general",
+      "program": "gsoc",
+      "due_at": "2026-11-30T06:30:38+00:00",
+      "status": "approved",
+      "blocked_reason": null,
+      "review": {
+        "state": "approved",
+        "comment": "Nice work: the setup notes are clear and the PYTHONPATH step will help the next student too. Please open a small PR to add it to CONTRIBUTING.md.",
+        "reviewed_at": "2026-12-01T06:30:38+00:00",
+        "submitted_at": "2026-11-29T06:30:38+00:00"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "subject": "How do I test the India time conversion?",
+      "context": "task",
+      "context_id": 2,
+      "status": "open",
+      "awaiting": "mentee",
+      "reply_due_at": null,
+      "messages": 2,
+      "last": {
+        "body": "Pass a fixed datetime: 23:30 UTC on 1 March should show as 05:00 on 2 March in Asia/Kolkata. No need to freeze the clock. Add one more case for a viewer in UTC so we know nothing else changed.",
+        "at": "2026-12-14T03:30:38+00:00",
+        "mine": false,
+        "author": "Ethan External Mentor"
+      },
+      "unread": true
+    },
+    {
+      "id": 2,
+      "subject": "Which part of the project should my proposal target?",
+      "context": "milestone",
+      "context_id": 3,
+      "status": "open",
+      "awaiting": "mentor",
+      "reply_due_at": "2026-12-15T01:30:38+00:00",
+      "messages": 1,
+      "last": {
+        "body": "I am choosing between the notifications rewrite and the calendar export. The calendar export looks smaller. Is it big enough for a 12-week proposal?",
+        "at": "2026-12-14T01:30:38+00:00",
+        "mine": true,
+        "author": "Test Student"
+      },
+      "unread": false
+    },
+    {
+      "id": 3,
+      "subject": "Tests fail on Windows with a path error",
+      "context": "task",
+      "context_id": 1,
+      "status": "resolved",
+      "awaiting": "none",
+      "reply_due_at": null,
+      "messages": 3,
+      "last": {
+        "body": "Setting PYTHONPATH fixed it, all tests pass now. Thank you!",
+        "at": "2026-11-28T06:30:38+00:00",
+        "mine": true,
+        "author": "Test Student"
+      },
+      "unread": false
+    }
+  ],
+  "assignments": [
+    {
+      "id": 1,
+      "title": "Week 1 practice: Arrays and Strings",
+      "instructions": "Solve all three problems before Sunday night. Use any language you like; late submissions are still accepted.",
+      "set_id": 1,
+      "college_id": 1,
+      "starts_at": "2026-12-11T06:30:38+00:00",
+      "due_at": "2026-12-18T18:29:00+00:00",
+      "late_policy": "allow",
+      "status": "published",
+      "revision": 1,
+      "problems": [
+        {
+          "problem_id": 1,
+          "version_id": 1,
+          "slug": "two-sum",
+          "title": "Two Sum",
+          "difficulty": "easy",
+          "required": true,
+          "points": null,
+          "solved_here": true,
+          "attempted": true
+        },
+        {
+          "problem_id": 3,
+          "version_id": 3,
+          "slug": "reverse-the-words",
+          "title": "Reverse the Words",
+          "difficulty": "easy",
+          "required": true,
+          "points": null,
+          "solved_here": false,
+          "attempted": true
+        },
+        {
+          "problem_id": 4,
+          "version_id": 4,
+          "slug": "maximum-subarray-sum",
+          "title": "Maximum Subarray Sum",
+          "difficulty": "medium",
+          "required": true,
+          "points": null,
+          "solved_here": false,
+          "attempted": true
+        }
+      ],
+      "progress": {
+        "status": "in_progress",
+        "solved": 1,
+        "total": 3,
+        "score": 1,
+        "extended_due_at": null,
+        "completed_at": null
+      }
+    }
+  ],
+  "server_time": "2026-12-15T06:53:44+00:00"
+}

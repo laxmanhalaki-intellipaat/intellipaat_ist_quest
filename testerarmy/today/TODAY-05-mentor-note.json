@@ -1,0 +1,56 @@
+{
+  "title": "TODAY-05 Mentor note actions",
+  "description": "Mark as read changes the note; Reply opens My mentor.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll to 'Mentor note'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Mark as read' is shown, tap it",
+      "type": "act"
+    },
+    {
+      "title": "A green 'Read' label is shown instead of 'Mark as read'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Reply'",
+      "type": "act"
+    },
+    {
+      "title": "A 'My mentor' screen is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Go back",
+      "type": "act"
+    },
+    {
+      "title": "The Today screen is shown",
+      "type": "assert"
+    }
+  ]
+}

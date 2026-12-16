@@ -1,0 +1,52 @@
+{
+  "title": "LEARN-01 Skill tabs switch skill",
+  "description": "Learn shows Python, DSA, Java and SQL tabs and switching updates the level view. Runs on mock data.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Learn screen shows tabs for 'Python Programming', 'Data Structures & Algorithms', 'Java Programming' and 'SQL & Databases', each with a level line like 'L2 Practitioner · goal L3'",
+      "type": "assert"
+    },
+    {
+      "title": "Python is selected and 'Topics in L3 Intermediate' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'Java' tab",
+      "type": "act"
+    },
+    {
+      "title": "A banner says 'You reached your semester goal for Java'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'SQL' tab",
+      "type": "act"
+    },
+    {
+      "title": "'Topics in L1 Foundation' is shown",
+      "type": "assert"
+    }
+  ]
+}

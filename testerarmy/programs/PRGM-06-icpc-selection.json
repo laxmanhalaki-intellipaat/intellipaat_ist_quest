@@ -1,0 +1,64 @@
+{
+  "title": "PRGM-06 ICPC selection",
+  "description": "ICPC stages, interview booking and problems to redo.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap the 'Programs' card",
+      "type": "act"
+    },
+    {
+      "title": "A page titled 'Programs' is shown with 'How it works' on the right",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll to 'ICPC Training' and tap 'Open'",
+      "type": "act"
+    },
+    {
+      "title": "'ICPC 2027 cohort' tagged 'Screening' shows stages 'Applied', 'Screening contest', 'Coach interview' and 'Selection'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Book interview slot'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Slot booked: Thu 10 Dec, 4:30 PM IST' appears",
+      "type": "assert"
+    },
+    {
+      "title": "'Team Byte Brigade', 'Official eligibility' and 'Focus areas' cards are shown",
+      "type": "assert"
+    },
+    {
+      "title": "'Problems to redo' tagged '3 due' lists 'Lab Network Repair', 'Campus Wi-Fi Towers' and 'Library Paths'",
+      "type": "assert"
+    }
+  ]
+}

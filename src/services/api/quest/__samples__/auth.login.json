@@ -1,0 +1,16 @@
+{
+  "token_type": "Bearer",
+  "access_token": "sample-access-token",
+  "expires_in": 3600,
+  "refresh_token": "sample-refresh-token",
+  "refresh_expires_in": 2592000,
+  "user": {
+    "id": 16,
+    "display_name": "Test Student",
+    "first_name": "Test",
+    "last_name": "",
+    "email": "teststudent@example.test",
+    "avatar_url": "https://secure.gravatar.com/avatar/0701382567c98f488f6dc70bf38b4824c689b63fb649ad67206ced3a88e0afca?s=96&d=mm&r=g",
+    "roles": ["subscriber"]
+  }
+}

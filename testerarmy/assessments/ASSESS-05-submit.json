@@ -1,0 +1,92 @@
+{
+  "title": "ASSESS-05 Submit the paper",
+  "description": "Finish shows counts, Submit shows the Submitted screen and Completed lists it.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Assessments' on the Learn screen",
+      "type": "act"
+    },
+    {
+      "title": "The 'Assessments' heading shows with the 'Good to know' note",
+      "type": "assert"
+    },
+    {
+      "title": "On the 'DSA weekly checkpoint' card tap 'Start'",
+      "type": "act"
+    },
+    {
+      "title": "Tick 'I'm ready and understand these rules'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Start now'",
+      "type": "act"
+    },
+    {
+      "title": "The paper opens with 'DSA weekly checkpoint', 'Section A: Concepts · question 1 of 8', a timer near 30:00 and an 'Exit' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the first answer option",
+      "type": "act"
+    },
+    {
+      "title": "Scroll down and tap 'Finish and submit'",
+      "type": "act"
+    },
+    {
+      "title": "'Submit your answers?' shows 1 Answered, 11 Not answered, 0 Flagged and 'Unanswered questions score zero.'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Keep working'",
+      "type": "act"
+    },
+    {
+      "title": "The paper is still shown",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Finish and submit' again and tap 'Submit'",
+      "type": "act"
+    },
+    {
+      "title": "'Submitted' shows 'You answered 1 of 12.' with 'Back to Today' and 'See completed'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'See completed'",
+      "type": "act"
+    },
+    {
+      "title": "The Completed tab shows 'DSA weekly checkpoint' at the top with 'Result not released yet' and 'Your faculty publishes results soon'",
+      "type": "assert"
+    }
+  ]
+}

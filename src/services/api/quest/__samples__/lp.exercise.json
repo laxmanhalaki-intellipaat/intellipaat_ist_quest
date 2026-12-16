@@ -1,0 +1,33 @@
+{
+ "id": 4,
+ "title": "Think Python: Chapters 1 and 2",
+ "type": "pdf",
+ "baseXp": 20,
+ "completed": false,
+ "videoEmbed": null,
+ "contentHtml": "<p>Read chapter 1 (The way of the program) and chapter 2 (Variables, expressions and statements) of <em>Think Python</em>, 2nd edition, by Allen B. Downey. The book is free to read and share.</p>\n<p><a href=\"https://greenteapress.com/thinkpython2/thinkpython2.pdf\" rel=\"noopener\" target=\"_blank\">Open the document</a></p>\n",
+ "kind": "pdf",
+ "pathId": 1,
+ "subject": {
+  "id": 1,
+  "name": "Python Foundations"
+ },
+ "level": {
+  "key": "beginner",
+  "name": "Getting started"
+ },
+ "status": "not_started",
+ "submissionState": "not_started",
+ "earnedXp": 0,
+ "estimatedMinutes": 30,
+ "pdfUrl": "https://greenteapress.com/thinkpython2/thinkpython2.pdf",
+ "labId": null,
+ "quizId": null,
+ "skip": {
+  "allowed": false,
+  "limit": 0,
+  "used": 0,
+  "remaining": 0,
+  "already": false
+ }
+}

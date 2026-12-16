@@ -1,0 +1,68 @@
+{
+  "title": "MENT-02 Ask the mentor a question",
+  "description": "Composer rejects short text and sends a question.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'Ask your mentor' chat icon in the top header",
+      "type": "act"
+    },
+    {
+      "title": "A page shows 'Neha Krishnan' with 'Your mentor \u00b7 usually replies within 24 working hours' and an 'Ask a question' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Ask a question'",
+      "type": "act"
+    },
+    {
+      "title": "'Ask Neha' shows 'About Something else' and a 'Send to Neha' button",
+      "type": "assert"
+    },
+    {
+      "title": "Type 'Help?' and tap 'Send to Neha'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Add a little more detail so Neha can help' appears",
+      "type": "assert"
+    },
+    {
+      "title": "Replace the text with 'How do I pick between a list and a set?' and tap 'Send to Neha'",
+      "type": "act"
+    },
+    {
+      "title": "'Sent to Neha' is shown with a 'View' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'View'",
+      "type": "act"
+    },
+    {
+      "title": "The thread 'How do I pick between a list and a set?' shows 'Waiting for reply'",
+      "type": "assert"
+    }
+  ]
+}

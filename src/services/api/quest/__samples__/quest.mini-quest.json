@@ -1,0 +1,36 @@
+{
+  "id": 4,
+  "schedule_id": 1,
+  "title": "Daily Warm-up",
+  "description": "Solve any one of today's two problems to keep your streak going.",
+  "is_mandatory": false,
+  "occurrence_key": "2026-12-14",
+  "opens_at": "2026-12-13T18:30:00+00:00",
+  "closes_at": "2026-12-14T18:29:00+00:00",
+  "window": "open",
+  "state": "not_started",
+  "completion": {
+    "type": "min_solved",
+    "min": 1
+  },
+  "items_done": 0,
+  "items_total": 2,
+  "completed_at": null,
+  "problems": [
+    {
+      "problem_id": 3,
+      "slug": "reverse-the-words",
+      "title": "Reverse the Words",
+      "difficulty": "easy",
+      "solved": false
+    },
+    {
+      "problem_id": 2,
+      "slug": "balanced-brackets",
+      "title": "Balanced Brackets",
+      "difficulty": "easy",
+      "solved": false
+    }
+  ],
+  "xp": 15
+}

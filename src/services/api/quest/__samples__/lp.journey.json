@@ -1,0 +1,56 @@
+{
+ "path": {
+  "id": 1,
+  "name": "Year 1 Programming Path",
+  "description": "Your first-year LearnPath: Python first, then data structures, then SQL. Finish a subject to unlock the next one.",
+  "semester": {
+   "id": 1,
+   "name": "Year 1"
+  }
+ },
+ "mainFlow": [
+  {
+   "id": 1,
+   "name": "Python Foundations",
+   "description": "Write your first Python programs: values and variables, input and output, decisions and loops. Start here if you have never programmed before.",
+   "prerequisiteIds": [],
+   "lockState": {
+    "status": "available"
+   },
+   "completedCount": 3,
+   "totalCount": 6,
+   "completionPercent": 50
+  },
+  {
+   "id": 2,
+   "name": "Data Structures in Python",
+   "description": "Lists, tuples, dictionaries and sets, and when to use each. See how stacks and queues work and how to judge the cost of an operation with Big-O.",
+   "prerequisiteIds": [
+    1
+   ],
+   "lockState": {
+    "status": "locked",
+    "message": "Complete \"Python Foundations\" first"
+   },
+   "completedCount": 0,
+   "totalCount": 5,
+   "completionPercent": 0
+  },
+  {
+   "id": 3,
+   "name": "SQL and Databases",
+   "description": "Store and query data with SQL: tables and keys, SELECT with WHERE and ORDER BY, joins and grouping. The base for every backend and data project.",
+   "prerequisiteIds": [
+    2
+   ],
+   "lockState": {
+    "status": "locked",
+    "message": "Complete \"Data Structures in Python\" first"
+   },
+   "completedCount": 0,
+   "totalCount": 5,
+   "completionPercent": 0
+  }
+ ],
+ "branches": []
+}

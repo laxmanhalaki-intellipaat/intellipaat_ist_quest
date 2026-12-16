@@ -1,0 +1,34 @@
+{
+  "id": 1,
+  "subject": "How do I test the India time conversion?",
+  "context": "task",
+  "context_id": 2,
+  "status": "open",
+  "awaiting": "mentee",
+  "reply_due_at": null,
+  "messages": [
+    {
+      "id": 4,
+      "body": "You asked for a test of the India time conversion. Should I freeze the clock, or is it enough to pass a fixed UTC datetime to the helper?",
+      "at": "2026-12-13T12:30:38+00:00",
+      "mine": true,
+      "author": "Test Student"
+    },
+    {
+      "id": 5,
+      "body": "Pass a fixed datetime: 23:30 UTC on 1 March should show as 05:00 on 2 March in Asia/Kolkata. No need to freeze the clock. Add one more case for a viewer in UTC so we know nothing else changed.",
+      "at": "2026-12-14T03:30:38+00:00",
+      "mine": false,
+      "author": "Ethan External Mentor"
+    }
+  ],
+  "last": {
+    "body": "Pass a fixed datetime: 23:30 UTC on 1 March should show as 05:00 on 2 March in Asia/Kolkata. No need to freeze the clock. Add one more case for a viewer in UTC so we know nothing else changed.",
+    "at": "2026-12-14T03:30:38+00:00",
+    "mine": false,
+    "author": "Ethan External Mentor"
+  },
+  "unread": true,
+  "message_count": 2,
+  "server_time": "2026-12-15T06:53:55+00:00"
+}

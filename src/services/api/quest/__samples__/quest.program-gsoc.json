@@ -1,0 +1,176 @@
+{
+ "id": 2,
+ "program": "gsoc",
+ "title": "Open Source Mentorship: Pune Winter 2026",
+ "season": "2026-27",
+ "description": "Twelve weeks of real open-source work, a few hours a week. Each student gets one mentor, small weekly tasks and written reviews, and ends with a project proposal ready for GSoC 2027.",
+ "summary": "Twelve weeks of real open-source work, a few hours a week. Each student gets one mentor, small weekly tasks and written reviews, and ends with a project proposal ready for GSoC 2027.",
+ "applications_open_at": "2026-10-30T06:30:38+00:00",
+ "applications_close_at": "2026-11-14T06:30:38+00:00",
+ "starts_at": "2026-11-23T06:30:38+00:00",
+ "ends_at": "2027-02-15T06:30:38+00:00",
+ "capacity": 15,
+ "seats_left": 14,
+ "participation": "individual",
+ "status": "active",
+ "questions": [],
+ "stages": [],
+ "can_apply": false,
+ "teams": null,
+ "application": {
+  "id": 2,
+  "status": "selected",
+  "submitted_at": "2026-11-06T06:30:38+00:00",
+  "answers": {},
+  "team": null
+ },
+ "is_mentee": true,
+ "mentor": {
+  "id": 10,
+  "name": "Ethan External Mentor",
+  "since": "2026-11-23T06:30:38+00:00"
+ },
+ "milestones": [
+  {
+   "id": 1,
+   "title": "Set up the project and make a first contribution",
+   "description": "Fork the project, get the tests running on your laptop and land one small pull request.",
+   "ordinal": 1,
+   "due_at": "2026-12-04T18:29:00+00:00",
+   "status": "approved",
+   "scope": "mine"
+  },
+  {
+   "id": 2,
+   "title": "Fix two beginner issues",
+   "description": "Pick two issues labelled good first issue, fix them with tests and get both reviewed.",
+   "ordinal": 2,
+   "due_at": "2026-12-18T18:29:00+00:00",
+   "status": "in_progress",
+   "scope": "mine"
+  },
+  {
+   "id": 8,
+   "title": "Mid-program demo day",
+   "description": "Every mentee shows their progress to the cohort in five minutes: what you fixed, what you learned and what your proposal will be about.",
+   "ordinal": 3,
+   "due_at": "2026-12-25T12:30:00+00:00",
+   "status": "planned",
+   "scope": "cohort"
+  },
+  {
+   "id": 3,
+   "title": "Write your project proposal",
+   "description": "A two-page proposal: the problem, your plan week by week, and how you will test it.",
+   "ordinal": 3,
+   "due_at": "2027-01-08T18:29:00+00:00",
+   "status": "planned",
+   "scope": "mine"
+  },
+  {
+   "id": 4,
+   "title": "Final demo and write-up",
+   "description": "Show what you built to the cohort and write a short blog post about it.",
+   "ordinal": 4,
+   "due_at": "2027-02-12T18:29:00+00:00",
+   "status": "planned",
+   "scope": "mine"
+  }
+ ],
+ "can_report": true,
+ "report_weeks": [
+  {
+   "week": "2026-W51",
+   "week_starts_on": "2026-12-14",
+   "week_ends_on": "2026-12-20",
+   "due_at": "2026-12-21T18:30:00+00:00",
+   "report_id": null,
+   "status": null
+  },
+  {
+   "week": "2026-W50",
+   "week_starts_on": "2026-12-07",
+   "week_ends_on": "2026-12-13",
+   "due_at": "2026-12-14T18:30:00+00:00",
+   "report_id": 1,
+   "status": "submitted"
+  },
+  {
+   "week": "2026-W49",
+   "week_starts_on": "2026-11-30",
+   "week_ends_on": "2026-12-06",
+   "due_at": "2026-12-07T18:30:00+00:00",
+   "report_id": null,
+   "status": null
+  },
+  {
+   "week": "2026-W48",
+   "week_starts_on": "2026-11-23",
+   "week_ends_on": "2026-11-29",
+   "due_at": "2026-11-30T18:30:00+00:00",
+   "report_id": null,
+   "status": null
+  }
+ ],
+ "weekly_reports": [
+  {
+   "id": 1,
+   "week": "2026-W50",
+   "week_starts_on": "2026-12-07",
+   "week_ends_on": "2026-12-13",
+   "due_at": "2026-12-14T18:30:00+00:00",
+   "done": "Sent the first version of the fix for issue #214 (event dates in UTC) and read the review comments. Paired with a second-year student on running the tests on Windows.",
+   "next": "Add the 23:30 UTC test the mentor asked for, move the helper to utils/dates.py and pick my second issue.",
+   "blockers": "None right now. The CI on my fork is slow (about 20 minutes a run).",
+   "hours": 7.5,
+   "status": "submitted",
+   "submitted_at": "2026-12-13T14:30:00+00:00",
+   "updated_at": "2026-12-13T14:30:00+00:00",
+   "revision": 1,
+   "can_edit": true
+  }
+ ],
+ "reviews": [
+  {
+   "id": 1,
+   "cohort_id": 2,
+   "target_type": "milestone",
+   "target_id": 1,
+   "rating": 4,
+   "comments": "Good start. You set up the project on your own, wrote down the missing steps and your first PR was merged within a week. Next time, open the PR as a draft early so we can catch the path problem sooner, and keep your commit messages in the imperative (\"Add\", not \"Added\").",
+   "mentor": {
+    "id": 10,
+    "name": "Ethan External Mentor"
+   },
+   "status": "shared",
+   "created_at": "2026-12-13T06:41:15+00:00",
+   "updated_at": "2026-12-13T06:41:15+00:00",
+   "mentee_response": "none",
+   "mentee_response_text": null,
+   "mentee_responded_at": null,
+   "can_respond": true
+  }
+ ],
+ "can_add_pull_request": true,
+ "pull_requests": [
+  {
+   "id": 1,
+   "repo": "ist-demo/events-core",
+   "number": 231,
+   "title": "Add the PYTHONPATH step to CONTRIBUTING.md",
+   "url": "https://github.com/ist-demo/events-core/pull/231",
+   "state": "merged",
+   "is_draft": false,
+   "additions": 6,
+   "deletions": 1,
+   "opened_at": "2026-11-29T06:41:15+00:00",
+   "merged_at": "2026-12-03T06:41:15+00:00",
+   "closed_at": "2026-12-03T06:41:15+00:00",
+   "source": "api",
+   "verification": "auto",
+   "tracked_repo": true,
+   "created_at": "2026-11-29T06:41:15+00:00"
+  }
+ ],
+ "server_time": "2026-12-15T14:36:21+00:00"
+}

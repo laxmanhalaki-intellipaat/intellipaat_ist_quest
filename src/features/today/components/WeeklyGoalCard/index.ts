@@ -1,0 +1,1 @@
+export { WeeklyGoalCard } from './WeeklyGoalCard';

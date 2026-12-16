@@ -1,0 +1,102 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+
+/** Learn tab stack (keeps the tab bar). */
+export type LearnStackParamList = {
+  /** skill roadmap; `skillId` selects that skill's tab */
+  Learn: { skillId?: string } | undefined;
+  /** checkpoints, semester assessments, level tests */
+  Assessments: { tab?: 'todo' | 'completed' } | undefined;
+  /** learning path (/lp): Learn XP, subjects in order, XP ledger, leaderboard */
+  LearnPath: { pathId?: number } | undefined;
+  /** one subject of a path: its levels and exercises */
+  LearnSubject: { subjectId: string; pathId?: number };
+};
+
+/** Compete tab stack (keeps the tab bar). */
+export type CompeteStackParamList = {
+  Compete: undefined;
+  Programs: undefined;
+};
+
+export type MainTabParamList = {
+  TodayTab: undefined;
+  LearnTab: NavigatorScreenParams<LearnStackParamList> | undefined;
+  PracticeTab: { tab?: 'for' | 'all' | 'quests' | 'saved' } | undefined;
+  CompeteTab: NavigatorScreenParams<CompeteStackParamList> | undefined;
+  ProgressTab:
+    | {
+        tab?: 'overview' | 'passport' | 'badges' | 'board' | 'xp' | 'appeals';
+      }
+    | undefined;
+};
+
+/** How a problem was opened in Code Lab: practice, today's quest or a live contest (hints off). */
+export type CodeLabMode = 'practice' | 'quest' | 'contest';
+
+export type RootStackParamList = {
+  /** First launch only: intro slides before Sign in */
+  Onboarding: undefined;
+  /** Logged out: LMS username / email + password */
+  SignIn: undefined;
+  /** Logged out: Sign in → "Forgot your password?" (emailed code + new password) */
+  ForgotPassword: { login?: string } | undefined;
+  /** Logged out: opened by the LMS link istquest://sso?token=… */
+  Sso: { token?: string; start?: 'diagnostic' | 'today' } | undefined;
+  /** Signed in but Quest isn't open for this student (not eligible / paused) */
+  AccessBlocked: undefined;
+  Main: NavigatorScreenParams<MainTabParamList> | undefined;
+  /** 10-question level check (suggestion only) */
+  Diagnostic: undefined;
+  /** full-screen editor for one problem */
+  /**
+   * problemId = numeric id or slug. Context (sent on problem, draft, run and
+   * submit): questId = mini-quest occurrence id, contestId, assignmentId;
+   * none → practice.
+   */
+  CodeLab: {
+    problemId: string;
+    mode?: CodeLabMode;
+    questId?: string;
+    contestId?: string;
+    assignmentId?: string;
+  };
+  /** live contest room */
+  ContestRoom: { contestId: string };
+  /** a finished contest: rank, per-problem results, "not final yet" */
+  ContestResults: { contestId: string };
+  /** hackathon hub: team, milestones, submission, referrals */
+  Hackathon: { hackathonId: string };
+  /** timed assessment paper (autosaves, resumes) */
+  AssessmentAttempt: { assessmentId: string; diagnostic?: boolean };
+  /** in-app PDF / image viewer (services/links/openLink) */
+  DocumentViewer: { url: string; kind: 'pdf' | 'image'; title?: string };
+  /** one program (GSoC, ICPC, hackathon cohort): apply, stages, milestones, reports, reviews, PRs, interview */
+  Program: { programId: string };
+  /** one learning-path exercise: reading, video, PDF or quiz (code labs open on the web) */
+  LearnExercise: { exerciseId: string; pathId?: number };
+  /** one Passport achievement: details, evidence, history */
+  PassportAchievement: { achievementId: string };
+  /** a program task / PR with its conversation */
+  ProgramTask: { taskId: string };
+  /** "My mentor": threads, ask a question */
+  Mentor: undefined;
+  /** one mentor thread (doubt or task) */
+  MentorThread: { threadId: string };
+  Notifications: undefined;
+  /** avatar → account menu */
+  Account: undefined;
+  Profile: undefined;
+  /** Account / My Profile → Change password */
+  ChangePassword: undefined;
+  Passport: undefined;
+};
+
+export type RootStackScreenProps<T extends keyof RootStackParamList> =
+  NativeStackScreenProps<RootStackParamList, T>;
+
+declare global {
+  namespace ReactNavigation {
+    interface RootParamList extends RootStackParamList {}
+  }
+}

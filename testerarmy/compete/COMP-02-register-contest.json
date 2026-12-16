@@ -1,0 +1,84 @@
+{
+  "title": "COMP-02 Register for a contest",
+  "description": "Three-step registration sheet needs 'I agree' before Register.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down and tap 'Register · takes 1 min' on 'IST Code Sprint: December'",
+      "type": "act"
+    },
+    {
+      "title": "A sheet shows 'Step 1 of 3 · Eligibility' and \"You're eligible\"",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Continue'",
+      "type": "act"
+    },
+    {
+      "title": "'Step 2 of 3 · Your details' shows 'Name on the scoreboard' and 'Preferred language' with Python, C++ and Java",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Continue'",
+      "type": "act"
+    },
+    {
+      "title": "'Step 3 of 3 · Rules' lists 3 rules and an 'I agree to the contest rules' checkbox",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Register' without ticking the checkbox",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Please tick \"I agree\" to continue'",
+      "type": "assert"
+    },
+    {
+      "title": "Tick 'I agree to the contest rules' and tap 'Register'",
+      "type": "act"
+    },
+    {
+      "title": "The sheet shows 'Registered' and 'We will remind you 1 hour before it starts.'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Done'",
+      "type": "act"
+    },
+    {
+      "title": "'IST Code Sprint: December' shows a 'Registered' chip, '413 / 600' and 'Add reminder'",
+      "type": "assert"
+    }
+  ]
+}

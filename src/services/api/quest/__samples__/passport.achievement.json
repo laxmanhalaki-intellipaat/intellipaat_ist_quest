@@ -1,0 +1,107 @@
+{
+ "id": 2,
+ "student_id": 16,
+ "category": {
+  "id": 3,
+  "code": "skill_level",
+  "name": "Skill level",
+  "group": "technical",
+  "section": "skill",
+  "manual_allowed": false,
+  "secondary_review": false,
+  "secondary_review_mode": "none",
+  "default_visibility": "public_eligible"
+ },
+ "achievement_type": "skill_level",
+ "source_system": "quest",
+ "source_label": "IST Quest",
+ "self_reported": false,
+ "title": "C Programming: level 2",
+ "issuer": "IST Quest",
+ "start_date": null,
+ "end_date": "2026-12-02",
+ "student_role": null,
+ "outcome_type": "completion",
+ "status": "verified",
+ "revision": 1,
+ "version": 1,
+ "visibility": "public_eligible",
+ "semester_id": 1,
+ "possible_duplicate_of": null,
+ "submitted_at": null,
+ "verified_at": "2026-12-02T10:30:00+00:00",
+ "revoked_at": null,
+ "created_at": "2026-12-02T10:30:04+00:00",
+ "updated_at": "2026-12-02T10:30:04+00:00",
+ "description": "",
+ "contribution": "",
+ "team_ref": null,
+ "details": {
+  "skill_key": "c_programming",
+  "skill_name": "C Programming",
+  "skill_group": "Programming",
+  "level": 2,
+  "level_label": "Intermediate",
+  "framework_version": "2026.1"
+ },
+ "money": null,
+ "can_share_amount": false,
+ "evidence": [
+  {
+   "id": 2,
+   "kind": "source_event",
+   "label": "IST Quest record skill:c_programming:2:16",
+   "url": null,
+   "file_name": null,
+   "mime": null,
+   "size_bytes": null,
+   "scan_status": "not_applicable",
+   "created_at": "2026-12-02T10:30:04+00:00"
+  }
+ ],
+ "history": [
+  {
+   "revision": 1,
+   "change_source": "owner_system",
+   "created_at": "2026-12-02T10:30:04+00:00",
+   "snapshot": {
+    "title": "C Programming: level 2",
+    "issuer": "IST Quest",
+    "status": "verified",
+    "details": {
+     "level": 2,
+     "skill_key": "c_programming",
+     "skill_name": "C Programming",
+     "level_label": "Intermediate",
+     "skill_group": "Programming",
+     "framework_version": "2026.1"
+    },
+    "end_date": "2026-12-02",
+    "evidence": [
+     {
+      "url": null,
+      "kind": "source_event",
+      "checksum": null,
+      "file_name": null
+     }
+    ],
+    "team_ref": null,
+    "start_date": null,
+    "category_id": "3",
+    "description": null,
+    "semester_id": "1",
+    "contribution": null,
+    "outcome_type": "completion",
+    "student_role": null,
+    "achievement_type": "skill_level"
+   }
+  }
+ ],
+ "reviews": [],
+ "corrections": [],
+ "featured": null,
+ "can_edit": false,
+ "can_submit": false,
+ "can_request_correction": true,
+ "can_nominate": false
+}

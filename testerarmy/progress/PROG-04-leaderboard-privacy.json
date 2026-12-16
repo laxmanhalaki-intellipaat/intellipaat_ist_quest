@@ -1,0 +1,80 @@
+{
+  "title": "PROG-04 Leaderboard and privacy",
+  "description": "Scope chips, alias and hide-me choices.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Progress' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Progress' heading shows with an 'Open Passport' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'Leaderboard' tab (scroll the tabs sideways if needed)",
+      "type": "act"
+    },
+    {
+      "title": "Chips 'My batch', 'My campus', 'All IST' show with 'My batch' selected, and the table header shows 'Rank', 'Student', 'XP this week'",
+      "type": "assert"
+    },
+    {
+      "title": "'Ishita Rao' is rank 1 and a highlighted row shows the student's name with '(you)'",
+      "type": "assert"
+    },
+    {
+      "title": "Tick 'Show an alias'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Others now see you as quiet_comet' appears and the highlighted row shows 'quiet_comet (you)'",
+      "type": "assert"
+    },
+    {
+      "title": "Tick 'Hide me from public boards'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'You are hidden from public boards. You still see your own rank' appears",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'All IST'",
+      "type": "act"
+    },
+    {
+      "title": "The table reloads and still shows the '(you)' row",
+      "type": "assert"
+    },
+    {
+      "title": "Untick both boxes",
+      "type": "act"
+    },
+    {
+      "title": "Messages 'Others now see your name' and 'You appear on public boards again' appear",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "slug": "ist-build-sprint-2027",
+   "title": "IST Build Sprint 2027",
+   "origin": "internal",
+   "mode": "hybrid",
+   "organiser": "IST Quest team",
+   "external_url": null,
+   "summary": "A 30-hour build sprint for IST students. Pick a track, form a team of 2 to 4 from your campus and build something that makes campus life better. Mentors drop&hellip;",
+   "registration_opens_at": "2026-12-11T15:49:10+00:00",
+   "registration_closes_at": "2026-12-26T18:29:00+00:00",
+   "starts_at": "2026-12-28T03:30:00+00:00",
+   "ends_at": "2026-12-29T12:30:00+00:00",
+   "team_min": 2,
+   "team_max": 4,
+   "status": "registration_open",
+   "registration": null
+  }
+ ],
+ "server_time": "2026-12-15T14:34:29+00:00"
+}

@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "id": 5,
+      "slug": "number-of-islands",
+      "title": "Number of Islands",
+      "difficulty": "medium",
+      "problem_type": "stdio",
+      "tags": ["graphs", "bfs", "grid"],
+      "status": "unsolved",
+      "bookmarked": true,
+      "skill": {
+        "id": 1,
+        "title": "Python"
+      },
+      "level": 3,
+      "est_minutes": 30
+    },
+    {
+      "id": 4,
+      "slug": "maximum-subarray-sum",
+      "title": "Maximum Subarray Sum",
+      "difficulty": "medium",
+      "problem_type": "stdio",
+      "tags": ["arrays", "dynamic-programming"],
+      "status": "attempted",
+      "bookmarked": false,
+      "skill": {
+        "id": 2,
+        "title": "Data Structures and Algorithms"
+      },
+      "level": 1,
+      "est_minutes": 30
+    },
+    {
+      "id": 3,
+      "slug": "reverse-the-words",
+      "title": "Reverse the Words",
+      "difficulty": "easy",
+      "problem_type": "stdio",
+      "tags": ["strings"],
+      "status": "solved",
+      "bookmarked": false,
+      "skill": {
+        "id": 1,
+        "title": "Python"
+      },
+      "level": 1,
+      "est_minutes": 15
+    },
+    {
+      "id": 2,
+      "slug": "balanced-brackets",
+      "title": "Balanced Brackets",
+      "difficulty": "easy",
+      "problem_type": "stdio",
+      "tags": ["stack", "strings"],
+      "status": "solved",
+      "bookmarked": false,
+      "skill": {
+        "id": 2,
+        "title": "Data Structures and Algorithms"
+      },
+      "level": 2,
+      "est_minutes": 15
+    },
+    {
+      "id": 1,
+      "slug": "two-sum",
+      "title": "Two Sum",
+      "difficulty": "easy",
+      "problem_type": "stdio",
+      "tags": ["arrays", "hashing"],
+      "status": "solved",
+      "bookmarked": false,
+      "skill": {
+        "id": 2,
+        "title": "Data Structures and Algorithms"
+      },
+      "level": 1,
+      "est_minutes": 15
+    }
+  ],
+  "total": 5,
+  "page": 1,
+  "per_page": 5
+}

@@ -1,0 +1,83 @@
+import React from 'react';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { http, HttpResponse } from 'msw';
+import { resetQuestMock } from '@services/api/quest/questMock';
+import { server } from '@test/msw/server';
+import { renderWithProviders } from '@test/renderWithProviders';
+import { TodayScreen } from '../TodayScreen';
+
+const mockNavigate = jest.fn();
+jest.mock('@react-navigation/native', () => ({
+  ...jest.requireActual('@react-navigation/native'),
+  useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn() }),
+}));
+
+beforeEach(() => {
+  resetQuestMock();
+  mockNavigate.mockClear();
+});
+
+// Samples: Monday 14 Dec 2026, 3:55 PM IST; Daily Warm-up open (0 of 2),
+// Week 1 assignment due Fri (1 of 3), a mentor reply waiting.
+describe('TodayScreen', () => {
+  it('builds the plan, streak, skills, coming up and mentor note from /quest/home', async () => {
+    await renderWithProviders(<TodayScreen />);
+    expect(await screen.findByText('Welcome Test 👋')).toBeTruthy();
+    expect(screen.getByTestId('today.plan.summary')).toHaveTextContent(
+      '0 of 3 done',
+    );
+    expect(screen.getByTestId('today.streak.days')).toHaveTextContent('4 days');
+    expect(screen.getByTestId('today.skill.2')).toBeTruthy();
+    expect(screen.getByText('December Long Challenge')).toBeTruthy();
+    expect(screen.getByTestId('today.mentorNote')).toBeTruthy();
+  });
+
+  it('ticking a step updates the summary', async () => {
+    const { store } = await renderWithProviders(<TodayScreen />);
+    await screen.findByTestId('today.plan');
+    await fireEvent.press(screen.getByTestId('today.plan.tick.0'));
+    expect(screen.getByTestId('today.plan.summary')).toHaveTextContent(
+      '1 of 3 done',
+    );
+    await waitFor(() =>
+      expect(store.getState().today.data?.plan[0].done).toBe(true),
+    );
+  });
+
+  it('opens the quest problem in Code Lab and the live contest room', async () => {
+    await renderWithProviders(<TodayScreen />);
+    await fireEvent.press(await screen.findByTestId('today.plan.action.1'));
+    expect(mockNavigate).toHaveBeenCalledWith('CodeLab', {
+      problemId: '3',
+      mode: 'quest',
+      questId: '4',
+    });
+    await fireEvent.press(
+      screen.getByTestId('today.comingUp.contest-2.action'),
+    );
+    expect(mockNavigate).toHaveBeenCalledWith('ContestRoom', {
+      contestId: '2',
+    });
+  });
+
+  it('marks the mentor note as read', async () => {
+    await renderWithProviders(<TodayScreen />);
+    await fireEvent.press(
+      await screen.findByTestId('today.mentorNote.markRead'),
+    );
+    expect(await screen.findByTestId('today.mentorNote.read')).toBeTruthy();
+  });
+
+  it('shows an error with retry when /quest/home fails', async () => {
+    server.use(
+      http.get('*/quest/home', () =>
+        HttpResponse.json(
+          { code: 'x', message: 'down', data: { status: 500 } },
+          { status: 500 },
+        ),
+      ),
+    );
+    await renderWithProviders(<TodayScreen />);
+    expect(await screen.findByTestId('today.error')).toBeTruthy();
+  });
+});

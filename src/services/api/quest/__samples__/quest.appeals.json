@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "object_type": "contest",
+      "object_id": 5,
+      "subject": "Contest: November Warm-up",
+      "about": "score",
+      "text": "My solution to A was accepted at minute 34, but the board counts two wrong attempts before it. The second one was a compile error, and the rules say compile errors are not counted, so my penalty should be 54, not 74.",
+      "status": "rejected",
+      "decision_note": "We checked the judge log: both earlier attempts on A were Wrong Answer on test 3, not compile errors, so the 20-minute penalty for each stands. Your rank does not change.",
+      "decided_at": "2026-11-25T16:00:00+00:00",
+      "created_at": "2026-11-24T16:00:00+00:00",
+      "can_withdraw": false
+    }
+  ],
+  "about_options": [
+    {
+      "key": "score",
+      "label": "Score"
+    },
+    {
+      "key": "verdict",
+      "label": "Verdict"
+    },
+    {
+      "key": "problem",
+      "label": "Problem"
+    },
+    {
+      "key": "ruling",
+      "label": "Ruling"
+    },
+    {
+      "key": "other",
+      "label": "Other"
+    }
+  ],
+  "server_time": "2026-12-15T09:33:04+00:00"
+}

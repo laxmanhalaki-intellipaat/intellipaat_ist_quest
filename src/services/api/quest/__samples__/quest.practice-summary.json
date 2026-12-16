@@ -1,0 +1,14 @@
+{
+  "unique_solved": 5,
+  "attempted": 7,
+  "submissions": 10,
+  "first_attempt_solved": 3,
+  "first_attempt_accuracy": 42.9,
+  "by_difficulty": {
+    "easy": 5,
+    "medium": 0,
+    "hard": 0
+  },
+  "active_days_30": 6,
+  "last_activity_at": "2026-12-14T04:30:38+00:00"
+}

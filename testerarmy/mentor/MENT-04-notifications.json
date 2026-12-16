@@ -1,0 +1,60 @@
+{
+  "title": "MENT-04 Notifications",
+  "description": "Notifications list, unread dots, open and mark all read.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'Notifications' bell icon in the top header",
+      "type": "act"
+    },
+    {
+      "title": "A card titled 'Notifications' shows 'Also shown in your IST LMS notification centre.'",
+      "type": "assert"
+    },
+    {
+      "title": "The list shows 'Today's daily quest is live', 'Neha replied on \"Fix date parsing in csv importer\"', 'DSA weekly checkpoint is open until Wed, 6:00 PM' and 'Drill #13 result is final: 7th place'",
+      "type": "assert"
+    },
+    {
+      "title": "The first two items show an orange unread dot and 'Mark all read' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Mark all read'",
+      "type": "act"
+    },
+    {
+      "title": "No unread dots remain and 'Mark all read' is gone",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Neha replied on \"Fix date parsing in csv importer\"'",
+      "type": "act"
+    },
+    {
+      "title": "The task page 'Fix date parsing in csv importer' opens",
+      "type": "assert"
+    }
+  ]
+}

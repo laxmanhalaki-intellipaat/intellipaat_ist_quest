@@ -1,0 +1,64 @@
+{
+  "title": "PRGM-05 Program task thread",
+  "description": "Open a task thread and send a reply.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap the 'Programs' card",
+      "type": "act"
+    },
+    {
+      "title": "A page titled 'Programs' is shown with 'How it works' on the right",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Continue', then tap 'Open thread' next to 'Fix date parsing in csv importer'",
+      "type": "act"
+    },
+    {
+      "title": "The page title is 'Fix date parsing in csv importer' tagged 'In review', with a '\u2190 Programs' button",
+      "type": "assert"
+    },
+    {
+      "title": "Messages from 'Neha Krishnan \u00b7 Mentor' and 'You' are shown",
+      "type": "assert"
+    },
+    {
+      "title": "'Task details' shows Status 'In review', Type 'Bug fix', Due 'Tue, 8 Dec' and Pull request '#482 \u00b7 Open'",
+      "type": "assert"
+    },
+    {
+      "title": "Type 'Old format works now.' in 'Reply on this task' and tap 'Send'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Reply sent. Neha gets a notification' appears and the reply shows under 'You \u00b7 Just now'",
+      "type": "assert"
+    }
+  ]
+}

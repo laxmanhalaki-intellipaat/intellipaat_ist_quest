@@ -1,0 +1,55 @@
+{
+  "id": 1,
+  "title": "Week 1 practice: Arrays and Strings",
+  "instructions": "Solve all three problems before Sunday night. Use any language you like; late submissions are still accepted.",
+  "set_id": 1,
+  "college_id": 1,
+  "starts_at": "2026-12-11T06:30:38+00:00",
+  "due_at": "2026-12-18T18:29:00+00:00",
+  "late_policy": "allow",
+  "status": "published",
+  "revision": 1,
+  "problems": [
+    {
+      "problem_id": 1,
+      "version_id": 1,
+      "slug": "two-sum",
+      "title": "Two Sum",
+      "difficulty": "easy",
+      "required": true,
+      "points": null,
+      "solved_here": true,
+      "attempted": true
+    },
+    {
+      "problem_id": 3,
+      "version_id": 3,
+      "slug": "reverse-the-words",
+      "title": "Reverse the Words",
+      "difficulty": "easy",
+      "required": true,
+      "points": null,
+      "solved_here": false,
+      "attempted": true
+    },
+    {
+      "problem_id": 4,
+      "version_id": 4,
+      "slug": "maximum-subarray-sum",
+      "title": "Maximum Subarray Sum",
+      "difficulty": "medium",
+      "required": true,
+      "points": null,
+      "solved_here": false,
+      "attempted": true
+    }
+  ],
+  "progress": {
+    "status": "in_progress",
+    "solved": 1,
+    "total": 3,
+    "score": 1,
+    "extended_due_at": null,
+    "completed_at": null
+  }
+}

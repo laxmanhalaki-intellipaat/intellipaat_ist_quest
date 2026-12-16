@@ -1,0 +1,485 @@
+{
+  "skills": [
+    {
+      "id": 2,
+      "key": "demo-dsa",
+      "title": "Data Structures and Algorithms",
+      "description": "Choose the right data structure and algorithm for a problem and explain its cost.",
+      "model": "HYBRID",
+      "source": "target",
+      "current_level": 0,
+      "target_level": 2,
+      "target_due_at": "2026-12-24T18:29:00+00:00",
+      "exempt": false,
+      "target_state": "at_risk",
+      "next_level_pct": 33.33,
+      "levels": [
+        {
+          "level_no": 1,
+          "label": "Beginner",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 2,
+          "label": "Practitioner",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 3,
+          "label": "Competent",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 4,
+          "label": "Proficient",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 5,
+          "label": "Advanced",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 6,
+          "label": "Expert",
+          "verified": false,
+          "verified_at": null
+        }
+      ],
+      "focus": {
+        "level_no": 1,
+        "label": "Beginner",
+        "outcomes": "Work with arrays and strings; estimate the running time of simple loops with big-O.",
+        "pct": 33.33,
+        "topics": [
+          {
+            "id": 9,
+            "title": "Arrays",
+            "problems": 2,
+            "solved": 1,
+            "links": [],
+            "practice_problem_id": 4,
+            "problem_ids": [4]
+          },
+          {
+            "id": 10,
+            "title": "Strings",
+            "problems": 2,
+            "solved": 2,
+            "links": [],
+            "practice_problem_id": null,
+            "problem_ids": []
+          },
+          {
+            "id": 11,
+            "title": "Big-O for simple loops",
+            "problems": 0,
+            "solved": 0,
+            "links": [],
+            "practice_problem_id": null,
+            "problem_ids": []
+          }
+        ],
+        "steps": [
+          {
+            "id": 10,
+            "type": "problem_count",
+            "title": "Solve 4 L1 practice problems",
+            "mandatory": true,
+            "met": false,
+            "value": 3,
+            "need": 4,
+            "max_attempts": null
+          },
+          {
+            "id": 11,
+            "type": "manual",
+            "title": "Big-O worksheet checked by your faculty",
+            "mandatory": true,
+            "met": true,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          },
+          {
+            "id": 12,
+            "type": "viva",
+            "title": "Explain two of your solutions to your faculty",
+            "mandatory": true,
+            "met": false,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          }
+        ]
+      },
+      "suggested_level": null
+    },
+    {
+      "id": 4,
+      "key": "demo-problem-solving",
+      "title": "Problem Solving",
+      "description": "Read a problem, find an approach, test edge cases and explain why your solution works.",
+      "model": "SEQUENTIAL",
+      "source": "target",
+      "current_level": 1,
+      "target_level": 1,
+      "target_due_at": "2027-01-13T18:29:00+00:00",
+      "exempt": false,
+      "target_state": "met",
+      "next_level_pct": 0,
+      "levels": [
+        {
+          "level_no": 1,
+          "label": "Beginner",
+          "verified": true,
+          "verified_at": "2026-12-02T06:30:38+00:00"
+        },
+        {
+          "level_no": 2,
+          "label": "Practitioner",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 3,
+          "label": "Competent",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 4,
+          "label": "Proficient",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 5,
+          "label": "Advanced",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 6,
+          "label": "Expert",
+          "verified": false,
+          "verified_at": null
+        }
+      ],
+      "focus": {
+        "level_no": 2,
+        "label": "Practitioner",
+        "outcomes": "Find a better approach than brute force and test edge cases before you submit.",
+        "pct": 0,
+        "topics": [
+          {
+            "id": 22,
+            "title": "Greedy choices",
+            "problems": 1,
+            "solved": 0,
+            "links": [],
+            "practice_problem_id": null,
+            "problem_ids": []
+          },
+          {
+            "id": 23,
+            "title": "Number patterns",
+            "problems": 1,
+            "solved": 0,
+            "links": [],
+            "practice_problem_id": null,
+            "problem_ids": []
+          },
+          {
+            "id": 24,
+            "title": "Edge cases",
+            "problems": 1,
+            "solved": 1,
+            "links": [],
+            "practice_problem_id": null,
+            "problem_ids": []
+          }
+        ],
+        "steps": [
+          {
+            "id": 27,
+            "type": "problem_count",
+            "title": "Solve 3 L2 practice problems",
+            "mandatory": true,
+            "met": false,
+            "value": 1,
+            "need": 3,
+            "max_attempts": null
+          },
+          {
+            "id": 28,
+            "type": "manual",
+            "title": "Write an edge-case checklist for one of your solutions",
+            "mandatory": false,
+            "met": false,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          }
+        ]
+      },
+      "suggested_level": null
+    },
+    {
+      "id": 1,
+      "key": "demo-python",
+      "title": "Python",
+      "description": "Write, test and organise Python programs, from your first script to a reusable package.",
+      "model": "SEQUENTIAL",
+      "source": "target",
+      "current_level": 2,
+      "target_level": 3,
+      "target_due_at": "2027-02-12T18:29:00+00:00",
+      "exempt": false,
+      "target_state": "on_track",
+      "next_level_pct": 50,
+      "levels": [
+        {
+          "level_no": 1,
+          "label": "Beginner",
+          "verified": true,
+          "verified_at": "2026-11-14T06:30:38+00:00"
+        },
+        {
+          "level_no": 2,
+          "label": "Practitioner",
+          "verified": true,
+          "verified_at": "2026-12-05T06:30:38+00:00"
+        },
+        {
+          "level_no": 3,
+          "label": "Competent",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 4,
+          "label": "Proficient",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 5,
+          "label": "Advanced",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 6,
+          "label": "Expert",
+          "verified": false,
+          "verified_at": null
+        }
+      ],
+      "focus": {
+        "level_no": 3,
+        "label": "Competent",
+        "outcomes": "Use stacks, sorting and recursion; read and write files; handle errors with try/except.",
+        "pct": 50,
+        "topics": [
+          {
+            "id": 5,
+            "title": "Stacks and queues with lists",
+            "problems": 1,
+            "solved": 1,
+            "links": [],
+            "practice_problem_id": null,
+            "problem_ids": []
+          },
+          {
+            "id": 6,
+            "title": "Sorting and searching",
+            "problems": 1,
+            "solved": 0,
+            "links": [
+              {
+                "title": "Sorting how-to",
+                "url": "https://docs.python.org/3/howto/sorting.html"
+              }
+            ],
+            "practice_problem_id": null,
+            "problem_ids": []
+          },
+          {
+            "id": 7,
+            "title": "Recursion",
+            "problems": 1,
+            "solved": 0,
+            "links": [],
+            "practice_problem_id": 5,
+            "problem_ids": [5]
+          },
+          {
+            "id": 8,
+            "title": "Files and exceptions",
+            "problems": 0,
+            "solved": 0,
+            "links": [
+              {
+                "title": "Python tutorial: errors and exceptions",
+                "url": "https://docs.python.org/3/tutorial/errors.html"
+              }
+            ],
+            "practice_problem_id": null,
+            "problem_ids": []
+          }
+        ],
+        "steps": [
+          {
+            "id": 4,
+            "type": "problem_count",
+            "title": "Solve 3 L3 practice problems",
+            "mandatory": true,
+            "met": false,
+            "value": 1,
+            "need": 3,
+            "max_attempts": null
+          },
+          {
+            "id": 5,
+            "type": "project",
+            "title": "Mini project: command-line expense tracker",
+            "mandatory": true,
+            "met": true,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          },
+          {
+            "id": 6,
+            "type": "viva",
+            "title": "Code walkthrough with your faculty",
+            "mandatory": false,
+            "met": false,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          }
+        ]
+      },
+      "suggested_level": null
+    },
+    {
+      "id": 3,
+      "key": "demo-sql",
+      "title": "SQL",
+      "description": "Query, join and summarise data in a relational database, then design and tune your own schema.",
+      "model": "SEQUENTIAL",
+      "source": "target",
+      "current_level": 0,
+      "target_level": 1,
+      "target_due_at": "2027-01-28T18:29:00+00:00",
+      "exempt": false,
+      "target_state": "on_track",
+      "next_level_pct": 0,
+      "levels": [
+        {
+          "level_no": 1,
+          "label": "Beginner",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 2,
+          "label": "Practitioner",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 3,
+          "label": "Competent",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 4,
+          "label": "Proficient",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 5,
+          "label": "Advanced",
+          "verified": false,
+          "verified_at": null
+        },
+        {
+          "level_no": 6,
+          "label": "Expert",
+          "verified": false,
+          "verified_at": null
+        }
+      ],
+      "focus": {
+        "level_no": 1,
+        "label": "Beginner",
+        "outcomes": "Read data from one table with SELECT, WHERE, ORDER BY and LIMIT.",
+        "pct": 0,
+        "topics": [
+          {
+            "id": 16,
+            "title": "SELECT and WHERE",
+            "problems": 0,
+            "solved": 0,
+            "links": [
+              {
+                "title": "MySQL manual: SELECT",
+                "url": "https://dev.mysql.com/doc/refman/8.0/en/select.html"
+              }
+            ],
+            "practice_problem_id": null,
+            "problem_ids": []
+          },
+          {
+            "id": 17,
+            "title": "ORDER BY and LIMIT",
+            "problems": 0,
+            "solved": 0,
+            "links": [
+              {
+                "title": "MySQL manual: sorting rows",
+                "url": "https://dev.mysql.com/doc/refman/8.0/en/sorting-rows.html"
+              }
+            ],
+            "practice_problem_id": null,
+            "problem_ids": []
+          }
+        ],
+        "steps": [
+          {
+            "id": 19,
+            "type": "practical",
+            "title": "Lab practical: query the college library database",
+            "mandatory": true,
+            "met": false,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          },
+          {
+            "id": 20,
+            "type": "manual",
+            "title": "SQL basics quiz in class",
+            "mandatory": true,
+            "met": false,
+            "value": null,
+            "need": null,
+            "max_attempts": null
+          }
+        ]
+      },
+      "suggested_level": null
+    }
+  ],
+  "server_time": "2026-12-14T10:25:29+00:00"
+}

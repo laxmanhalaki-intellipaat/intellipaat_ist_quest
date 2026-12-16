@@ -1,0 +1,80 @@
+{
+  "title": "PRAC-04 Practice: daily quests and streak calendar",
+  "description": "Streak month calendar, stats and quest cards open Code Lab in quest mode.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "The 'Daily quests' tab shows a small '2' badge",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Daily quests'",
+      "type": "act"
+    },
+    {
+      "title": "A calendar card shows 'December 2026', a '12-day streak' tag, the weekdays M T W T F S S and days 1 to 31",
+      "type": "assert"
+    },
+    {
+      "title": "The legend shows 'Qualified day', 'Today' and 'Holiday, not counted'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "Stats show '12 days' Current streak, '19 days' Best streak and '41' Quests completed, and 'College holidays and approved leave never break your streak.'",
+      "type": "assert"
+    },
+    {
+      "title": "'Quests are short challenges. Finish them with accepted answers to earn XP. Test runs do not count.' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "Quest cards show 'Hash it out' (+20 XP, '0 of 2 solved', 'Start quest') and 'Linked list sprint' with a 'Required' tag, '3 of 5 solved' and 'Continue'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Start quest' on 'Hash it out'",
+      "type": "act"
+    },
+    {
+      "title": "Code Lab opens with 'Campus Shuttle Pairs' and a pill 'Daily quest · an accepted Submit keeps your streak'",
+      "type": "assert"
+    }
+  ]
+}

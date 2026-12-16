@@ -1,0 +1,52 @@
+{
+  "title": "LEARN-06 Diagnostic result",
+  "description": "Finishing the diagnostic shows scores, areas to improve and suggested levels. Runs on mock data.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Find my level'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'I don't know this yet, skip' on every question until the result appears",
+      "type": "act"
+    },
+    {
+      "title": "A 'Suggestion only' result shows 'Start Python at L3 and DSA at L2'",
+      "type": "assert"
+    },
+    {
+      "title": "Python and DSA cards show short feedback, with 'See my plan' and 'Back to Today' buttons",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the DSA card",
+      "type": "act"
+    },
+    {
+      "title": "The Learn screen opens on 'Data Structures & Algorithms'",
+      "type": "assert"
+    }
+  ]
+}

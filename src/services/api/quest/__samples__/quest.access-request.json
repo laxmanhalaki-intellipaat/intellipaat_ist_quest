@@ -1,0 +1,11 @@
+{
+  "request": null,
+  "access": {
+    "allowed": true,
+    "reason": null,
+    "message": null
+  },
+  "can_request": false,
+  "can_request_again_at": null,
+  "server_time": "2026-12-15T12:29:14+00:00"
+}

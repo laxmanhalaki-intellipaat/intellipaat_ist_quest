@@ -1,0 +1,64 @@
+{
+  "title": "COMP-08 After the hackathon referral",
+  "description": "Ask a programme to look at the project.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Hackathons' and tap 'View details'",
+      "type": "act"
+    },
+    {
+      "title": "Scroll down to 'After the hackathon'",
+      "type": "act"
+    },
+    {
+      "title": "'Build & Earn', 'Launchpad' and 'Hardware Innovation' each show 'Ask'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Ask' next to 'Launchpad'",
+      "type": "act"
+    },
+    {
+      "title": "A sheet shows 'Optional referral', 'Ask Launchpad to look at your project' and 'Note for their team'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Send request'",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Request sent to Launchpad. Their team decides' and 'Launchpad' shows 'Requested'",
+      "type": "assert"
+    }
+  ]
+}

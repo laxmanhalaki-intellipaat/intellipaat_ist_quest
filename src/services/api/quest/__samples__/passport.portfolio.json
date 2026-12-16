@@ -1,0 +1,21 @@
+{
+  "public_enabled": false,
+  "slug": null,
+  "sections": ["about", "links", "achievements", "skills"],
+  "exclude_ids": [],
+  "search_indexing": false,
+  "published_at": null,
+  "public_url": null,
+  "available_sections": [
+    "photo",
+    "about",
+    "links",
+    "education",
+    "achievements",
+    "skills",
+    "startups",
+    "open_source",
+    "outstanding"
+  ],
+  "version": 2
+}

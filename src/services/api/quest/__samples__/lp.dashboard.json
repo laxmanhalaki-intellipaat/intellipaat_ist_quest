@@ -1,0 +1,136 @@
+{
+  "learner": {
+    "id": 16,
+    "displayName": "Test Student",
+    "avatarUrl": null
+  },
+  "gamification": {
+    "totalXp": 113,
+    "weeklyXp": 48,
+    "semesterXp": 113,
+    "level": {
+      "number": 2,
+      "title": "Explorer",
+      "currentXp": 13,
+      "requiredXp": 150,
+      "progressPercent": 9
+    },
+    "streak": {
+      "current": 3,
+      "best": 3,
+      "lastActiveDate": "2026-12-14"
+    }
+  },
+  "comebackOffer": null,
+  "earnedBonus": {
+    "total": 0,
+    "items": []
+  },
+  "badges": {
+    "earned": [
+      {
+        "name": "Century Club",
+        "color": "#DD672A",
+        "type": "points",
+        "threshold": 100,
+        "current": 113,
+        "pct": 100,
+        "remaining": 0
+      }
+    ],
+    "next": [
+      {
+        "name": "Week Warrior",
+        "color": "#6C61C9",
+        "type": "streak",
+        "threshold": 7,
+        "current": 3,
+        "pct": 43,
+        "remaining": 4
+      }
+    ]
+  },
+  "nextExercise": {
+    "id": 4,
+    "title": "Think Python: Chapters 1 and 2",
+    "baseXp": 20,
+    "estimatedMinutes": 30
+  },
+  "semesterRank": {
+    "rank": 2,
+    "semesterXp": 113,
+    "totalStudents": 3,
+    "topPercent": 67
+  },
+  "exercisesDone": {
+    "completed": 3,
+    "total": 6,
+    "subjectName": "Python Foundations"
+  },
+  "currentSubject": {
+    "id": 1,
+    "pathId": 1,
+    "name": "Python Foundations",
+    "description": "Write your first Python programs: values and variables, input and output, decisions and loops. Start here if you have never programmed before.",
+    "completionPct": 50,
+    "completed": 3,
+    "total": 6,
+    "difficulties": [
+      {
+        "key": "beginner",
+        "name": "Getting started",
+        "total": 4,
+        "completed": 3
+      },
+      {
+        "key": "intermediate",
+        "name": "Building blocks",
+        "total": 2,
+        "completed": 0
+      },
+      {
+        "key": "advanced",
+        "name": "Advanced",
+        "total": 0,
+        "completed": 0
+      }
+    ]
+  },
+  "comingUpNext": [
+    {
+      "name": "Data Structures in Python",
+      "description": "Lists, tuples, dictionaries and sets, and when to use each. See how stacks and queues work and how to judge the cost of an operation with Big-O.",
+      "lockMsg": "Complete \"Python Foundations\" first"
+    },
+    {
+      "name": "SQL and Databases",
+      "description": "Store and query data with SQL: tables and keys, SELECT with WHERE and ORDER BY, joins and grouping. The base for every backend and data project.",
+      "lockMsg": "Complete \"Data Structures in Python\" first"
+    }
+  ],
+  "weeklyLeague": {
+    "name": "This Week",
+    "entries": [
+      {
+        "rank": 1,
+        "name": "Test Student",
+        "score": 48,
+        "isCurrentUser": true
+      },
+      {
+        "rank": 2,
+        "name": "Ravi P.",
+        "score": 40,
+        "isCurrentUser": false
+      },
+      {
+        "rank": 3,
+        "name": "Asha P.",
+        "score": 40,
+        "isCurrentUser": false
+      }
+    ],
+    "myRank": 1
+  },
+  "personalBests": null
+}

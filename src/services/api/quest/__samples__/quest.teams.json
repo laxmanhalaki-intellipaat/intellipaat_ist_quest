@@ -1,0 +1,49 @@
+{
+ "teams": [
+  {
+   "id": 1,
+   "name": "Stack Smashers",
+   "context_type": "contest",
+   "context_id": 4,
+   "captain_id": 16,
+   "college_id": 1,
+   "min_size": 2,
+   "max_size": 3,
+   "status": "forming",
+   "revision": 2,
+   "members": [
+    {
+     "user_id": 16,
+     "name": "Test Student",
+     "role": "captain",
+     "joined_at": "2026-12-13T15:49:10+00:00"
+    },
+    {
+     "user_id": 17,
+     "name": "Asha Pune",
+     "role": "member",
+     "joined_at": "2026-12-13T19:49:10+00:00"
+    }
+   ],
+   "pending_invites": [
+    {
+     "id": 2,
+     "user_id": 18,
+     "name": "Ravi Pune",
+     "expires_at": "2026-12-20T15:49:10+00:00"
+    }
+   ],
+   "is_captain": true
+  }
+ ],
+ "invites": [
+  {
+   "id": 3,
+   "team_id": 2,
+   "team_name": "Segment Tree Squad",
+   "context_type": "icpc",
+   "invited_by": "Ishaan ICPC",
+   "expires_at": "2026-12-19T15:49:10+00:00"
+  }
+ ]
+}

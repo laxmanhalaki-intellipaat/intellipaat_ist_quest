@@ -1,0 +1,80 @@
+{
+  "title": "PRGM-04 GSoC program dashboard",
+  "description": "My program view for Open Source Contributor.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap the 'Programs' card",
+      "type": "act"
+    },
+    {
+      "title": "A page titled 'Programs' is shown with 'How it works' on the right",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Continue'",
+      "type": "act"
+    },
+    {
+      "title": "An '\u2190 All programs' button is shown and the 'Open Source Contributor' pill is selected",
+      "type": "assert"
+    },
+    {
+      "title": "A card shows 'Week 6 of 12' tagged 'On track' and stats '4 PRs merged', '5 Tasks done', '82 Last review'",
+      "type": "assert"
+    },
+    {
+      "title": "'This week' lists 'Submit your weekly report', 'Fix date parsing in csv importer' and 'Review meeting with Neha'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Write report', type an update in 'What did you finish?', tap 'Submit report'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Report submitted. Neha will review it' appears",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll to 'Pull requests' and tap 'Add one by hand'",
+      "type": "act"
+    },
+    {
+      "title": "Type 'Fix typo' in 'Short title' and tap 'Add'",
+      "type": "act"
+    },
+    {
+      "title": "'Fix typo' appears in Pull requests tagged 'Checking' and a message 'Added. Waiting for your mentor to check it' appears",
+      "type": "assert"
+    },
+    {
+      "title": "'Your tasks' shows columns 'To do', 'With your mentor' and 'Done'",
+      "type": "assert"
+    }
+  ]
+}

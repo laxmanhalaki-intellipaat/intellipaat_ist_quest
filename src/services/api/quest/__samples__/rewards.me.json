@@ -1,0 +1,197 @@
+{
+  "balance": {
+    "total_xp": 105,
+    "credited_xp": 105,
+    "debited_xp": 0,
+    "tx_count": 8,
+    "this_week_xp": 0,
+    "this_month_xp": 70,
+    "updated_at": "2026-12-13T04:30:03+00:00"
+  },
+  "recent": [
+    {
+      "id": 29,
+      "amount": 15,
+      "requested_amount": 15,
+      "cap_decision": "none",
+      "kind": "award",
+      "rule": {
+        "id": 2,
+        "key": "quest_mini_quest",
+        "label": "Daily Mini Quest completed",
+        "version_no": 1
+      },
+      "qualifying_key": "mq_occurrence:9304:16",
+      "source_module": "quest",
+      "source_type": "mq_occurrence",
+      "source_id": "9304:16",
+      "reversal_of": null,
+      "reversed_by": null,
+      "note": "Daily Mini Quest completed",
+      "occurred_at": "2026-12-13T04:30:00+00:00",
+      "posted_at": "2026-12-13T04:30:03+00:00"
+    },
+    {
+      "id": 28,
+      "amount": 10,
+      "requested_amount": 10,
+      "cap_decision": "full",
+      "kind": "award",
+      "rule": {
+        "id": 1,
+        "key": "quest_problem_solved",
+        "label": "Practice problem solved",
+        "version_no": 1
+      },
+      "qualifying_key": "problem:9105",
+      "source_module": "quest",
+      "source_type": "submission",
+      "source_id": "98131",
+      "reversal_of": null,
+      "reversed_by": null,
+      "note": "Practice problem solved",
+      "occurred_at": "2026-12-12T06:45:00+00:00",
+      "posted_at": "2026-12-12T06:45:03+00:00"
+    },
+    {
+      "id": 23,
+      "amount": 10,
+      "requested_amount": 10,
+      "cap_decision": "full",
+      "kind": "award",
+      "rule": {
+        "id": 1,
+        "key": "quest_problem_solved",
+        "label": "Practice problem solved",
+        "version_no": 1
+      },
+      "qualifying_key": "problem:9104",
+      "source_module": "quest",
+      "source_type": "submission",
+      "source_id": "98093",
+      "reversal_of": null,
+      "reversed_by": null,
+      "note": "Practice problem solved",
+      "occurred_at": "2026-12-09T13:15:00+00:00",
+      "posted_at": "2026-12-09T13:15:03+00:00"
+    },
+    {
+      "id": 20,
+      "amount": 25,
+      "requested_amount": 25,
+      "cap_decision": "none",
+      "kind": "award",
+      "rule": {
+        "id": 4,
+        "key": "contest_finished",
+        "label": "Finished a Quest contest",
+        "version_no": 1
+      },
+      "qualifying_key": "contest:9201",
+      "source_module": "quest",
+      "source_type": "contest_result",
+      "source_id": "9201:u16",
+      "reversal_of": null,
+      "reversed_by": null,
+      "note": "Finished a Quest contest",
+      "occurred_at": "2026-12-08T11:30:00+00:00",
+      "posted_at": "2026-12-08T11:30:03+00:00"
+    },
+    {
+      "id": 14,
+      "amount": 10,
+      "requested_amount": 10,
+      "cap_decision": "full",
+      "kind": "award",
+      "rule": {
+        "id": 1,
+        "key": "quest_problem_solved",
+        "label": "Practice problem solved",
+        "version_no": 1
+      },
+      "qualifying_key": "problem:9103",
+      "source_module": "quest",
+      "source_type": "submission",
+      "source_id": "98057",
+      "reversal_of": null,
+      "reversed_by": null,
+      "note": "Practice problem solved",
+      "occurred_at": "2026-12-05T09:20:00+00:00",
+      "posted_at": "2026-12-05T09:20:03+00:00"
+    }
+  ],
+  "badges_count": 2,
+  "latest_badges": [
+    {
+      "id": 7,
+      "badge_id": 2,
+      "badge_key": "century_club",
+      "title": "Century Club",
+      "description": "Earned 100 XP from practice, Mini Quests and contests.",
+      "image_url": null,
+      "tier": "silver",
+      "version_no": 1,
+      "occurrence_key": "once",
+      "source": "auto",
+      "status": "active",
+      "awarded_at": "2026-12-13T04:30:04+00:00",
+      "revoked_at": null,
+      "revoked_reason": null
+    },
+    {
+      "id": 2,
+      "badge_id": 1,
+      "badge_key": "first_accepted_solution",
+      "title": "First Accepted Solution",
+      "description": "Got your first practice problem accepted on IST Quest.",
+      "image_url": null,
+      "tier": "bronze",
+      "version_no": 1,
+      "occurrence_key": "once",
+      "source": "auto",
+      "status": "active",
+      "awarded_at": "2026-11-26T05:10:04+00:00",
+      "revoked_at": null,
+      "revoked_reason": null
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 1,
+      "title": "IST XP leaderboard",
+      "period": "all_time",
+      "period_key": "all",
+      "status": "provisional",
+      "me": {
+        "rank": 2,
+        "value": 105,
+        "name": "Test Student",
+        "anonymous": false,
+        "is_me": true,
+        "reached_at": "2026-12-13T04:30:00+00:00",
+        "user_id": 16,
+        "alias": null
+      },
+      "ranked_total": 4
+    },
+    {
+      "id": 2,
+      "title": "Pune campus: this week",
+      "period": "week",
+      "period_key": "2026-W51",
+      "status": "provisional",
+      "me": null,
+      "ranked_total": 0
+    }
+  ],
+  "privacy": {
+    "leaderboard_opt_out": false,
+    "alias": null,
+    "alias_status": "none",
+    "pending_alias": null,
+    "alias_reject_reason": null,
+    "alias_requested_at": null,
+    "alias_reviewed_at": null
+  },
+  "note": "XP measures engagement only. It has no money value and cannot be exchanged."
+}

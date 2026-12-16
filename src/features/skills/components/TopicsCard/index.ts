@@ -1,0 +1,1 @@
+export { TopicsCard } from './TopicsCard';

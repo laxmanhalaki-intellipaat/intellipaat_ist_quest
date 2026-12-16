@@ -1,0 +1,76 @@
+{
+  "title": "PRAC-03 Practice: saved problems",
+  "description": "Bookmark a problem, see it under Saved, remove it, and see the empty state.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Saved'",
+      "type": "act"
+    },
+    {
+      "title": "'Exam Hall Seating Grid' is listed",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'All problems'",
+      "type": "act"
+    },
+    {
+      "title": "Tap the bookmark button on the 'Campus Shuttle Pairs' row",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Saved for later' appears",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Saved'",
+      "type": "act"
+    },
+    {
+      "title": "'Campus Shuttle Pairs' and 'Exam Hall Seating Grid' are listed",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the bookmark button on both rows",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Removed from saved' appears",
+      "type": "assert"
+    },
+    {
+      "title": "'Nothing saved yet' and 'Tap the bookmark on any problem to keep it here for later.' are shown",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": "ASSESS-01 Assessments to do and completed",
+  "description": "To do shows open, upcoming and locked papers; Completed lists results.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Assessments' on the Learn screen",
+      "type": "act"
+    },
+    {
+      "title": "The 'Assessments' heading shows with the 'Good to know' note",
+      "type": "assert"
+    },
+    {
+      "title": "Tabs 'To do' and 'Completed' are shown and 'To do' is selected",
+      "type": "assert"
+    },
+    {
+      "title": "'DSA weekly checkpoint' shows 'Checkpoint', 'Open now', 'Open until Wed 9 Dec, 6:00 PM IST' and a 'Start' button",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "'Semester 3 coding assessment' shows 'Upcoming' and 'Remind me'; 'Python L3 level test' shows 'Locked' and '6 practice problems left · see Learn'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll up and tap 'Completed'",
+      "type": "act"
+    },
+    {
+      "title": "Rows show 'Python L2 level test' 'Qualified · 78%', 'SQL basics quiz' 'Result not released yet' and 'Not yet · 54%', with 'View result' buttons on the released ones",
+      "type": "assert"
+    }
+  ]
+}

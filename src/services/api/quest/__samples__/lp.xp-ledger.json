@@ -1,0 +1,26 @@
+{
+ "total": 113,
+ "entries": [
+  {
+   "amount": 48,
+   "type": "exercise_completion",
+   "label": "Exercise completed",
+   "detail": "Quiz: Python Basics",
+   "date": "2026-12-14 11:35:38"
+  },
+  {
+   "amount": 40,
+   "type": "exercise_completion",
+   "label": "Exercise completed",
+   "detail": "Variables, Types and Input",
+   "date": "2026-12-13 12:00:38"
+  },
+  {
+   "amount": 25,
+   "type": "exercise_completion",
+   "label": "Exercise completed",
+   "detail": "Welcome to Python",
+   "date": "2026-12-12 12:00:38"
+  }
+ ]
+}

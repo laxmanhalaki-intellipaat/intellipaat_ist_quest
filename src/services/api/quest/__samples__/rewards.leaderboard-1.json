@@ -1,0 +1,68 @@
+{
+  "board": {
+    "id": 1,
+    "key": "ist_xp_all_time",
+    "title": "IST XP leaderboard",
+    "description": "All XP earned on IST Quest: practice problems, Mini Quests, streaks and contests.",
+    "metric": "xp",
+    "period": "all_time",
+    "tie_rule": "earliest_reached",
+    "version_no": 1
+  },
+  "period_key": "all",
+  "period_bounds": [null, null],
+  "status": "provisional",
+  "snapshot_revision": null,
+  "last_updated": "2026-12-15T09:29:22+00:00",
+  "total": 4,
+  "ranked_total": 4,
+  "page": 1,
+  "per_page": 25,
+  "items": [
+    {
+      "rank": 1,
+      "value": 240,
+      "name": "Asha Pune",
+      "anonymous": false,
+      "is_me": false,
+      "reached_at": "2026-12-13T07:25:00+00:00"
+    },
+    {
+      "rank": 2,
+      "value": 105,
+      "name": "Test Student",
+      "anonymous": false,
+      "is_me": true,
+      "reached_at": "2026-12-13T04:30:00+00:00",
+      "user_id": 16,
+      "alias": null
+    },
+    {
+      "rank": 3,
+      "value": 105,
+      "name": "Dev Delhi",
+      "anonymous": false,
+      "is_me": false,
+      "reached_at": "2026-12-13T09:05:00+00:00"
+    },
+    {
+      "rank": 4,
+      "value": 45,
+      "name": "Ravi Pune",
+      "anonymous": false,
+      "is_me": false,
+      "reached_at": "2026-12-13T13:45:00+00:00"
+    }
+  ],
+  "me": {
+    "rank": 2,
+    "value": 105,
+    "name": "Test Student",
+    "anonymous": false,
+    "is_me": true,
+    "reached_at": "2026-12-13T04:30:00+00:00",
+    "user_id": 16,
+    "alias": null
+  },
+  "snapshots": []
+}

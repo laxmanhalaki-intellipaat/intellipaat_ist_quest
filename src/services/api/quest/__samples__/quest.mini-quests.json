@@ -1,0 +1,105 @@
+{
+  "items": [
+    {
+      "id": 7,
+      "schedule_id": 1,
+      "title": "Daily Warm-up",
+      "description": "Solve any one of today's two problems to keep your streak going.",
+      "is_mandatory": false,
+      "occurrence_key": "2026-12-15",
+      "opens_at": "2026-12-14T18:30:00+00:00",
+      "closes_at": "2026-12-15T18:29:00+00:00",
+      "window": "upcoming",
+      "state": "not_started",
+      "completion": {
+        "type": "min_solved",
+        "min": 1
+      },
+      "items_done": 0,
+      "items_total": 2,
+      "completed_at": null,
+      "xp": 15
+    },
+    {
+      "id": 4,
+      "schedule_id": 1,
+      "title": "Daily Warm-up",
+      "description": "Solve any one of today's two problems to keep your streak going.",
+      "is_mandatory": false,
+      "occurrence_key": "2026-12-14",
+      "opens_at": "2026-12-13T18:30:00+00:00",
+      "closes_at": "2026-12-14T18:29:00+00:00",
+      "window": "open",
+      "state": "not_started",
+      "completion": {
+        "type": "min_solved",
+        "min": 1
+      },
+      "items_done": 0,
+      "items_total": 2,
+      "completed_at": null,
+      "xp": 15
+    },
+    {
+      "id": 3,
+      "schedule_id": 1,
+      "title": "Daily Warm-up",
+      "description": "Solve any one of today's two problems to keep your streak going.",
+      "is_mandatory": false,
+      "occurrence_key": "2026-12-13",
+      "opens_at": "2026-12-12T18:30:00+00:00",
+      "closes_at": "2026-12-13T18:29:00+00:00",
+      "window": "closed",
+      "state": "expired",
+      "completion": {
+        "type": "min_solved",
+        "min": 1
+      },
+      "items_done": 0,
+      "items_total": 2,
+      "completed_at": null,
+      "xp": 15
+    },
+    {
+      "id": 2,
+      "schedule_id": 1,
+      "title": "Daily Warm-up",
+      "description": "Solve any one of today's two problems to keep your streak going.",
+      "is_mandatory": false,
+      "occurrence_key": "2026-12-12",
+      "opens_at": "2026-12-11T18:30:00+00:00",
+      "closes_at": "2026-12-12T18:29:00+00:00",
+      "window": "closed",
+      "state": "completed",
+      "completion": {
+        "type": "min_solved",
+        "min": 1
+      },
+      "items_done": 1,
+      "items_total": 2,
+      "completed_at": "2026-12-12T14:10:00+00:00",
+      "xp": 15
+    },
+    {
+      "id": 1,
+      "schedule_id": 1,
+      "title": "Daily Warm-up",
+      "description": "Solve any one of today's two problems to keep your streak going.",
+      "is_mandatory": false,
+      "occurrence_key": "2026-12-11",
+      "opens_at": "2026-12-10T18:30:00+00:00",
+      "closes_at": "2026-12-11T18:29:00+00:00",
+      "window": "closed",
+      "state": "expired",
+      "completion": {
+        "type": "min_solved",
+        "min": 1
+      },
+      "items_done": 0,
+      "items_total": 2,
+      "completed_at": null,
+      "xp": 15
+    }
+  ],
+  "server_time": "2026-12-14T10:25:28+00:00"
+}

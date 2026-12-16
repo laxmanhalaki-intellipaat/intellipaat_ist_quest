@@ -1,0 +1,232 @@
+{
+ "is_icpc_student": false,
+ "metrics": {
+  "unique_solved": 5,
+  "attempted": 7,
+  "submissions": 10,
+  "first_attempt_solved": 3,
+  "first_attempt_accuracy": 42.9,
+  "by_difficulty": {
+   "easy": 5,
+   "medium": 0,
+   "hard": 0
+  },
+  "active_days_30": 7,
+  "last_activity_at": "2026-12-15T11:36:53+00:00"
+ },
+ "cohorts": [
+  {
+   "id": 5,
+   "title": "ICPC 2027 Advanced Squad: Pune",
+   "description": "Twelve places for students who already solve medium problems: mock regionals every Saturday, team strategy sessions and a coach for each team. Selection is the qualifier contest and a 30-minute coach interview.",
+   "season": "2027",
+   "college_id": 1,
+   "applications_open_at": "2026-11-25T06:41:15+00:00",
+   "applications_close_at": "2026-12-10T06:41:15+00:00",
+   "starts_at": "2027-01-04T12:30:00+00:00",
+   "ends_at": "2027-05-04T12:30:00+00:00",
+   "capacity": 12,
+   "status": "screening",
+   "revision": 2,
+   "questions": [
+    "Which contests have you taken part in this year, and how did you do?",
+    "Which topics do you want the coaches to help you with?"
+   ],
+   "stages": [
+    {
+     "id": 6,
+     "ordinal": 1,
+     "title": "Qualifier contest",
+     "stage_type": "contest",
+     "source_ref": null,
+     "status": "results_published"
+    },
+    {
+     "id": 7,
+     "ordinal": 2,
+     "title": "Coach interview",
+     "stage_type": "interview",
+     "source_ref": null,
+     "status": "open"
+    }
+   ],
+   "application": {
+    "id": 3,
+    "status": "shortlisted",
+    "submitted_at": "2026-12-06T06:41:15+00:00"
+   },
+   "can_apply": false,
+   "mentor": null
+  },
+  {
+   "id": 3,
+   "title": "ICPC Foundations Bootcamp 2027: Pune",
+   "description": "A 10-week bootcamp for students new to competitive programming: two evening sessions a week on core algorithms, a weekly team practice round and coach feedback. Open to every Pune student; the best performers are invited to the ICPC Training Squad.",
+   "season": "2027",
+   "college_id": 1,
+   "applications_open_at": "2026-12-12T15:49:10+00:00",
+   "applications_close_at": "2026-12-23T18:29:00+00:00",
+   "starts_at": "2026-12-30T13:30:00+00:00",
+   "ends_at": "2027-03-10T15:30:00+00:00",
+   "capacity": 40,
+   "status": "applications_open",
+   "revision": 1,
+   "questions": [
+    "Which programming language will you use in contests, and for how long have you used it?",
+    "Roughly how many problems have you solved so far on Quest or other judges?",
+    "Can you attend the Tuesday and Saturday 7 to 9 pm sessions? If not, which can you make?"
+   ],
+   "stages": [
+    {
+     "id": 3,
+     "ordinal": 1,
+     "title": "Qualifier: Weekly Contest #2",
+     "stage_type": "contest",
+     "source_ref": 3,
+     "status": "open"
+    },
+    {
+     "id": 4,
+     "ordinal": 2,
+     "title": "Take-home problem set",
+     "stage_type": "task",
+     "source_ref": null,
+     "status": "draft"
+    },
+    {
+     "id": 5,
+     "ordinal": 3,
+     "title": "Coach interview",
+     "stage_type": "interview",
+     "source_ref": null,
+     "status": "draft"
+    }
+   ],
+   "application": {
+    "id": 6,
+    "status": "submitted",
+    "submitted_at": "2026-12-15T11:16:41+00:00"
+   },
+   "can_apply": false,
+   "mentor": null
+  }
+ ],
+ "teams": [
+  {
+   "id": 1,
+   "name": "Stack Smashers",
+   "context_type": "contest",
+   "context_id": 4,
+   "captain_id": 16,
+   "college_id": 1,
+   "min_size": 2,
+   "max_size": 3,
+   "status": "forming",
+   "revision": 2,
+   "members": [
+    {
+     "user_id": 16,
+     "name": "Test Student",
+     "role": "captain",
+     "joined_at": "2026-12-13T15:49:10+00:00"
+    },
+    {
+     "user_id": 17,
+     "name": "Asha Pune",
+     "role": "member",
+     "joined_at": "2026-12-13T19:49:10+00:00"
+    }
+   ],
+   "pending_invites": [
+    {
+     "id": 2,
+     "user_id": 18,
+     "name": "Ravi Pune",
+     "expires_at": "2026-12-20T15:49:10+00:00"
+    }
+   ],
+   "is_captain": true
+  }
+ ],
+ "contests": [
+  {
+   "id": 3,
+   "title": "Weekly Contest #2",
+   "participation": "individual",
+   "starts_at": "2026-12-16T13:30:00+00:00",
+   "phase": "registration_open",
+   "rank": null,
+   "solved": null,
+   "penalty": null,
+   "final": false
+  },
+  {
+   "id": 6,
+   "title": "December Speed Round",
+   "participation": "individual",
+   "starts_at": "2026-12-13T13:30:00+00:00",
+   "phase": "final",
+   "rank": 2,
+   "solved": 1,
+   "penalty": 41,
+   "final": true
+  },
+  {
+   "id": 2,
+   "title": "December Long Challenge",
+   "participation": "individual",
+   "starts_at": "2026-12-13T06:30:38+00:00",
+   "phase": "running",
+   "rank": null,
+   "solved": 0,
+   "penalty": 0,
+   "final": false
+  },
+  {
+   "id": 1,
+   "title": "Weekly Contest #1",
+   "participation": "individual",
+   "starts_at": "2026-12-07T13:30:00+00:00",
+   "phase": "final",
+   "rank": 2,
+   "solved": 2,
+   "penalty": 109,
+   "final": true
+  },
+  {
+   "id": 5,
+   "title": "November Warm-up",
+   "participation": "individual",
+   "starts_at": "2026-11-23T13:30:00+00:00",
+   "phase": "final",
+   "rank": 1,
+   "solved": 1,
+   "penalty": 74,
+   "final": true
+  }
+ ],
+ "upsolve": [
+  {
+   "id": 1,
+   "contest_id": 5,
+   "contest_title": "November Warm-up",
+   "label": "B",
+   "problem_id": 5,
+   "status": "assigned",
+   "due_at": "2026-12-17T18:29:00+00:00"
+  }
+ ],
+ "official_competitions": [
+  {
+   "id": 1,
+   "title": "ICPC Asia Regional Online Preliminary 2026-27",
+   "season": "2026-27",
+   "stage": "Online preliminary",
+   "official_url": "https://icpc.global/",
+   "registration_deadline": "2027-01-03T18:29:00+00:00",
+   "event_starts_at": "2027-01-18T04:30:00+00:00",
+   "event_ends_at": "2027-01-18T09:30:00+00:00",
+   "status": "registration_open"
+  }
+ ]
+}

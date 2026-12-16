@@ -1,0 +1,103 @@
+{
+  "diagnostic": {
+    "instance_id": 4,
+    "assessment_id": 4,
+    "title": "Find my level: Programming basics",
+    "instructions": "A short quiz to suggest where to start in Python and SQL. 9 questions, 20 minutes, no negative marking.\nAnswer what you can and skip what you do not know: there is no pass or fail.\nYour suggested starting level shows as soon as you submit. It is only a suggestion: levels are still verified through Learn.",
+    "opens_at": "2026-12-08T03:30:00+00:00",
+    "closes_at": "2027-02-13T17:30:00+00:00",
+    "window": "open",
+    "duration_minutes": 20,
+    "questions": 9,
+    "max_attempts": 1,
+    "attempts_used": 1,
+    "access_code_required": false,
+    "skills": [
+      {
+        "id": 1,
+        "name": "Python",
+        "levels": [1, 2, 3]
+      },
+      {
+        "id": 3,
+        "name": "SQL",
+        "levels": [1, 2, 3]
+      }
+    ],
+    "attempt": {
+      "id": 2,
+      "attempt_no": 1,
+      "state": "evaluated",
+      "started_at": "2026-12-15T12:59:39+00:00",
+      "ends_at": "2026-12-15T13:19:39+00:00",
+      "submitted_at": "2026-12-15T13:01:56+00:00"
+    },
+    "can_start": false,
+    "blocked_reason": "no_attempts_left"
+  },
+  "results": [
+    {
+      "skill_id": 1,
+      "skill": "Python",
+      "suggested_level": 1,
+      "level_label": "Beginner",
+      "score": 0,
+      "confidence": "high",
+      "partial": false,
+      "levels": [
+        {
+          "level": 1,
+          "score": 0,
+          "max": 2,
+          "passed": false
+        },
+        {
+          "level": 2,
+          "score": 0,
+          "max": 2,
+          "passed": false
+        },
+        {
+          "level": 3,
+          "score": 0,
+          "max": 1,
+          "passed": false
+        }
+      ],
+      "taken_at": "2026-12-15T13:01:56+00:00",
+      "attempt_id": 2
+    },
+    {
+      "skill_id": 3,
+      "skill": "SQL",
+      "suggested_level": 1,
+      "level_label": "Beginner",
+      "score": 0,
+      "confidence": "high",
+      "partial": false,
+      "levels": [
+        {
+          "level": 1,
+          "score": 0,
+          "max": 2,
+          "passed": false
+        },
+        {
+          "level": 2,
+          "score": 0,
+          "max": 1,
+          "passed": false
+        },
+        {
+          "level": 3,
+          "score": 0,
+          "max": 1,
+          "passed": false
+        }
+      ],
+      "taken_at": "2026-12-15T13:01:56+00:00",
+      "attempt_id": 2
+    }
+  ],
+  "server_time": "2026-12-15T13:04:30+00:00"
+}

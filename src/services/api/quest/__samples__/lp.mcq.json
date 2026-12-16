@@ -1,0 +1,109 @@
+{
+ "quiz": {
+  "id": 1,
+  "title": "Quiz: Python Basics",
+  "description": "Five questions on types, variable names, operators and input()."
+ },
+ "showAnswers": true,
+ "questions": [
+  {
+   "id": 1,
+   "question": "What does print(type(3.0)) show?",
+   "options": [
+    "<class 'int'>",
+    "<class 'float'>",
+    "<class 'str'>",
+    "<class 'decimal'>"
+   ],
+   "multiple": false,
+   "selected": [
+    1
+   ],
+   "correct": [
+    1
+   ],
+   "isCorrect": true
+  },
+  {
+   "id": 2,
+   "question": "Which of these is a valid variable name in Python?",
+   "options": [
+    "2nd_place",
+    "first-name",
+    "_total",
+    "class"
+   ],
+   "multiple": false,
+   "selected": [
+    2
+   ],
+   "correct": [
+    2
+   ],
+   "isCorrect": true
+  },
+  {
+   "id": 3,
+   "question": "What is the value of 7 // 2?",
+   "options": [
+    "3.5",
+    "3",
+    "4",
+    "1"
+   ],
+   "multiple": false,
+   "selected": [
+    1
+   ],
+   "correct": [
+    1
+   ],
+   "isCorrect": true
+  },
+  {
+   "id": 4,
+   "question": "What type of value does input() return?",
+   "options": [
+    "int",
+    "str",
+    "float",
+    "It depends on what the user types"
+   ],
+   "multiple": false,
+   "selected": [
+    3
+   ],
+   "correct": [
+    1
+   ],
+   "isCorrect": false
+  },
+  {
+   "id": 5,
+   "question": "Which of these types are immutable? Select all that apply.",
+   "options": [
+    "str",
+    "list",
+    "tuple",
+    "dict"
+   ],
+   "multiple": true,
+   "selected": [
+    0,
+    2
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "isCorrect": true
+  }
+ ],
+ "submission": {
+  "correct": 4,
+  "total": 5,
+  "percent": 80,
+  "xp": 48,
+  "submittedAt": "2026-12-14 11:35:38"
+ }
+}

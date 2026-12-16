@@ -1,0 +1,40 @@
+{
+  "title": "LEARN-04 Start practising opens Code Lab",
+  "description": "The next step button opens the practice problem. Runs on mock data.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "'Your next step' card shows a 'Start practising' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Start practising'",
+      "type": "act"
+    },
+    {
+      "title": "The Code Lab screen opens with a problem",
+      "type": "assert"
+    }
+  ]
+}

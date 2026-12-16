@@ -1,0 +1,27 @@
+{
+  "title": "S1 App launches",
+  "description": "Release build starts without a crash or red error screen and shows Sign in or Today.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "The app shows either 'Sign in to IST Quest' or the Today screen with 'Your plan for today'",
+      "type": "assert"
+    },
+    {
+      "title": "No red error screen, crash dialog or blank white screen is visible",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+export { LabModal } from './LabModal';

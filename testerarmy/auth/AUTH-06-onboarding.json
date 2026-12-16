@@ -1,0 +1,29 @@
+{
+  "title": "AUTH-06 Intro slides on first launch",
+  "description": "A fresh install shows three intro slides before Sign in; after finishing them they do not come back.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Uninstall IST Quest if it is installed, install it again and launch it",
+      "type": "act"
+    },
+    {
+      "title": "The first screen shows 'Practise, compete, level up', a 'Skip' link at the top and a 'Next' button",
+      "type": "assert"
+    },
+    { "title": "Tap 'Next'", "type": "act" },
+    { "title": "The slide shows 'Know what to do today'", "type": "assert" },
+    { "title": "Swipe left on the picture", "type": "act" },
+    {
+      "title": "The slide shows 'A Passport you can trust', the button reads 'Get started' and 'Skip' is gone",
+      "type": "assert"
+    },
+    { "title": "Tap 'Get started'", "type": "act" },
+    { "title": "The screen shows 'Sign in to IST Quest'", "type": "assert" },
+    { "title": "Close the app completely and launch it again", "type": "act" },
+    {
+      "title": "The app opens on 'Sign in to IST Quest', not on the intro slides",
+      "type": "assert"
+    }
+  ]
+}

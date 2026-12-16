@@ -1,0 +1,76 @@
+{
+  "title": "PRAC-02 Practice: search and filters",
+  "description": "Search, level and skill chips, empty result and 'Clear filters'.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'All problems'",
+      "type": "act"
+    },
+    {
+      "title": "A search box 'Search problems or topics', chips 'Any level', 'Easy', 'Medium', 'Hard' and 'All skills', 'Python', 'DSA', 'Java', 'SQL' are shown, with 12 problems listed",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'SQL' chip",
+      "type": "act"
+    },
+    {
+      "title": "Only 'Top Scorers per Batch' and 'Duplicate Roll Numbers' are listed",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Easy'",
+      "type": "act"
+    },
+    {
+      "title": "Only 'Duplicate Roll Numbers' is listed",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the search box and type 'zzz'",
+      "type": "act"
+    },
+    {
+      "title": "'No problems found' and 'Try a different word or clear the filters.' are shown with a 'Clear filters' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Clear filters'",
+      "type": "act"
+    },
+    {
+      "title": "The search box is empty, 'Any level' and 'All skills' are selected and 12 problems are listed",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "title": "LAB-04 Code Lab: exit dialog and task mode",
+  "description": "Exit asks first; a mentor task shows its due date.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Solve problem' on the 'Hostel Room Allocation' card",
+      "type": "act"
+    },
+    {
+      "title": "Code Lab opens with 'Hostel Room Allocation' and a pill 'Task from Neha · due Wed 9 Dec, 11:59 PM IST'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down and tap 'Exit'",
+      "type": "act"
+    },
+    {
+      "title": "A dialog 'Exit the coding platform?' says 'Your code is saved as a draft. You can come back and continue any time.' and 'This task is due Wed 9 Dec, 11:59 PM IST.' with 'Stay' and 'Exit'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Stay'",
+      "type": "act"
+    },
+    {
+      "title": "Code Lab is still open",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Exit' and then 'Exit' in the dialog",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen is shown again",
+      "type": "assert"
+    }
+  ]
+}

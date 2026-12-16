@@ -1,0 +1,140 @@
+{
+ "subject": {
+  "id": 1,
+  "name": "Python Foundations"
+ },
+ "difficultyLevels": [
+  {
+   "key": "beginner",
+   "name": "Getting started",
+   "completedCount": 3,
+   "totalCount": 4,
+   "completionPercent": 75,
+   "lockState": {
+    "status": "available"
+   },
+   "exercises": [
+    {
+     "id": 1,
+     "title": "Welcome to Python",
+     "exerciseType": "video",
+     "baseXp": 25,
+     "earnedXp": 25,
+     "evalMode": "auto",
+     "submitted": true,
+     "submissionState": "passed",
+     "estimatedMinutes": 20,
+     "status": "completed",
+     "bestStars": 0,
+     "lockState": {
+      "status": "available"
+     },
+     "kind": "video"
+    },
+    {
+     "id": 2,
+     "title": "Variables, Types and Input",
+     "exerciseType": "text",
+     "baseXp": 40,
+     "earnedXp": 40,
+     "evalMode": "auto",
+     "submitted": true,
+     "submissionState": "passed",
+     "estimatedMinutes": 15,
+     "status": "completed",
+     "bestStars": 0,
+     "lockState": {
+      "status": "available"
+     },
+     "kind": "text"
+    },
+    {
+     "id": 3,
+     "title": "Quiz: Python Basics",
+     "exerciseType": "mcq",
+     "baseXp": 60,
+     "earnedXp": 48,
+     "evalMode": "auto",
+     "submitted": true,
+     "submissionState": "passed",
+     "estimatedMinutes": 10,
+     "status": "completed",
+     "bestStars": 0,
+     "lockState": {
+      "status": "available"
+     },
+     "kind": "mcq"
+    },
+    {
+     "id": 4,
+     "title": "Think Python: Chapters 1 and 2",
+     "exerciseType": "pdf",
+     "baseXp": 20,
+     "earnedXp": 0,
+     "evalMode": "auto",
+     "submitted": false,
+     "submissionState": "not_started",
+     "estimatedMinutes": 30,
+     "status": "not_started",
+     "bestStars": 0,
+     "lockState": {
+      "status": "available"
+     },
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "key": "intermediate",
+   "name": "Building blocks",
+   "completedCount": 0,
+   "totalCount": 2,
+   "completionPercent": 0,
+   "lockState": {
+    "status": "locked",
+    "lockReason": {
+     "message": "Complete all Getting started exercises first"
+    }
+   },
+   "exercises": [
+    {
+     "id": 5,
+     "title": "Conditions and Loops",
+     "exerciseType": "text",
+     "baseXp": 40,
+     "earnedXp": 0,
+     "evalMode": "auto",
+     "submitted": false,
+     "submissionState": "locked",
+     "estimatedMinutes": 20,
+     "status": "not_started",
+     "bestStars": 0,
+     "lockState": {
+      "status": "locked"
+     },
+     "kind": "text"
+    },
+    {
+     "id": 6,
+     "title": "Quiz: Conditions and Loops",
+     "exerciseType": "mcq",
+     "baseXp": 60,
+     "earnedXp": 0,
+     "evalMode": "auto",
+     "submitted": false,
+     "submissionState": "locked",
+     "estimatedMinutes": 10,
+     "status": "not_started",
+     "bestStars": 0,
+     "lockState": {
+      "status": "locked"
+     },
+     "kind": "mcq"
+    }
+   ]
+  }
+ ],
+ "openAll": false,
+ "skipsLeft": 0,
+ "pathId": 1
+}

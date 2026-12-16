@@ -1,0 +1,18 @@
+{
+ "paths": [
+  {
+   "id": 1,
+   "name": "Year 1 Programming Path",
+   "description": "Your first-year LearnPath: Python first, then data structures, then SQL. Finish a subject to unlock the next one.",
+   "semester": {
+    "id": 1,
+    "name": "Year 1"
+   },
+   "subjectCount": 3,
+   "completedSubjects": 0,
+   "completionPercent": 0,
+   "isAssigned": true,
+   "hasProgress": true
+  }
+ ]
+}

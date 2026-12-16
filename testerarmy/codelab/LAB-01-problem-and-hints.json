@@ -1,0 +1,80 @@
+{
+  "title": "LAB-01 Code Lab: question and hints",
+  "description": "Question cards, examples, limits and the hint unlock rules.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'All problems'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Campus Shuttle Pairs'",
+      "type": "act"
+    },
+    {
+      "title": "Code Lab opens with the title 'Campus Shuttle Pairs' and the tags 'Easy', 'DSA L2', 'Hashing' and '~15 min'",
+      "type": "assert"
+    },
+    {
+      "title": "A pill at the bottom says 'Practice · only Submit counts'",
+      "type": "assert"
+    },
+    {
+      "title": "Cards 'QUESTION', 'EXAMPLE' (input '5 2 / 1 3 5 7 4', expected '3'), 'EXAMPLE 2' and 'INPUT AND LIMITS' are shown",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down to 'HINTS'",
+      "type": "act"
+    },
+    {
+      "title": "'Hint 1' says 'Open now' with a 'Show' button; 'Hint 2' says 'Opens after 2 submissions · you have 1' with a lock; 'Editorial' says 'Opens after you solve it' with a lock",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Show' next to 'Hint 1'",
+      "type": "act"
+    },
+    {
+      "title": "Hint 1 now reads 'Checking every pair is slow for 200,000 numbers. Can you remember which times you have already seen?'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Stuck? Ask Neha'",
+      "type": "act"
+    },
+    {
+      "title": "The mentor screen opens",
+      "type": "assert"
+    }
+  ]
+}

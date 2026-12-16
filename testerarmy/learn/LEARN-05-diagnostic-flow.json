@@ -1,0 +1,56 @@
+{
+  "title": "LEARN-05 Find my level questions",
+  "description": "The 10 question diagnostic keeps answers and moves back and forward. Runs on mock data.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Find my level'",
+      "type": "act"
+    },
+    {
+      "title": "'Find my level' opens with 'Question 1 of 10', 'No time pressure' and a 'Saved automatically' chip",
+      "type": "assert"
+    },
+    {
+      "title": "'Next' is disabled until an option is picked",
+      "type": "assert"
+    },
+    {
+      "title": "Pick the second option and tap 'Next'",
+      "type": "act"
+    },
+    {
+      "title": "'Question 2 of 10' is shown and the caption says '1 answered'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Back'",
+      "type": "act"
+    },
+    {
+      "title": "Question 1 shows the second option still selected",
+      "type": "assert"
+    }
+  ]
+}

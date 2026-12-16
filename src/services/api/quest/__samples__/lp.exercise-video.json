@@ -1,0 +1,33 @@
+{
+ "id": 1,
+ "title": "Welcome to Python",
+ "type": "video",
+ "baseXp": 25,
+ "completed": true,
+ "videoEmbed": null,
+ "contentHtml": "<p>Watch the opening of this beginner course by Programming with Mosh, up to the part on variables (about 20 minutes). Pause and type each example into your own editor as you go.</p>\n<p><iframe allowfullscreen height=\"315\" src=\"https://www.youtube.com/embed/kqtD5dpn9C8\" title=\"Python for Beginners (Programming with Mosh)\" width=\"560\"></iframe></p>\n",
+ "kind": "video",
+ "pathId": 1,
+ "subject": {
+  "id": 1,
+  "name": "Python Foundations"
+ },
+ "level": {
+  "key": "beginner",
+  "name": "Getting started"
+ },
+ "status": "completed",
+ "submissionState": "passed",
+ "earnedXp": 25,
+ "estimatedMinutes": 20,
+ "pdfUrl": null,
+ "labId": null,
+ "quizId": null,
+ "skip": {
+  "allowed": false,
+  "limit": 0,
+  "used": 0,
+  "remaining": 0,
+  "already": false
+ }
+}

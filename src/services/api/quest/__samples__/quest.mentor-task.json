@@ -1,0 +1,49 @@
+{
+  "id": 2,
+  "title": "Fix issue #214: event dates show in UTC",
+  "description": "The events page shows start times in UTC. Convert them to the viewer's time zone in the template helper and add a test for India time (UTC+05:30).",
+  "type": "pull_request",
+  "program": "gsoc",
+  "due_at": "2026-12-16T06:30:38+00:00",
+  "status": "changes_requested",
+  "blocked_reason": null,
+  "review": {
+    "state": "changes_requested",
+    "comment": "The fix works, but please add a test that checks an event at 23:30 UTC shows on the next day in India time, and keep the helper in utils/dates.py instead of the template.",
+    "reviewed_at": "2026-12-13T10:30:38+00:00",
+    "submitted_at": "2026-12-12T06:30:38+00:00"
+  },
+  "milestone_id": 2,
+  "can_submit": true,
+  "submissions": [
+    {
+      "version_no": 1,
+      "body": "Converted the start and end times with zoneinfo in the template helper. Screenshot of the events page attached in the PR.",
+      "links": [],
+      "review_state": "changes_requested",
+      "review_comment": "The fix works, but please add a test that checks an event at 23:30 UTC shows on the next day in India time, and keep the helper in utils/dates.py instead of the template.",
+      "reviewed_at": "2026-12-13T10:30:38+00:00",
+      "created_at": "2026-12-12T06:30:38+00:00"
+    }
+  ],
+  "thread_id": 1,
+  "thread_status": "open",
+  "unread": true,
+  "messages": [
+    {
+      "id": 4,
+      "body": "You asked for a test of the India time conversion. Should I freeze the clock, or is it enough to pass a fixed UTC datetime to the helper?",
+      "at": "2026-12-13T12:30:38+00:00",
+      "mine": true,
+      "author": "Test Student"
+    },
+    {
+      "id": 5,
+      "body": "Pass a fixed datetime: 23:30 UTC on 1 March should show as 05:00 on 2 March in Asia/Kolkata. No need to freeze the clock. Add one more case for a viewer in UTC so we know nothing else changed.",
+      "at": "2026-12-14T03:30:38+00:00",
+      "mine": false,
+      "author": "Ethan External Mentor"
+    }
+  ],
+  "server_time": "2026-12-15T06:53:56+00:00"
+}

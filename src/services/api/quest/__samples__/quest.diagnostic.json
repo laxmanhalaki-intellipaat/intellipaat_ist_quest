@@ -1,0 +1,33 @@
+{
+  "diagnostic": {
+    "instance_id": 4,
+    "assessment_id": 4,
+    "title": "Find my level: Programming basics",
+    "instructions": "A short quiz to suggest where to start in Python and SQL. 9 questions, 20 minutes, no negative marking.\nAnswer what you can and skip what you do not know: there is no pass or fail.\nYour suggested starting level shows as soon as you submit. It is only a suggestion: levels are still verified through Learn.",
+    "opens_at": "2026-12-08T03:30:00+00:00",
+    "closes_at": "2027-02-13T17:30:00+00:00",
+    "window": "open",
+    "duration_minutes": 20,
+    "questions": 9,
+    "max_attempts": 1,
+    "attempts_used": 0,
+    "access_code_required": false,
+    "skills": [
+      {
+        "id": 1,
+        "name": "Python",
+        "levels": [1, 2, 3]
+      },
+      {
+        "id": 3,
+        "name": "SQL",
+        "levels": [1, 2, 3]
+      }
+    ],
+    "attempt": null,
+    "can_start": true,
+    "blocked_reason": null
+  },
+  "results": [],
+  "server_time": "2026-12-15T12:29:13+00:00"
+}

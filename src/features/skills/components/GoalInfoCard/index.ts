@@ -1,0 +1,1 @@
+export { GoalInfoCard } from './GoalInfoCard';

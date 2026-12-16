@@ -1,0 +1,46 @@
+{
+ "official": {
+  "name": "Test Student",
+  "roll_number": "P001",
+  "programs": [
+   {
+    "key": "ist",
+    "label": "IST"
+   }
+  ],
+  "college": {
+   "id": 1,
+   "name": "Test Campus Pune"
+  },
+  "batch": "Test 2026-2030",
+  "semester": {
+   "id": 1,
+   "name": "Year 1"
+  },
+  "class": {
+   "id": 1,
+   "name": "CSE-A"
+  },
+  "enrollment_status": "active"
+ },
+ "headline": "First-year CSE student | Learning C and data structures",
+ "bio": "I am in my first year of Computer Science at Test Campus Pune. I practise on IST Quest most evenings, mainly arrays, strings and recursion, and I am building a small expense-tracker web app to learn HTML, CSS and JavaScript.",
+ "photo_url": null,
+ "links": {
+  "github": "https://github.com/teststudent-p001",
+  "linkedin": "https://www.linkedin.com/in/teststudent-p001",
+  "website": "",
+  "portfolio": []
+ },
+ "interests": [
+  "Competitive programming",
+  "Web development",
+  "Open source"
+ ],
+ "lifecycle_status": "active",
+ "public_enabled": false,
+ "version": 2,
+ "last_synced_at": "2026-12-15T14:34:30+00:00",
+ "updated_at": "2026-12-04T06:30:38+00:00",
+ "completeness": 80
+}

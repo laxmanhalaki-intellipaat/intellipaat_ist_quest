@@ -1,0 +1,40 @@
+{
+  "title": "S2 Sign in with LMS credentials and reach Today",
+  "description": "LMS username/password sign-in with the saved student account reaches the Today tab.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If the Today screen is showing instead of 'Sign in to IST Quest', tap the avatar at the top right, scroll down, tap 'Logout' and confirm 'Log out'",
+      "type": "act"
+    },
+    {
+      "title": "The screen shows 'Sign in to IST Quest', an 'LMS username or email' field, a 'Password' field and a 'Sign in' button",
+      "type": "assert"
+    },
+    {
+      "title": "Enter the saved student username and password in the 'LMS username or email' and 'Password' fields and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and 'Your plan for today'",
+      "type": "assert"
+    },
+    {
+      "title": "No 'Couldn't load your plan' message or red error box is visible",
+      "type": "assert"
+    }
+  ]
+}

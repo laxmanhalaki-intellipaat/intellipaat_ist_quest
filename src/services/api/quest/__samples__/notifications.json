@@ -1,0 +1,98 @@
+{
+  "items": [
+    {
+      "id": 18,
+      "category": "announcements",
+      "title": "ICPC 2027 campus selection: form your team",
+      "body": "The ICPC 2027 campus selection round is a 3-hour team contest next week. Form a team of three and register it from the Programs page. Until then, the Winter Coding Sprint is a good warm-up: every accepted solution earns XP.",
+      "deep_link": "/programs",
+      "source_module": "core",
+      "created_at": "2026-12-13T05:30:00+00:00",
+      "read_at": null
+    },
+    {
+      "id": 17,
+      "category": "rewards",
+      "title": "New badge: Century Club",
+      "body": "Earned 100 XP from practice, Mini Quests and contests.",
+      "deep_link": "/rewards",
+      "source_module": "rewards",
+      "created_at": "2026-12-13T04:30:04+00:00",
+      "read_at": null
+    },
+    {
+      "id": 16,
+      "category": "passport",
+      "title": "Achievement claim received",
+      "body": "Your claim was submitted for verification.",
+      "deep_link": "/passport/achievements/4",
+      "source_module": "passport",
+      "created_at": "2026-12-12T16:20:00+00:00",
+      "read_at": null
+    },
+    {
+      "id": 11,
+      "category": "passport",
+      "title": "New verified achievement",
+      "body": "A verified record was added to your passport.",
+      "deep_link": "/passport/achievements/2",
+      "source_module": "passport",
+      "created_at": "2026-12-02T10:30:04+00:00",
+      "read_at": "2026-12-02T12:30:04+00:00"
+    },
+    {
+      "id": 10,
+      "category": "passport",
+      "title": "Achievement verified",
+      "body": "One of your passport achievements was verified.",
+      "deep_link": "/passport/achievements/3",
+      "source_module": "passport",
+      "created_at": "2026-12-01T09:00:00+00:00",
+      "read_at": "2026-12-01T12:00:00+00:00"
+    },
+    {
+      "id": 9,
+      "category": "passport",
+      "title": "Achievement claim received",
+      "body": "Your claim was submitted for verification.",
+      "deep_link": "/passport/achievements/3",
+      "source_module": "passport",
+      "created_at": "2026-11-28T14:00:00+00:00",
+      "read_at": "2026-11-28T14:05:00+00:00"
+    },
+    {
+      "id": 7,
+      "category": "rewards",
+      "title": "New badge: First Accepted Solution",
+      "body": "Got your first practice problem accepted on IST Quest.",
+      "deep_link": "/rewards",
+      "source_module": "rewards",
+      "created_at": "2026-11-26T05:10:04+00:00",
+      "read_at": "2026-11-26T09:10:04+00:00"
+    },
+    {
+      "id": 5,
+      "category": "general",
+      "title": "Welcome to the new IST Platform",
+      "body": "Your IST Quest practice, Passport and XP are now in one place. Start with today's Mini Quest.",
+      "deep_link": "/quest/mini-quests",
+      "source_module": "core",
+      "created_at": "2026-11-23T04:00:00+00:00",
+      "read_at": "2026-11-23T05:35:00+00:00"
+    },
+    {
+      "id": 4,
+      "category": "passport",
+      "title": "New verified achievement",
+      "body": "A verified record was added to your passport.",
+      "deep_link": "/passport/achievements/1",
+      "source_module": "passport",
+      "created_at": "2026-11-19T06:00:05+00:00",
+      "read_at": "2026-11-19T11:00:05+00:00"
+    }
+  ],
+  "total": 9,
+  "page": 1,
+  "per_page": 20,
+  "unread": 3
+}

@@ -1,0 +1,56 @@
+{
+  "title": "COMP-10 Final result and Programs link",
+  "description": "A final result has no appeal; Programs card opens Programs.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'My results' and tap 'Weekly ICPC Drill #13'",
+      "type": "act"
+    },
+    {
+      "title": "'Your team placed 7th of 38' shows with a 'Final' chip and 'The 7-day appeal window has closed.'",
+      "type": "assert"
+    },
+    {
+      "title": "Go back",
+      "type": "act"
+    },
+    {
+      "title": "Scroll down and tap the 'Programs' card",
+      "type": "act"
+    },
+    {
+      "title": "The Programs screen opens",
+      "type": "assert"
+    }
+  ]
+}

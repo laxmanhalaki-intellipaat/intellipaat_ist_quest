@@ -1,0 +1,76 @@
+{
+  "title": "MENT-03 Mentor thread reply and status",
+  "description": "Reply on a task, submit it for review, reopen a solved question.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap the 'Ask your mentor' chat icon in the top header",
+      "type": "act"
+    },
+    {
+      "title": "A page shows 'Neha Krishnan' with 'Your mentor \u00b7 usually replies within 24 working hours' and an 'Ask a question' button",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Fix date parsing in csv importer'",
+      "type": "act"
+    },
+    {
+      "title": "The thread shows 'Task from Neha', Neha's messages and a reply box; the send button is greyed out",
+      "type": "assert"
+    },
+    {
+      "title": "Type 'Pushed the fix.' and tap the send button",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Sent to Neha' appears and 'Pushed the fix.' is shown under 'You \u00b7 Just now'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Submit for review'",
+      "type": "act"
+    },
+    {
+      "title": "The status changes to 'In review' and 'Submitted for review \u00b7 Just now' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Go back, tap 'Questions', then tap 'Trailing spaces in output'",
+      "type": "act"
+    },
+    {
+      "title": "'Marked as solved' is shown with 'Reopen'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Reopen'",
+      "type": "act"
+    },
+    {
+      "title": "The status shows 'Answered' and 'Mark as solved' is offered",
+      "type": "assert"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+ "items": [
+  {
+   "id": 2,
+   "program": "gsoc",
+   "title": "Open Source Mentorship: Pune Winter 2026",
+   "season": "2026-27",
+   "summary": "Twelve weeks of real open-source work, a few hours a week. Each student gets one mentor, small weekly tasks and written reviews, and ends with a project proposal ready for GSoC 2027.",
+   "applications_open_at": "2026-10-30T06:30:38+00:00",
+   "applications_close_at": "2026-11-14T06:30:38+00:00",
+   "starts_at": "2026-11-23T06:30:38+00:00",
+   "ends_at": "2027-02-15T06:30:38+00:00",
+   "capacity": 15,
+   "seats_left": 14,
+   "participation": "individual",
+   "status": "active",
+   "application": {
+    "status": "selected",
+    "submitted_at": "2026-11-06T06:30:38+00:00"
+   },
+   "mentor": {
+    "id": 10,
+    "name": "Ethan External Mentor"
+   },
+   "milestones": {
+    "total": 5,
+    "done": 1
+   }
+  },
+  {
+   "id": 3,
+   "program": "icpc",
+   "title": "ICPC Foundations Bootcamp 2027: Pune",
+   "season": "2027",
+   "summary": "A 10-week bootcamp for students new to competitive programming: two evening sessions a week on core algorithms, a weekly team practice round and coach feedback. Open to every Pune student; the best performers are invited to the ICPC Training Squad.",
+   "applications_open_at": "2026-12-12T15:49:10+00:00",
+   "applications_close_at": "2026-12-23T18:29:00+00:00",
+   "starts_at": "2026-12-30T13:30:00+00:00",
+   "ends_at": "2027-03-10T15:30:00+00:00",
+   "capacity": 40,
+   "seats_left": 40,
+   "participation": "individual",
+   "status": "applications_open",
+   "application": {
+    "status": "submitted",
+    "submitted_at": "2026-12-15T11:16:41+00:00"
+   },
+   "mentor": null,
+   "milestones": {
+    "total": 0,
+    "done": 0
+   }
+  },
+  {
+   "id": 4,
+   "program": "gsoc",
+   "title": "GSoC 2027 Preparation: Pune",
+   "season": "2027",
+   "summary": "Sixteen weeks to get ready for Google Summer of Code 2027: choose an organisation, land three or more pull requests in its repositories, and write a proposal with a mentor who reviews every draft. About six hours a week.",
+   "applications_open_at": "2026-12-14T06:41:15+00:00",
+   "applications_close_at": "2026-12-27T18:29:00+00:00",
+   "starts_at": "2027-01-04T04:30:00+00:00",
+   "ends_at": "2027-04-26T12:30:00+00:00",
+   "capacity": 20,
+   "seats_left": 20,
+   "participation": "individual",
+   "status": "applications_open",
+   "application": null,
+   "mentor": null,
+   "milestones": {
+    "total": 0,
+    "done": 0
+   }
+  },
+  {
+   "id": 5,
+   "program": "icpc",
+   "title": "ICPC 2027 Advanced Squad: Pune",
+   "season": "2027",
+   "summary": "Twelve places for students who already solve medium problems: mock regionals every Saturday, team strategy sessions and a coach for each team. Selection is the qualifier contest and a 30-minute coach interview.",
+   "applications_open_at": "2026-11-25T06:41:15+00:00",
+   "applications_close_at": "2026-12-10T06:41:15+00:00",
+   "starts_at": "2027-01-04T12:30:00+00:00",
+   "ends_at": "2027-05-04T12:30:00+00:00",
+   "capacity": 12,
+   "seats_left": 12,
+   "participation": "individual",
+   "status": "screening",
+   "application": {
+    "status": "shortlisted",
+    "submitted_at": "2026-12-06T06:41:15+00:00"
+   },
+   "mentor": null,
+   "milestones": {
+    "total": 0,
+    "done": 0
+   }
+  }
+ ],
+ "server_time": "2026-12-15T14:34:28+00:00"
+}

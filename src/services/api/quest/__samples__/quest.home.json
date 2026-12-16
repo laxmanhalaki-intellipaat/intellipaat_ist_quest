@@ -1,0 +1,374 @@
+{
+  "metrics": {
+    "unique_solved": 5,
+    "attempted": 7,
+    "submissions": 10,
+    "first_attempt_solved": 3,
+    "first_attempt_accuracy": 42.9,
+    "by_difficulty": {
+      "easy": 5,
+      "medium": 0,
+      "hard": 0
+    },
+    "active_days_30": 6,
+    "last_activity_at": "2026-12-14T04:30:38+00:00"
+  },
+  "streak": {
+    "current": 4,
+    "longest": 4,
+    "last_period_key": "2026-12-13",
+    "today": "2026-12-14",
+    "qualified_today": false,
+    "calendar": [
+      {
+        "date": "2026-11-10",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-11",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-12",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-13",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-14",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-15",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-16",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-17",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-18",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-19",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-20",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-21",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-22",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-23",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-24",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-25",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-26",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-27",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-28",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-29",
+        "state": "missed"
+      },
+      {
+        "date": "2026-11-30",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-01",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-02",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-03",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-04",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-05",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-06",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-07",
+        "state": "qualified"
+      },
+      {
+        "date": "2026-12-08",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-09",
+        "state": "missed"
+      },
+      {
+        "date": "2026-12-10",
+        "state": "qualified"
+      },
+      {
+        "date": "2026-12-11",
+        "state": "qualified"
+      },
+      {
+        "date": "2026-12-12",
+        "state": "qualified"
+      },
+      {
+        "date": "2026-12-13",
+        "state": "qualified"
+      },
+      {
+        "date": "2026-12-14",
+        "state": "today"
+      }
+    ]
+  },
+  "assignments": [
+    {
+      "id": 1,
+      "title": "Week 1 practice: Arrays and Strings",
+      "instructions": "Solve all three problems before Sunday night. Use any language you like; late submissions are still accepted.",
+      "set_id": 1,
+      "college_id": 1,
+      "starts_at": "2026-12-11T06:30:38+00:00",
+      "due_at": "2026-12-18T18:29:00+00:00",
+      "late_policy": "allow",
+      "status": "published",
+      "revision": 1,
+      "problems": [
+        {
+          "problem_id": 1,
+          "version_id": 1,
+          "slug": "two-sum",
+          "title": "Two Sum",
+          "difficulty": "easy",
+          "required": true,
+          "points": null,
+          "solved_here": true,
+          "attempted": true
+        },
+        {
+          "problem_id": 3,
+          "version_id": 3,
+          "slug": "reverse-the-words",
+          "title": "Reverse the Words",
+          "difficulty": "easy",
+          "required": true,
+          "points": null,
+          "solved_here": false,
+          "attempted": true
+        },
+        {
+          "problem_id": 4,
+          "version_id": 4,
+          "slug": "maximum-subarray-sum",
+          "title": "Maximum Subarray Sum",
+          "difficulty": "medium",
+          "required": true,
+          "points": null,
+          "solved_here": false,
+          "attempted": true
+        }
+      ],
+      "progress": {
+        "status": "in_progress",
+        "solved": 1,
+        "total": 3,
+        "score": 1,
+        "extended_due_at": null,
+        "completed_at": null
+      }
+    }
+  ],
+  "mini_quests": [
+    {
+      "id": 4,
+      "schedule_id": 1,
+      "title": "Daily Warm-up",
+      "description": "Solve any one of today's two problems to keep your streak going.",
+      "is_mandatory": false,
+      "occurrence_key": "2026-12-14",
+      "opens_at": "2026-12-13T18:30:00+00:00",
+      "closes_at": "2026-12-14T18:29:00+00:00",
+      "window": "open",
+      "state": "not_started",
+      "completion": {
+        "type": "min_solved",
+        "min": 1
+      },
+      "items_done": 0,
+      "items_total": 2,
+      "completed_at": null,
+      "xp": 15
+    }
+  ],
+  "contests": [
+    {
+      "id": 2,
+      "slug": "december-long-challenge-2026",
+      "title": "December Long Challenge",
+      "description": "A week-long contest: solve at your own pace before it closes. Two problems.",
+      "rules_text": "Individual contest. ICPC scoring. You may submit as often as you like until the contest ends; wrong attempts before an accepted one add 20 minutes of penalty.",
+      "contest_kind": "practice",
+      "participation": "individual",
+      "team_min": 1,
+      "team_max": 3,
+      "scoring": "icpc",
+      "penalty_minutes": 20,
+      "tie_rule": "penalty",
+      "counted_verdicts": [
+        "wrong_answer",
+        "time_limit",
+        "memory_limit",
+        "runtime_error",
+        "output_limit",
+        "partial"
+      ],
+      "registration_opens_at": "2026-12-10T06:30:38+00:00",
+      "registration_closes_at": null,
+      "starts_at": "2026-12-13T06:30:38+00:00",
+      "ends_at": "2026-12-20T06:30:38+00:00",
+      "freeze_at": null,
+      "capacity": null,
+      "allow_waitlist": false,
+      "allowed_runtimes": null,
+      "upsolve_enabled": true,
+      "status": "scheduled",
+      "phase": "running",
+      "college_id": null,
+      "registered_count": 2,
+      "revision": 2,
+      "server_time": "2026-12-14T10:25:21+00:00",
+      "registration": {
+        "status": "registered",
+        "participant_key": "u:16",
+        "team_id": null,
+        "ends_at": "2026-12-20T06:30:38+00:00",
+        "registered_at": "2026-12-12T06:30:38+00:00"
+      },
+      "can_register": false,
+      "problems": [
+        {
+          "label": "A",
+          "problem_id": 6,
+          "version_id": 6,
+          "slug": "primes-in-a-range",
+          "title": "Primes in a Range",
+          "difficulty": "medium",
+          "points": null,
+          "mine": {
+            "solved": false,
+            "attempts": 1,
+            "minute": null
+          }
+        },
+        {
+          "label": "B",
+          "problem_id": 7,
+          "version_id": 7,
+          "slug": "minimum-coins",
+          "title": "Minimum Coins",
+          "difficulty": "medium",
+          "points": null,
+          "mine": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "weekly-contest-2",
+      "title": "Weekly Contest #2",
+      "description": "Weekly contest, 90 minutes, ICPC scoring. The scoreboard freezes for the last 30 minutes.",
+      "rules_text": "Individual contest. ICPC scoring with 20 minutes penalty per wrong attempt. The scoreboard freezes 30 minutes before the end.",
+      "contest_kind": "weekly",
+      "participation": "individual",
+      "team_min": 1,
+      "team_max": 3,
+      "scoring": "icpc",
+      "penalty_minutes": 20,
+      "tie_rule": "penalty",
+      "counted_verdicts": [
+        "wrong_answer",
+        "time_limit",
+        "memory_limit",
+        "runtime_error",
+        "output_limit",
+        "partial"
+      ],
+      "registration_opens_at": "2026-12-12T06:30:38+00:00",
+      "registration_closes_at": "2026-12-16T13:30:00+00:00",
+      "starts_at": "2026-12-16T13:30:00+00:00",
+      "ends_at": "2026-12-16T15:00:00+00:00",
+      "freeze_at": "2026-12-16T14:30:00+00:00",
+      "capacity": null,
+      "allow_waitlist": false,
+      "allowed_runtimes": null,
+      "upsolve_enabled": true,
+      "status": "scheduled",
+      "phase": "registration_open",
+      "college_id": null,
+      "registered_count": 2,
+      "revision": 2,
+      "server_time": "2026-12-14T10:25:21+00:00",
+      "registration": {
+        "status": "registered",
+        "participant_key": "u:16",
+        "team_id": null,
+        "ends_at": "2026-12-16T15:00:00+00:00",
+        "registered_at": "2026-12-13T10:30:38+00:00"
+      },
+      "can_register": false,
+      "problems": []
+    }
+  ],
+  "is_icpc": false,
+  "server_time": "2026-12-14T10:25:21+00:00",
+  "weekly_goal": {
+    "done": 0,
+    "target": 5,
+    "unit": "problems",
+    "week": "2026-W51",
+    "week_starts_at": "2026-12-13T18:30:00+00:00",
+    "week_ends_at": "2026-12-20T18:30:00+00:00",
+    "note": "Solve 5 problems this week to reach your goal"
+  }
+}

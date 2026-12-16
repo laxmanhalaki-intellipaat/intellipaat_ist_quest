@@ -1,0 +1,56 @@
+{
+  "title": "PROG-01 Progress overview",
+  "description": "Stats, activity heatmap and verified achievements show on Progress.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Progress' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Progress' heading shows with an 'Open Passport' button",
+      "type": "assert"
+    },
+    {
+      "title": "Stat cards show '12 days' Current streak, '148' Problems solved, '2,480' XP earned and '6 of 12' Badges",
+      "type": "assert"
+    },
+    {
+      "title": "Tabs show 'Overview', 'Passport', 'Badges', 'Leaderboard', 'XP history' and 'Appeals' with 'Overview' selected",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "'Your activity' shows 'Last 20 weeks', a grid of squares and 'Darker squares mean more problems solved that day.'",
+      "type": "assert"
+    },
+    {
+      "title": "'Verified achievements' shows 'In Passport' and 'Java · Level 3', 'Python · Level 2', 'ICPC Drill #13 · 7th place', 'First merged open-source PR'",
+      "type": "assert"
+    }
+  ]
+}

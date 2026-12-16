@@ -1,0 +1,80 @@
+{
+  "title": "ASSESS-06 View a released result",
+  "description": "Result sheet shows score, pass mark, topics, faculty note and Download.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Assessments' on the Learn screen",
+      "type": "act"
+    },
+    {
+      "title": "The 'Assessments' heading shows with the 'Good to know' note",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Completed'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'View result' on 'Python L2 level test' (Qualified · 78%)",
+      "type": "act"
+    },
+    {
+      "title": "A sheet shows 'Result · 14 Oct', '78%', 'Qualified' and 'Pass mark is 65%.'",
+      "type": "assert"
+    },
+    {
+      "title": "'Questions' '31 of 40 correct' and 'Time taken' '52 of 60 min' tiles are shown",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll the sheet down",
+      "type": "act"
+    },
+    {
+      "title": "'By topic' lists 4 topics with bars and 'Note from your faculty' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Download'",
+      "type": "act"
+    },
+    {
+      "title": "A message 'Result downloaded as PDF' appears",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Go to Python Level 3'",
+      "type": "act"
+    },
+    {
+      "title": "The Learn screen opens",
+      "type": "assert"
+    }
+  ]
+}

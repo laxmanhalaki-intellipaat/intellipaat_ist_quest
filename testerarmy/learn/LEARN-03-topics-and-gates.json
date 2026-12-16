@@ -1,0 +1,56 @@
+{
+  "title": "LEARN-03 Topics and level gates",
+  "description": "Topics show progress and the 4 steps to reach the next level. Runs on mock data.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "Tap 'Learn' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "'Topics in L3 Intermediate' lists topics with progress bars; at least one row has a lock and one has a 'Practise' button",
+      "type": "assert"
+    },
+    {
+      "title": "A 'Study these topics in the LMS' link is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "'How to reach L3' shows '1 of 4 steps done' and rows for practice, quiz, level test and project review",
+      "type": "assert"
+    },
+    {
+      "title": "Practice shows '18 of 24 problems solved' and the quiz shows 'Passed on 24 Nov'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "A 'Progress to L3' ring, a goal info card and an unlocks card are shown",
+      "type": "assert"
+    }
+  ]
+}

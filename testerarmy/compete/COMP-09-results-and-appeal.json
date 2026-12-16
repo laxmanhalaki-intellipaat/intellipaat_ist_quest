@@ -1,0 +1,68 @@
+{
+  "title": "COMP-09 Contest results and appeal",
+  "description": "Provisional result problem by problem; raise an appeal.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons' and 'My results'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'My results'",
+      "type": "act"
+    },
+    {
+      "title": "'November Code Sprint' shows '23rd of 540' and 'Not final yet'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'November Code Sprint'",
+      "type": "act"
+    },
+    {
+      "title": "'You placed 23rd of 540' shows with 'Not final yet', '640 / 900' and 'Problem by problem'",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll down",
+      "type": "act"
+    },
+    {
+      "title": "'What happens next' shows 'Appeals close' and 'Think something is wrong?' shows 'Raise an appeal'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Raise an appeal', tap 'Library Paths', type 'My solution passed the sample tests' in 'What looks wrong?' and tap 'Send appeal'",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Appeal sent. Track it in Progress, Appeals'",
+      "type": "assert"
+    }
+  ]
+}

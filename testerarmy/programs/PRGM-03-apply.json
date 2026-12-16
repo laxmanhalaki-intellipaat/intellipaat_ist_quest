@@ -1,0 +1,64 @@
+{
+  "title": "PRGM-03 Apply to a program",
+  "description": "Apply flow shows a sent confirmation and the card becomes Applied.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Tap the 'Programs' card",
+      "type": "act"
+    },
+    {
+      "title": "A page titled 'Programs' is shown with 'How it works' on the right",
+      "type": "assert"
+    },
+    {
+      "title": "Scroll to 'Interview Prep Sprint' and tap 'Apply'",
+      "type": "act"
+    },
+    {
+      "title": "A dialog 'Apply to Interview Prep Sprint' shows 'I am a' with 'College student' and 'Working professional', and 'Hours I can give each week'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Working professional', then tap 'Send application'",
+      "type": "act"
+    },
+    {
+      "title": "'Application sent' is shown with 'We will reply about Interview Prep Sprint within 3 working days.'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Done'",
+      "type": "act"
+    },
+    {
+      "title": "The 'Interview Prep Sprint' card is tagged 'Applied' and its 'Applied' button is greyed out",
+      "type": "assert"
+    }
+  ]
+}

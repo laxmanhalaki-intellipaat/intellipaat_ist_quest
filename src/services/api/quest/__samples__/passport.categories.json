@@ -1,0 +1,202 @@
+{
+ "items": [
+  {
+   "id": 1,
+   "code": "certification",
+   "name": "Certification",
+   "group": "academic",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 2,
+   "code": "course",
+   "name": "Course completion",
+   "group": "academic",
+   "section": "general",
+   "manual_allowed": false,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 3,
+   "code": "skill_level",
+   "name": "Skill level",
+   "group": "technical",
+   "section": "skill",
+   "manual_allowed": false,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 4,
+   "code": "contest",
+   "name": "Coding contest",
+   "group": "technical",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "high_impact",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 5,
+   "code": "hackathon",
+   "name": "Hackathon",
+   "group": "technical",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "high_impact",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 6,
+   "code": "project",
+   "name": "Project",
+   "group": "technical",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 7,
+   "code": "open_source",
+   "name": "Open source contribution",
+   "group": "technical",
+   "section": "open_source",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 8,
+   "code": "research",
+   "name": "Research / publication",
+   "group": "research",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 9,
+   "code": "startup",
+   "name": "Startup experience",
+   "group": "startup",
+   "section": "startup",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "high_impact",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 10,
+   "code": "internship",
+   "name": "Internship",
+   "group": "career",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "always",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 11,
+   "code": "placement",
+   "name": "Placement / job offer",
+   "group": "career",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "always",
+   "default_visibility": "internal"
+  },
+  {
+   "id": 12,
+   "code": "earning",
+   "name": "Verified earning",
+   "group": "commercial",
+   "section": "general",
+   "manual_allowed": false,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "never_public"
+  },
+  {
+   "id": 18,
+   "code": "business",
+   "name": "Business operations",
+   "group": "commercial",
+   "section": "general",
+   "manual_allowed": false,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 13,
+   "code": "leadership",
+   "name": "Leadership / club role",
+   "group": "leadership",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 14,
+   "code": "creator",
+   "name": "Creator / content",
+   "group": "creator",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 15,
+   "code": "fellowship",
+   "name": "Fellowship / scholarship",
+   "group": "fellowship",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "always",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 16,
+   "code": "award",
+   "name": "Award / outstanding result",
+   "group": "outstanding",
+   "section": "outstanding",
+   "manual_allowed": true,
+   "secondary_review": true,
+   "secondary_review_mode": "always",
+   "default_visibility": "public_eligible"
+  },
+  {
+   "id": 17,
+   "code": "other",
+   "name": "Other",
+   "group": "other",
+   "section": "general",
+   "manual_allowed": true,
+   "secondary_review": false,
+   "secondary_review_mode": "none",
+   "default_visibility": "internal"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+  "code": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    # Solve and print the answer\n\nmain()\n",
+  "revision": 1,
+  "saved_at": "2026-12-14T10:24:01+00:00",
+  "is_starter": false
+}

@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-15",
+  "steps": [
+    {
+      "key": "miniquest:7",
+      "kind": "mini_quest",
+      "title": "Complete \"Daily Warm-up\"",
+      "minutes": 15,
+      "target": {
+        "type": "mini_quest",
+        "id": 7,
+        "route": "/quest/mini-quests/7"
+      },
+      "done": false,
+      "done_at": null,
+      "auto_done": false
+    },
+    {
+      "key": "assignment:1",
+      "kind": "assignment",
+      "title": "Solve a problem from \"Week 1 practice: Arrays and Strings\" (2 left, due Fri 18 Dec)",
+      "minutes": 15,
+      "target": {
+        "type": "assignment",
+        "id": 1,
+        "route": "/quest/assignments/1"
+      },
+      "done": false,
+      "done_at": null,
+      "auto_done": false
+    },
+    {
+      "key": "practice:skill:2",
+      "kind": "practice",
+      "title": "Practise Arrays (Data Structures and Algorithms, level 1): \"Maximum Subarray Sum\"",
+      "minutes": 30,
+      "target": {
+        "type": "problem",
+        "id": 4,
+        "route": "/quest/problems/maximum-subarray-sum"
+      },
+      "done": false,
+      "done_at": null,
+      "auto_done": false
+    },
+    {
+      "key": "assessment:1",
+      "kind": "assessment",
+      "title": "Take \"Python basics quiz\" (closes Wed 16 Dec)",
+      "minutes": 20,
+      "target": {
+        "type": "assessment",
+        "id": 1,
+        "route": "/quest/assessments"
+      },
+      "done": false,
+      "done_at": null,
+      "auto_done": false
+    },
+    {
+      "key": "goal:2026-W51",
+      "kind": "weekly_goal",
+      "title": "Solve 1 problem for your weekly goal (0 of 5 done)",
+      "minutes": 20,
+      "target": {
+        "type": "practice",
+        "id": null,
+        "route": "/quest/problems"
+      },
+      "done": false,
+      "done_at": null,
+      "auto_done": false
+    }
+  ],
+  "done": 0,
+  "total": 5,
+  "minutes_left": 100,
+  "server_time": "2026-12-15T12:29:12+00:00"
+}

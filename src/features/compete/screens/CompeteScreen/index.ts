@@ -1,0 +1,1 @@
+export { CompeteScreen } from './CompeteScreen';

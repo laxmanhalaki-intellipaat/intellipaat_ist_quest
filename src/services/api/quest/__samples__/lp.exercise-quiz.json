@@ -1,0 +1,33 @@
+{
+ "id": 3,
+ "title": "Quiz: Python Basics",
+ "type": "mcq",
+ "baseXp": 60,
+ "completed": true,
+ "videoEmbed": null,
+ "contentHtml": "",
+ "kind": "mcq",
+ "pathId": 1,
+ "subject": {
+  "id": 1,
+  "name": "Python Foundations"
+ },
+ "level": {
+  "key": "beginner",
+  "name": "Getting started"
+ },
+ "status": "completed",
+ "submissionState": "passed",
+ "earnedXp": 48,
+ "estimatedMinutes": 10,
+ "pdfUrl": null,
+ "labId": null,
+ "quizId": 1,
+ "skip": {
+  "allowed": false,
+  "limit": 0,
+  "used": 0,
+  "remaining": 0,
+  "already": false
+ }
+}

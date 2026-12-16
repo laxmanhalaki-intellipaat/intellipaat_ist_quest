@@ -1,0 +1,21 @@
+{
+ "cohort": {
+  "id": 5,
+  "title": "ICPC 2027 Advanced Squad: Pune",
+  "status": "screening"
+ },
+ "stage": {
+  "id": 7,
+  "ordinal": 2,
+  "title": "Coach interview",
+  "status": "open",
+  "opens_at": "2026-12-14T06:41:15+00:00",
+  "closes_at": "2026-12-25T18:29:00+00:00"
+ },
+ "slots": [],
+ "my_booking": null,
+ "can_book": true,
+ "blockers": [],
+ "change_cutoff_hours": 12,
+ "server_time": "2026-12-15T14:36:23+00:00"
+}
