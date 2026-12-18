@@ -44,13 +44,14 @@ describe('TodayScreen', () => {
     );
   });
 
-  it('opens the quest problem in Code Lab and the live contest room', async () => {
+  it('opens the quest and assignment overviews and the live contest room', async () => {
     await renderWithProviders(<TodayScreen />);
     await fireEvent.press(await screen.findByTestId('today.plan.action.1'));
-    expect(mockNavigate).toHaveBeenCalledWith('CodeLab', {
-      problemId: '3',
-      mode: 'quest',
-      questId: '4',
+    expect(mockNavigate).toHaveBeenCalledWith('Quest', { questId: '4' });
+    // "Open problems" on the assignment step
+    await fireEvent.press(screen.getByTestId('today.plan.action.2'));
+    expect(mockNavigate).toHaveBeenCalledWith('Assignment', {
+      assignmentId: '1',
     });
     await fireEvent.press(
       screen.getByTestId('today.comingUp.contest-2.action'),

@@ -182,8 +182,7 @@ function ForYou({ data, p, onQuests }: TabProps & { onQuests: () => void }) {
     const a = pick.action;
     if (a.kind === 'quest') return onQuests();
     if (a.kind === 'problem') return p.openProblem(a.problemId);
-    // no assignment screen on the phone: its next unsolved problem
-    if (a.problemId) return p.openProblem(a.problemId, a.assignmentId);
+    return p.openAssignment(a.assignmentId);
   };
   return (
     <View testID="practice.for">
@@ -300,11 +299,7 @@ function Quests({ data, p }: TabProps) {
       </Help>
       <View style={styles.grid}>
         {data.quests.map(q => (
-          <QuestCard
-            key={q.id}
-            quest={q}
-            onOpen={() => p.openQuest(q.id, q.problemId)}
-          />
+          <QuestCard key={q.id} quest={q} onOpen={() => p.openQuest(q.id)} />
         ))}
       </View>
     </View>

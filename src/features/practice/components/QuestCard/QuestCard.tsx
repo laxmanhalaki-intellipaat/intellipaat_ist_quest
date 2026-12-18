@@ -77,12 +77,11 @@ export function QuestCard({
         />
       </View>
       <Button
-        label={
-          !q.problemId ? 'Opens soon' : started ? 'Continue' : 'Start quest'
-        }
+        label={!q.open ? 'Coming soon' : started ? 'Continue' : 'Start quest'}
         variant={started ? 'outline' : 'primary'}
         onPress={onOpen}
-        disabled={!q.problemId}
+        // an upcoming quest can't be opened until its window opens
+        disabled={!q.open}
         testID={`practice.quest.${q.id}.open`}
       />
     </Card>

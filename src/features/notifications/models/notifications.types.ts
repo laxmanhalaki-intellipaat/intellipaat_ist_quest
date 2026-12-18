@@ -2,7 +2,10 @@ import type { ID } from '../../../types/common';
 
 /** Where tapping a notification goes. */
 export type NotificationTarget =
-  | { kind: 'quest'; questId: ID; problemId: ID }
+  /** the quest overview (Quest screen) */
+  | { kind: 'quest'; questId: ID }
+  /** the assignment overview (Assignment screen) */
+  | { kind: 'assignment'; assignmentId: ID }
   | { kind: 'programTask'; taskId: ID }
   | { kind: 'assessments' }
   | { kind: 'compete' }

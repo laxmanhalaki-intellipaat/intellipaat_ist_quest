@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@store/hooks';
 import { toast } from '@ui';
 import { fetchPractice, toggleBookmark } from '../store/practice.slice';
 
-/** Practice tab: overview, bookmarks, opening a problem / quest in Code Lab. */
+/** Practice tab: overview, bookmarks, opening a problem (Code Lab), a quest or an assignment. */
 export function usePractice() {
   const dispatch = useAppDispatch();
   const navigation = useNavigation();
@@ -47,9 +47,12 @@ export function usePractice() {
     refresh,
     refreshing,
     bookmark,
-    openProblem: (problemId: string, assignmentId?: string) =>
-      navigation.navigate('CodeLab', { problemId, assignmentId }),
-    openQuest: (questId: string, problemId: string) =>
-      navigation.navigate('CodeLab', { problemId, mode: 'quest', questId }),
+    openProblem: (problemId: string) =>
+      navigation.navigate('CodeLab', { problemId }),
+    /** the assignment overview; its problems open in Code Lab with the assignment */
+    openAssignment: (assignmentId: string) =>
+      navigation.navigate('Assignment', { assignmentId }),
+    /** the quest overview; its problems open in Code Lab in quest mode */
+    openQuest: (questId: string) => navigation.navigate('Quest', { questId }),
   };
 }

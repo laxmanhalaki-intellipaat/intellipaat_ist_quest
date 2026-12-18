@@ -63,6 +63,10 @@ export type RootStackParamList = {
     contestId?: string;
     assignmentId?: string;
   };
+  /** one Mini Quest: window, description, "x/y solved", its problems (each opens Code Lab in quest mode) */
+  Quest: { questId: string };
+  /** one assignment (task from the mentor): due date, instructions, "x/y solved", its problems (each opens Code Lab with the assignment) */
+  Assignment: { assignmentId: string };
   /** live contest room */
   ContestRoom: { contestId: string };
   /** a finished contest: rank, per-problem results, "not final yet" */

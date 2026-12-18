@@ -11,7 +11,6 @@ import {
 const sources = (over: Partial<TodaySourcesDto> = {}): TodaySourcesDto => ({
   home: sample('home'),
   me: sample('me'),
-  openQuest: sample('miniQuest'),
   skills: sample('mastery').skills,
   mentor: sample('mentor'),
   assessments: sample('assessments').items,
@@ -64,11 +63,9 @@ describe('toTodayDashboard (real /quest/home sample)', () => {
     expect(d.plan[1].action.target).toEqual({
       kind: 'quest',
       questId: '4',
-      problemId: '3',
     });
     expect(d.plan[2].action.target).toEqual({
-      kind: 'problem',
-      problemId: '3',
+      kind: 'assignment',
       assignmentId: '1',
     });
     expect(planSummary(d.plan)).toBe('0 of 3 done');

@@ -55,6 +55,8 @@ export const linking: LinkingOptions<RootStackParamList> = {
       },
       Diagnostic: 'diagnostic',
       CodeLab: 'lab/:problemId',
+      Quest: 'quests/:questId',
+      Assignment: 'assignments/:assignmentId',
       ContestRoom: 'contests/:contestId/room',
       ContestResults: 'contests/:contestId/results',
       Hackathon: 'hackathons/:hackathonId',

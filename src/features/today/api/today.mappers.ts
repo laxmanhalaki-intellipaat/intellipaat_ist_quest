@@ -1,7 +1,6 @@
 import {
   parseServerDate,
   toIst,
-  type QuestAssignmentDto,
   type QuestContestDto,
   type QuestSubmissionDto,
 } from '@services/api/quest';
@@ -44,9 +43,6 @@ export function ago(iso: string, now: number): string {
   return `${d} day${d > 1 ? 's' : ''} ago`;
 }
 
-const nextProblem = (a: QuestAssignmentDto) =>
-  a.problems.find(p => !p.solved_here) ?? a.problems[0];
-
 /** "1 day" / "4 days" (web `lt`). */
 const plural = (n: number, word: string) =>
   `${n} ${n === 1 ? word : `${word}s`}`;
@@ -87,10 +83,6 @@ export function toPlan(src: TodaySourcesDto, now: number): PlanStep[] {
     )
     .slice(0, 2);
   for (const q of quests) {
-    // the open quest's problems are fetched (GET /quest/mini-quests/{id})
-    const problems =
-      src.openQuest?.id === q.id ? src.openQuest.problems ?? [] : [];
-    const next = problems.find(p => !p.solved) ?? problems[0];
     plan.push({
       id: `quest-${q.id}`,
       icon: 'flame',
@@ -110,20 +102,14 @@ export function toPlan(src: TodaySourcesDto, now: number): PlanStep[] {
       done: q.state === 'completed',
       action: {
         label: 'Open quest',
-        target: next
-          ? {
-              kind: 'quest',
-              questId: String(q.id),
-              problemId: String(next.problem_id),
-            }
-          : { kind: 'practice' },
+        // the quest overview: its problems open in Code Lab from there
+        target: { kind: 'quest', questId: String(q.id) },
       },
     });
   }
 
   for (const a of home.assignments.slice(0, 3)) {
     const due = a.progress?.extended_due_at ?? a.due_at;
-    const p = nextProblem(a);
     plan.push({
       id: `assignment-${a.id}`,
       icon: 'calendar',
@@ -147,13 +133,8 @@ export function toPlan(src: TodaySourcesDto, now: number): PlanStep[] {
       done: a.progress?.status === 'completed',
       action: {
         label: 'Open problems',
-        target: p
-          ? {
-              kind: 'problem',
-              problemId: String(p.problem_id),
-              assignmentId: String(a.id),
-            }
-          : { kind: 'practice' },
+        // the assignment overview: its problems open in Code Lab from there
+        target: { kind: 'assignment', assignmentId: String(a.id) },
       },
     });
   }
@@ -307,7 +288,6 @@ export function toComingUp(src: TodaySourcesDto, now: number): ComingUpItem[] {
       const dueIso = a.progress.extended_due_at ?? a.due_at;
       if (ms(dueIso) < now) return;
       const due = toIst(dueIso);
-      const p = nextProblem(a);
       items.push({
         at: ms(dueIso),
         item: {
@@ -322,13 +302,7 @@ export function toComingUp(src: TodaySourcesDto, now: number): ComingUpItem[] {
           action: {
             label: 'Open',
             primary: false,
-            target: p
-              ? {
-                  kind: 'problem',
-                  problemId: String(p.problem_id),
-                  assignmentId: String(a.id),
-                }
-              : { kind: 'practice' },
+            target: { kind: 'assignment', assignmentId: String(a.id) },
           },
         },
       });

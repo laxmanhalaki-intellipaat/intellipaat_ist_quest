@@ -35,18 +35,14 @@ describe('PracticeScreen', () => {
       screen.getByText('DSA L1 · arrays · dynamic-programming · ~30 min'),
     ).toBeTruthy();
 
-    // Open task → the assignment's next unsolved problem, with its context
+    // Open task → the assignment overview
     await fireEvent.press(screen.getByTestId('practice.pick.open.a1'));
-    expect(mockNavigate).toHaveBeenCalledWith('CodeLab', {
-      problemId: '3',
+    expect(mockNavigate).toHaveBeenCalledWith('Assignment', {
       assignmentId: '1',
     });
     // Something new to try → that problem
     await fireEvent.press(screen.getByTestId('practice.pick.open.p5'));
-    expect(mockNavigate).toHaveBeenCalledWith('CodeLab', {
-      problemId: '5',
-      assignmentId: undefined,
-    });
+    expect(mockNavigate).toHaveBeenCalledWith('CodeLab', { problemId: '5' });
     // Open quest → the Daily quests tab
     await fireEvent.press(screen.getByTestId('practice.pick.open.q4'));
     expect(screen.queryByTestId('practice.for')).toBeNull();
@@ -84,17 +80,22 @@ describe('PracticeScreen', () => {
     await waitFor(() => expect(calls).toEqual(['5']));
   });
 
-  it('opens on the quests tab: streak calendar and the open quest', async () => {
+  it("opens on the quests tab: streak calendar and each quest's overview", async () => {
     mockRoute.params = { tab: 'quests' };
     await renderWithProviders(<PracticeScreen />);
     expect(await screen.findByTestId('practice.calendar')).toBeTruthy();
     expect(screen.getByText('4-day streak')).toBeTruthy();
-    expect(screen.getByTestId('practice.quest.7.open')).toBeDisabled();
+    expect(screen.getByTestId('practice.quest.4.open')).toHaveTextContent(
+      'Start quest',
+    );
     await fireEvent.press(screen.getByTestId('practice.quest.4.open'));
-    expect(mockNavigate).toHaveBeenCalledWith('CodeLab', {
-      problemId: '3',
-      mode: 'quest',
-      questId: '4',
-    });
+    expect(mockNavigate).toHaveBeenCalledWith('Quest', { questId: '4' });
+    // an upcoming quest can't be opened yet
+    const upcoming = screen.getByTestId('practice.quest.7.open');
+    expect(upcoming).toHaveTextContent('Coming soon');
+    expect(upcoming).toBeDisabled();
+    mockNavigate.mockClear();
+    await fireEvent.press(upcoming);
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 });

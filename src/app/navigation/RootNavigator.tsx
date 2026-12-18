@@ -22,6 +22,7 @@ import { DocumentViewerScreen, WebPageScreen } from '@features/documents';
 import { ExerciseScreen } from '@features/learnPath';
 import { MentorScreen, MentorThreadScreen } from '@features/mentor';
 import { NotificationsScreen } from '@features/notifications';
+import { AssignmentScreen, QuestScreen } from '@features/practice';
 import {
   AccountScreen,
   ProfileScreen,
@@ -87,6 +88,8 @@ export function RootNavigator() {
         // an unsaved run would be lost by an accidental swipe
         options={{ gestureEnabled: false }}
       />
+      <Stack.Screen name="Quest" component={QuestScreen} />
+      <Stack.Screen name="Assignment" component={AssignmentScreen} />
       <Stack.Screen name="ContestRoom" component={ContestRoomScreen} />
       <Stack.Screen name="ContestResults" component={ContestResultsScreen} />
       <Stack.Screen name="Hackathon" component={HackathonScreen} />

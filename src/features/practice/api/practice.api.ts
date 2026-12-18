@@ -1,11 +1,14 @@
 import {
   parseServerDate,
   questApi,
-  type QuestMiniQuestDto,
   type QuestProblemListItemDto,
 } from '@services/api/quest';
-import type { PracticeOverview } from '../models/practice.types';
-import { toPracticeOverview } from './practice.mappers';
+import type { PracticeOverview, ProblemSet } from '../models/practice.types';
+import {
+  toAssignmentDetail,
+  toPracticeOverview,
+  toQuestDetail,
+} from './practice.mappers';
 
 const PAGE = 100;
 
@@ -22,9 +25,8 @@ async function allProblems(): Promise<QuestProblemListItemDto[]> {
 
 export const practiceApi = {
   /**
-   * GET /quest/problems + /quest/mini-quests (+ the detail of each open one,
-   * for its problems) + /quest/streak + /quest/home (assignments for "For
-   * you", the same source as the web's Practice page).
+   * GET /quest/problems + /quest/mini-quests + /quest/streak + /quest/home
+   * (assignments for "For you", the same source as the web's Practice page).
    */
   async getOverview(): Promise<PracticeOverview> {
     const [problems, mini, streak, home] = await Promise.all([
@@ -33,24 +35,24 @@ export const practiceApi = {
       questApi.streak(),
       questApi.home().catch(() => null),
     ]);
-    const open = mini.items.filter(q => q.window === 'open');
-    const details: Record<number, QuestMiniQuestDto | null> = {};
-    await Promise.all(
-      open.map(q =>
-        questApi
-          .miniQuest(q.id)
-          .then(d => (details[q.id] = d))
-          .catch(() => (details[q.id] = null)),
-      ),
-    );
     return toPracticeOverview({
       problems,
       miniQuests: mini.items,
-      details,
       streak,
       assignments: home?.assignments ?? [],
       now: parseServerDate(mini.server_time) ?? Date.now(),
     });
+  },
+  /** GET /quest/mini-quests/{occurrenceId}: the quest overview with its problems */
+  async getQuest(questId: string): Promise<ProblemSet> {
+    return toQuestDetail(await questApi.miniQuest(questId));
+  },
+  /** GET /quest/assignments/{id}: the task overview with its problems */
+  async getAssignment(assignmentId: string): Promise<ProblemSet> {
+    return toAssignmentDetail(
+      await questApi.assignment(assignmentId),
+      Date.now(),
+    );
   },
   /** POST (save) / DELETE (unsave) /quest/problems/{id}/bookmark */
   async setBookmark(problemId: string, saved: boolean): Promise<void> {

@@ -21,6 +21,10 @@ export function notificationTime(iso: string, now = Date.now()): string {
  */
 export function toTarget(link: string | null): NotificationTarget {
   const path = (link ?? '').split(/[?#]/)[0].replace(/\/+$/, '');
+  const quest = /^\/(?:quest\/)?mini-quests\/(\d+)/.exec(path);
+  if (quest) return { kind: 'quest', questId: quest[1] };
+  const assignment = /^\/(?:quest\/)?assignments\/(\d+)/.exec(path);
+  if (assignment) return { kind: 'assignment', assignmentId: assignment[1] };
   if (/^\/(quest\/)?mini-quests/.test(path))
     return { kind: 'practice', tab: 'quests' };
   if (/^\/(quest\/)?(problems|practice)/.test(path))
@@ -41,6 +45,8 @@ const LOOK: Record<
   string,
   { icon: NotificationIcon; tone: AppNotification['tone'] }
 > = {
+  quest: { icon: 'zap', tone: 'or' },
+  assignment: { icon: 'clipboard', tone: 'pu' },
   practice: { icon: 'zap', tone: 'or' },
   mentor: { icon: 'message', tone: 'pu' },
   assessments: { icon: 'clipboard', tone: 'am' },

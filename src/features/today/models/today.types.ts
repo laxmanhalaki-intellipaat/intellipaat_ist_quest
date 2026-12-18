@@ -2,8 +2,11 @@ import type { ID } from '../../../types/common';
 
 /** Where a Today action leads. The app layer maps each kind to a screen. */
 export type TodayTarget =
-  | { kind: 'quest'; questId: ID; problemId: ID }
-  | { kind: 'problem'; problemId: ID; assignmentId?: ID }
+  /** the quest overview (Quest screen) */
+  | { kind: 'quest'; questId: ID }
+  | { kind: 'problem'; problemId: ID }
+  /** the assignment overview (Assignment screen) */
+  | { kind: 'assignment'; assignmentId: ID }
   | { kind: 'mentor' }
   | { kind: 'contestRoom'; contestId: ID }
   | { kind: 'programs' }

@@ -9,7 +9,7 @@ export const buildNotifications = (): AppNotification[] => [
     title: "Today's daily quest is live",
     time: '8:00 AM',
     unread: true,
-    target: { kind: 'quest', questId: 'q1', problemId: '1' },
+    target: { kind: 'quest', questId: 'q1' },
   },
   {
     id: 'n2',

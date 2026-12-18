@@ -13,6 +13,18 @@ describe('notifications mappers (real /notifications sample)', () => {
       kind: 'practice',
       tab: 'quests',
     });
+    expect(toTarget('/quest/mini-quests/4')).toEqual({
+      kind: 'quest',
+      questId: '4',
+    });
+    expect(toTarget('/quest/assignments/1')).toEqual({
+      kind: 'assignment',
+      assignmentId: '1',
+    });
+    expect(toTarget('/mini-quests/12?from=mail')).toEqual({
+      kind: 'quest',
+      questId: '12',
+    });
     expect(toTarget('/programs')).toEqual({ kind: 'programs' });
     expect(toTarget('/passport/achievements/2')).toEqual({
       kind: 'passport',

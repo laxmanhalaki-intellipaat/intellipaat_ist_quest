@@ -9,14 +9,13 @@ export function useTodayNavigation() {
     (target: TodayTarget) => {
       switch (target.kind) {
         case 'quest':
-          return navigation.navigate('CodeLab', {
-            problemId: target.problemId,
-            mode: 'quest',
-            questId: target.questId,
-          });
+          return navigation.navigate('Quest', { questId: target.questId });
         case 'problem':
           return navigation.navigate('CodeLab', {
             problemId: target.problemId,
+          });
+        case 'assignment':
+          return navigation.navigate('Assignment', {
             assignmentId: target.assignmentId,
           });
         case 'mentor':

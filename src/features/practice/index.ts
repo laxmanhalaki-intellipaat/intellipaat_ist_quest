@@ -1,5 +1,7 @@
 // Public API of the practice feature.
 export { PracticeScreen } from './screens/PracticeScreen';
+export { AssignmentScreen } from './screens/AssignmentScreen';
+export { QuestScreen } from './screens/QuestScreen';
 export {
   practiceReducer,
   problemSolved,

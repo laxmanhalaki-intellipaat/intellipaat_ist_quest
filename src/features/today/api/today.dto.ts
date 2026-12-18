@@ -3,7 +3,6 @@ import type {
   QuestAssessmentDto,
   QuestHomeDto,
   QuestMentorDto,
-  QuestMiniQuestDto,
   QuestSkillDto,
   QuestSubmissionDto,
 } from '@services/api/quest';
@@ -17,8 +16,6 @@ export type TodaySourcesDto = {
   home: QuestHomeDto;
   /** GET /me: the greeting */
   me: CoreMeDto | null;
-  /** GET /quest/mini-quests/{id} of today's open quest: its problems */
-  openQuest: QuestMiniQuestDto | null;
   /** GET /quest/mastery → skills */
   skills: QuestSkillDto[];
   /** GET /quest/mentor */

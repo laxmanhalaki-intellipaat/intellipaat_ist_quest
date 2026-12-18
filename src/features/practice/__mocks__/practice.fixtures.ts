@@ -190,7 +190,7 @@ export function buildPracticeOverview(): PracticeOverview {
         solved: 0,
         total: 2,
         required: false,
-        problemId: '1',
+        open: true,
       },
       {
         id: 'q2',
@@ -203,7 +203,7 @@ export function buildPracticeOverview(): PracticeOverview {
         solved: 3,
         total: 5,
         required: true,
-        problemId: '4',
+        open: true,
       },
       {
         id: 'q3',
@@ -216,7 +216,7 @@ export function buildPracticeOverview(): PracticeOverview {
         solved: 0,
         total: 1,
         required: false,
-        problemId: '5',
+        open: true,
       },
       {
         id: 'q4',
@@ -229,7 +229,7 @@ export function buildPracticeOverview(): PracticeOverview {
         solved: 0,
         total: 4,
         required: false,
-        problemId: '8',
+        open: true,
       },
     ],
     calendar: decemberCalendar(),

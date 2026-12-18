@@ -5,7 +5,9 @@ import {
   skillOf,
   toCalendar,
   toPracticeOverview,
+  toAssignmentDetail,
   toProblem,
+  toQuestDetail,
 } from '../practice.mappers';
 
 const now = Date.parse(sample('miniQuests').server_time!);
@@ -14,7 +16,6 @@ const overview = () =>
   toPracticeOverview({
     problems: sample('problems').items,
     miniQuests: sample('miniQuests').items,
-    details: { 4: sample('miniQuest') },
     streak: sample('streak'),
     assignments: sample('assignments').items,
     now,
@@ -39,20 +40,20 @@ describe('practice mappers (real samples)', () => {
     expect(overview().bookmarks).toEqual(['5']);
   });
 
-  it('keeps open and upcoming quests; only the open one is playable', () => {
+  it('keeps open and upcoming quests; only the open one is open', () => {
     const q = overview().quests;
     expect(q.map(x => x.id)).toEqual(['4', '7']);
     expect(q[0]).toMatchObject({
       kind: 'Daily',
       solved: 0,
       total: 2,
-      problemId: '3',
+      open: true,
       due: 'Ends tonight, 11:59 PM',
       xp: 15,
     });
     // opens 18:30 UTC = midnight in India
     expect(q[1]).toMatchObject({
-      problemId: '',
+      open: false,
       due: 'Opens tomorrow, 12:00 AM',
     });
   });
@@ -94,14 +95,129 @@ describe('practice mappers (real samples)', () => {
         cta: 'Solve problem',
       },
     ]);
-    // the task opens its next unsolved problem with the assignment context
+    // the task opens its overview
     expect(o.picks[0].action).toEqual({
       kind: 'assignment',
       assignmentId: '1',
-      problemId: '3',
     });
     // the badge counts open quests only (not the upcoming one)
     expect(o.openQuestCount).toBe(1);
+  });
+
+  it('builds the quest overview from GET /quest/mini-quests/{id}', () => {
+    expect(toQuestDetail(sample('miniQuest'))).toEqual({
+      id: '4',
+      title: 'Daily Warm-up',
+      // opens 18:30 UTC = midnight in India, closes 18:29 UTC = 11:59 pm
+      subtitle: '14 Dec 2026, 12:00 am – 14 Dec 2026, 11:59 pm',
+      description:
+        "Solve any one of today's two problems to keep your streak going.",
+      solved: 0,
+      total: 2,
+      status: 'not_started',
+      statusLabel: 'Not started',
+      open: true,
+      note: null,
+      problems: [
+        {
+          id: '3',
+          title: 'Reverse the Words',
+          difficulty: 'Easy',
+          solved: false,
+          optional: false,
+        },
+        {
+          id: '2',
+          title: 'Balanced Brackets',
+          difficulty: 'Easy',
+          solved: false,
+          optional: false,
+        },
+      ],
+    });
+  });
+
+  it('quest status: in progress, completed, missed; closed quests are not playable', () => {
+    const base = sample('miniQuest');
+    expect(toQuestDetail({ ...base, items_done: 1 })).toMatchObject({
+      status: 'in_progress',
+      statusLabel: 'In progress',
+    });
+    expect(
+      toQuestDetail({ ...base, state: 'completed', items_done: 1 }),
+    ).toMatchObject({ status: 'completed', statusLabel: 'Completed' });
+    expect(
+      toQuestDetail({ ...base, state: 'expired', window: 'closed' }),
+    ).toMatchObject({
+      status: 'missed',
+      statusLabel: 'Missed',
+      open: false,
+      note: 'This quest has ended.',
+    });
+    expect(toQuestDetail({ ...base, window: 'upcoming' })).toMatchObject({
+      open: false,
+      note: 'This quest opens on 14 Dec 2026, 12:00 am.',
+    });
+  });
+
+  it('builds the assignment overview from GET /quest/assignments/{id}', () => {
+    // a day before it is due (due 18:29 UTC = 11:59 pm in India)
+    const before = Date.parse('2026-12-17T10:00:00+00:00');
+    const a = toAssignmentDetail(sample('assignment'), before);
+    expect(a).toMatchObject({
+      id: '1',
+      title: 'Week 1 practice: Arrays and Strings',
+      subtitle: 'Due 18 Dec 2026, 11:59 pm',
+      solved: 1,
+      total: 3,
+      status: 'in_progress',
+      statusLabel: 'In progress',
+      open: true,
+      note: null,
+    });
+    expect(a.description).toMatch(/^Solve all three problems/);
+    expect(a.problems.map(p => [p.id, p.difficulty, p.solved])).toEqual([
+      ['1', 'Easy', true],
+      ['3', 'Easy', false],
+      ['4', 'Medium', false],
+    ]);
+  });
+
+  it('assignment: extension, past due, not started yet, optional problems', () => {
+    const base = sample('assignment');
+    const after = Date.parse('2026-12-19T10:00:00+00:00');
+    expect(toAssignmentDetail(base, after)).toMatchObject({
+      open: true,
+      note: 'The due date has passed. Late answers are still accepted.',
+    });
+    expect(
+      toAssignmentDetail(
+        {
+          ...base,
+          progress: {
+            ...base.progress,
+            extended_due_at: '2026-12-20T18:29:00+00:00',
+          },
+        },
+        after,
+      ),
+    ).toMatchObject({
+      subtitle: 'Due 20 Dec 2026, 11:59 pm (extended)',
+      note: null,
+    });
+    const early = Date.parse('2026-12-10T10:00:00+00:00');
+    expect(toAssignmentDetail(base, early)).toMatchObject({
+      open: false,
+      note: 'This task opens on 11 Dec 2026, 12:00 pm.',
+    });
+    const optional = toAssignmentDetail(
+      {
+        ...base,
+        problems: base.problems.map(p => ({ ...p, required: false })),
+      },
+      early,
+    );
+    expect(optional.problems.every(p => p.optional)).toBe(true);
   });
 
   it('builds the month calendar in India time', () => {

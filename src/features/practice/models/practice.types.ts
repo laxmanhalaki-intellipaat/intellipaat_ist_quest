@@ -26,8 +26,8 @@ export type PickIcon = 'calendar' | 'flame' | 'target';
 
 /** Where a "For you" card leads on the phone. */
 export type PickAction =
-  /** the assignment's next unsolved problem, with the assignment context */
-  | { kind: 'assignment'; assignmentId: ID; problemId: ID | null }
+  /** the assignment overview (Assignment screen) */
+  | { kind: 'assignment'; assignmentId: ID }
   /** the Daily quests tab */
   | { kind: 'quest' }
   | { kind: 'problem'; problemId: ID };
@@ -70,8 +70,47 @@ export type Quest = {
   total: number;
   /** set by the mentor: must be done */
   required: boolean;
-  /** first problem to open */
-  problemId: ID;
+  /** its window is open now (upcoming quests can be viewed, not played) */
+  open: boolean;
+};
+
+/** The progress pill: "Not started" · "In progress" · "Completed" · "Missed" */
+export type ProblemSetStatus =
+  | 'not_started'
+  | 'in_progress'
+  | 'completed'
+  | 'missed';
+
+/** One problem of a quest or an assignment (the overview's problem list). */
+export type SetProblem = {
+  id: ID;
+  title: string;
+  difficulty: Difficulty;
+  solved: boolean;
+  /** assignments: not required to finish it */
+  optional: boolean;
+};
+
+/**
+ * A set of problems on its own page (web: a quest or an assignment): title,
+ * window / due date, description, "x/y solved" with its status, problems.
+ */
+export type ProblemSet = {
+  id: ID;
+  title: string;
+  /** quest: "18 Dec 2026, 12:00 am – 18 Dec 2026, 11:59 pm"; assignment: "Due 18 Dec 2026, 11:59 pm" (India time) */
+  subtitle: string;
+  description: string | null;
+  solved: number;
+  total: number;
+  status: ProblemSetStatus;
+  /** "Not started" */
+  statusLabel: string;
+  /** problems can be opened (quest: the window is open) */
+  open: boolean;
+  /** a line above the problems (not open yet, ended, past due); null when none */
+  note: string | null;
+  problems: SetProblem[];
 };
 
 export type CalendarDayState = 'qualified' | 'today' | 'holiday' | 'open';

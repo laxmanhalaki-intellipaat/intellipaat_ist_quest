@@ -8,10 +8,10 @@ export function useNotificationNavigation() {
     (target: NotificationTarget) => {
       switch (target.kind) {
         case 'quest':
-          return navigation.navigate('CodeLab', {
-            problemId: target.problemId,
-            mode: 'quest',
-            questId: target.questId,
+          return navigation.navigate('Quest', { questId: target.questId });
+        case 'assignment':
+          return navigation.navigate('Assignment', {
+            assignmentId: target.assignmentId,
           });
         case 'programTask':
           return navigation.navigate('ProgramTask', { taskId: target.taskId });

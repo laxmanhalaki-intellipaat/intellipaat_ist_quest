@@ -15,6 +15,8 @@ import type {
   ProblemStatus,
   Pick,
   Quest,
+  ProblemSet,
+  ProblemSetStatus,
   SkillName,
   StreakCalendar,
 } from '../models/practice.types';
@@ -91,18 +93,9 @@ export function questDue(q: QuestMiniQuestDto, now: number): string {
   return `Ends ${day(closes, 'tonight')}, ${closes.format('h:mm A')}`;
 }
 
-/**
- * Open and upcoming Mini Quests. `problemId` is the first unsolved problem of
- * an open one (from its detail); '' while it hasn't opened (not playable).
- */
-export function toQuest(
-  dto: QuestMiniQuestDto,
-  now: number,
-  detail?: QuestMiniQuestDto | null,
-): Quest {
+/** Open and upcoming Mini Quests (cards of the Daily quests tab). */
+export function toQuest(dto: QuestMiniQuestDto, now: number): Quest {
   const weekly = isWeekly(dto);
-  const problems = detail?.problems ?? [];
-  const next = problems.find(p => !p.solved) ?? problems[0];
   return {
     id: String(dto.id),
     title: dto.title,
@@ -115,7 +108,102 @@ export function toQuest(
     solved: dto.items_done,
     total: dto.items_total,
     required: dto.is_mandatory,
-    problemId: dto.window === 'open' && next ? String(next.problem_id) : '',
+    open: dto.window === 'open',
+  };
+}
+
+const STATUS_LABEL: Record<ProblemSetStatus, string> = {
+  not_started: 'Not started',
+  in_progress: 'In progress',
+  completed: 'Completed',
+  missed: 'Missed',
+};
+
+function setStatus(state: string, solved: number): ProblemSetStatus {
+  if (state === 'completed') return 'completed';
+  if (state === 'missed' || state === 'expired') return 'missed';
+  if (state === 'in_progress' || solved > 0) return 'in_progress';
+  return 'not_started';
+}
+
+/**
+ * The quest overview (web: Daily quests → a quest): title, open window,
+ * description, "x/y solved" with its status, and the problems. Problems open
+ * in quest mode only while the window is open.
+ */
+export function toQuestDetail(dto: QuestMiniQuestDto): ProblemSet {
+  const status = setStatus(dto.state, dto.items_done);
+  const open = dto.window === 'open' && status !== 'missed';
+  const problems = dto.problems ?? [];
+  return {
+    id: String(dto.id),
+    title: dto.title,
+    subtitle: `${dateTime(dto.opens_at)} – ${dateTime(dto.closes_at)}`,
+    description: dto.description?.trim() || null,
+    solved: dto.items_done,
+    total: dto.items_total || problems.length,
+    status,
+    statusLabel: STATUS_LABEL[status],
+    open,
+    note: open
+      ? null
+      : dto.window === 'upcoming'
+      ? `This quest opens on ${dateTime(dto.opens_at)}.`
+      : 'This quest has ended.',
+    problems: problems.map(p => ({
+      id: String(p.problem_id),
+      title: p.title,
+      difficulty: DIFFICULTY[p.difficulty] ?? 'Medium',
+      solved: p.solved,
+      optional: false,
+    })),
+  };
+}
+
+/**
+ * The assignment overview (web: a task from your mentor): title, due date
+ * (an extension wins), instructions, "x/y solved" with its status, and the
+ * problems. Problems open with the assignment context once it has started.
+ */
+export function toAssignmentDetail(
+  dto: QuestAssignmentDto,
+  now: number,
+): ProblemSet {
+  const solved = dto.progress?.solved ?? 0;
+  const status = setStatus(dto.progress?.status ?? '', solved);
+  const dueIso = dto.progress?.extended_due_at ?? dto.due_at;
+  const due = parseServerDate(dueIso);
+  const starts = parseServerDate(dto.starts_at);
+  const open = !starts || starts <= now;
+  const pastDue = status !== 'completed' && due !== null && due < now;
+  return {
+    id: String(dto.id),
+    title: dto.title,
+    subtitle: dueIso
+      ? `Due ${dateTime(dueIso)}${
+          dto.progress?.extended_due_at ? ' (extended)' : ''
+        }`
+      : 'No due date',
+    description: dto.instructions?.trim() || null,
+    solved,
+    total: dto.progress?.total ?? dto.problems.length,
+    status,
+    statusLabel: STATUS_LABEL[status],
+    open,
+    note: !open
+      ? `This task opens on ${dateTime(dto.starts_at)}.`
+      : pastDue
+      ? dto.late_policy === 'allow'
+        ? 'The due date has passed. Late answers are still accepted.'
+        : 'The due date has passed.'
+      : null,
+    problems: dto.problems.map(p => ({
+      id: String(p.problem_id),
+      title: p.title,
+      difficulty: DIFFICULTY[p.difficulty] ?? 'Medium',
+      solved: p.solved_here,
+      optional: !p.required,
+    })),
   };
 }
 
@@ -170,7 +258,6 @@ export function toPicks(input: {
 }): Pick[] {
   const picks: Pick[] = [];
   for (const a of input.assignments.slice(0, 2)) {
-    const next = a.problems.find(p => !p.solved_here) ?? a.problems[0];
     picks.push({
       key: `a${a.id}`,
       icon: 'calendar',
@@ -179,11 +266,7 @@ export function toPicks(input: {
       meta: `${a.progress?.solved ?? 0} of ${a.progress?.total ?? 0} solved`,
       tags: [a.due_at ? `Due ${dateTime(a.due_at)}` : 'No due date'],
       cta: 'Open task',
-      action: {
-        kind: 'assignment',
-        assignmentId: String(a.id),
-        problemId: next ? String(next.problem_id) : null,
-      },
+      action: { kind: 'assignment', assignmentId: String(a.id) },
     });
   }
   const open = openQuests(input.miniQuests);
@@ -222,7 +305,6 @@ export function toPicks(input: {
 export function toPracticeOverview(input: {
   problems: QuestProblemListItemDto[];
   miniQuests: QuestMiniQuestDto[];
-  details: Record<number, QuestMiniQuestDto | null>;
   streak: QuestStreakDto;
   /** from GET /quest/home, like the web's Practice page */
   assignments: QuestAssignmentDto[];
@@ -235,7 +317,7 @@ export function toPracticeOverview(input: {
       (a, b) =>
         (parseServerDate(a.opens_at) ?? 0) - (parseServerDate(b.opens_at) ?? 0),
     )
-    .map(q => toQuest(q, input.now, input.details[q.id]));
+    .map(q => toQuest(q, input.now));
   const completed = input.miniQuests.filter(
     q => q.state === 'completed',
   ).length;
