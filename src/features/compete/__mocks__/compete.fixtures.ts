@@ -27,6 +27,7 @@ export function buildOverview(): CompeteOverview {
         note: 'Registration closes Fri',
         capacity: { taken: 412, total: 600 },
         opensLater: false,
+        closed: false,
         registered: false,
       },
       {
@@ -38,6 +39,7 @@ export function buildOverview(): CompeteOverview {
         note: 'Registration opens 10 Dec',
         capacity: null,
         opensLater: true,
+        closed: false,
         registered: false,
       },
       {
@@ -49,6 +51,7 @@ export function buildOverview(): CompeteOverview {
         note: 'Full · waitlist open',
         capacity: { taken: 120, total: 120 },
         opensLater: false,
+        closed: false,
         registered: false,
       },
     ],

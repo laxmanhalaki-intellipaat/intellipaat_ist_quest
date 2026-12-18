@@ -99,6 +99,19 @@ export function IcpcView() {
                 style={styles.start}
                 testID={`programs.icpc.cohort.${c.id}.apply`}
               />
+            ) : !c.applied && c.applyState !== 'open' ? (
+              <Button
+                label={
+                  c.applyState === 'later'
+                    ? 'Applications open soon'
+                    : 'Applications closed'
+                }
+                size="sm"
+                disabled
+                onPress={() => {}}
+                style={styles.start}
+                testID={`programs.icpc.cohort.${c.id}.closed`}
+              />
             ) : null}
           </Touchable>
         ))}

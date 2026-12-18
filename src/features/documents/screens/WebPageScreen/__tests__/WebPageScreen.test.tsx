@@ -72,12 +72,10 @@ describe('WebPageScreen', () => {
     expect(open).toHaveBeenCalledWith('https://github.com/ist');
   });
 
-  it('close, and open in the browser', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
+  it('closes; no open-in-browser button in the header', async () => {
     await renderWithProviders(<WebPageScreen />);
     await webView();
-    await fireEvent.press(screen.getByTestId('webPage.browser'));
-    expect(open).toHaveBeenCalledWith(WEB);
+    expect(screen.queryByTestId('webPage.browser')).toBeNull();
     await fireEvent.press(screen.getByTestId('webPage.close'));
     expect(mockGoBack).toHaveBeenCalled();
   });

@@ -1,5 +1,6 @@
 import { sample } from '@services/api/quest/__samples__';
 import {
+  applyState,
   humanise,
   toGithubStatus,
   toIcpcOverview,
@@ -42,6 +43,13 @@ describe('toPrograms (GET /quest/programs)', () => {
       ['icpc', 3, 'screening'],
       ['gsoc-4', 4, null],
       ['icpc-5', 5, 'screening'],
+    ]);
+    // only gsoc-4 takes applications now (icpc-5 closed on 10 Dec)
+    expect(list.map(p => p.applyState)).toEqual([
+      'closed',
+      'open',
+      'open',
+      'closed',
     ]);
     expect(list[0]).toMatchObject({ week: 4, weeks: 12 });
     expect(list[1].applicationLabel).toBe('Submitted');
@@ -132,6 +140,53 @@ describe('toProgramDetail (GET /quest/programs/{id})', () => {
     expect(d.application).toBeNull();
     expect(d.isMentee).toBe(false);
     expect(d.statusLabel).toBe('Applications open');
+  });
+
+  it('past the close date: no apply form, even if the server still allows it', () => {
+    const open = sample('programOpen');
+    const d = toProgramDetail(
+      {
+        ...open,
+        can_apply: true,
+        applications_close_at: '2026-12-01T00:00:00+00:00',
+      },
+      '2026-12-15T00:00:00+00:00',
+    );
+    expect(d.applyState).toBe('closed');
+    expect(d.canApply).toBe(false);
+  });
+});
+
+describe('applyState', () => {
+  const now = '2026-12-15T00:00:00+00:00';
+  const w = (
+    status: string,
+    open: string | null = null,
+    close: string | null = null,
+  ) => ({ status, applications_open_at: open, applications_close_at: close });
+
+  it('open inside the window', () => {
+    expect(
+      applyState(
+        w('applications_open', '2026-12-01T00:00:00Z', '2026-12-20T00:00:00Z'),
+        now,
+      ),
+    ).toBe('open');
+  });
+  it('closed once the close time has passed, whatever the status', () => {
+    expect(
+      applyState(w('applications_open', null, '2026-12-10T00:00:00Z'), now),
+    ).toBe('closed');
+  });
+  it('closed when the program has moved on', () => {
+    expect(applyState(w('screening'), now)).toBe('closed');
+    expect(applyState(w('active'), now)).toBe('closed');
+  });
+  it('later before the window opens', () => {
+    expect(
+      applyState(w('applications_open', '2026-12-20T00:00:00Z'), now),
+    ).toBe('later');
+    expect(applyState(w('upcoming'), now)).toBe('later');
   });
 });
 

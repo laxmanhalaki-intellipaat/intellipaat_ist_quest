@@ -9,7 +9,8 @@ import { sample } from '@services/api/quest/__samples__';
 /**
  * Jest: the real /quest/contests sample (2 running + registered, 3 registered,
  * 1 final) plus three contests open for registration, so every card state is
- * covered: 21 open with seats, 22 full with a waitlist, 23 opens later.
+ * covered: 21 open with seats, 22 full with a waitlist, 23 opens later,
+ * 24 registration closed.
  */
 export function contestVariants(): QuestContestDto[] {
   const base = sample('contests').items;
@@ -43,6 +44,13 @@ export function contestVariants(): QuestContestDto[] {
       registration_opens_at: '2026-12-20T04:30:00+00:00',
       starts_at: '2026-12-22T04:30:00+00:00',
       ends_at: '2026-12-22T05:15:00+00:00',
+      can_register: false,
+    }),
+    fresh({
+      id: 24,
+      title: 'Graph Theory Blitz',
+      phase: 'registration_closed',
+      registration_closes_at: '2026-12-13T13:30:00+00:00',
       can_register: false,
     }),
   ];

@@ -15,6 +15,8 @@ export type Contest = {
   capacity: { taken: number; total: number } | null;
   /** registration opens later: "Remind me" */
   opensLater: boolean;
+  /** registration is over (closed, or the contest has started): no action */
+  closed: boolean;
   /** registered before this session (server state) */
   registered: boolean;
 };

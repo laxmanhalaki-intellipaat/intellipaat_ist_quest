@@ -13,6 +13,7 @@ const program = (over: Partial<Program>): Program => ({
   schedule: '23 Nov to 15 Feb 2027',
   start: '',
   seats: null,
+  applyState: 'open',
   outcome: '',
   prerequisite: '',
   status: null,

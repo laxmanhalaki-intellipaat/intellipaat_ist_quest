@@ -10,7 +10,15 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useAsyncData } from '@hooks/useAsyncData';
 import { openExternal } from '@services/links/openLink';
 import { radii } from '@theme';
-import { ErrorState, Screen, Skeleton, Text, toast, useDevScroll } from '@ui';
+import {
+  Button,
+  ErrorState,
+  Screen,
+  Skeleton,
+  Text,
+  toast,
+  useDevScroll,
+} from '@ui';
 import { programsApi } from '../../api/programs.api';
 import {
   ApplicationCard,
@@ -190,6 +198,17 @@ function ProgramBody({
         {d.application ? <ApplicationCard application={d.application} /> : null}
         {d.canApply ? (
           <ApplyForm questions={d.questions} onSubmit={onApply} />
+        ) : !d.application && d.applyState !== 'open' ? (
+          <Button
+            label={
+              d.applyState === 'later'
+                ? 'Applications not open yet'
+                : 'Applications closed'
+            }
+            disabled
+            onPress={() => {}}
+            testID="program.applyClosed"
+          />
         ) : null}
 
         {d.isMentee ? (

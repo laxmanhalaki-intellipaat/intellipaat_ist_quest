@@ -37,6 +37,11 @@ describe('CompeteScreen', () => {
     );
     // already registered on the server
     expect(screen.getByTestId('compete.contest.3.registered')).toBeTruthy();
+    // registration closed: a disabled button, no Register
+    const closed = screen.getByTestId('compete.contest.24.closed');
+    expect(closed).toBeDisabled();
+    expect(closed).toHaveTextContent('Registration closed');
+    expect(screen.queryByTestId('compete.contest.24.register')).toBeNull();
     await fireEvent.press(screen.getByTestId('compete.live.join'));
     expect(mockNavigate).toHaveBeenCalledWith('ContestRoom', {
       contestId: '2',

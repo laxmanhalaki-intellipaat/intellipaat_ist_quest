@@ -36,7 +36,7 @@ export function ContestCard({
   const styles = useStyles();
   const { colors } = useTheme();
   const cap = withRegistration(c.capacity, registeredNow);
-  const full = isFull(cap) && !registered;
+  const full = isFull(cap) && !registered && !c.closed;
   const id = `compete.contest.${c.id}`;
 
   let action;
@@ -49,6 +49,16 @@ export function ContestCard({
         disabled={reminded}
         onPress={onRemind}
         testID={`${id}.remind`}
+      />
+    );
+  } else if (c.closed) {
+    action = (
+      <Button
+        label="Registration closed"
+        variant="outline"
+        disabled
+        onPress={() => {}}
+        testID={`${id}.closed`}
       />
     );
   } else if (c.opensLater) {

@@ -179,13 +179,8 @@ export function WebPageScreen() {
           >
             {pageTitle || 'IST'}
           </Text>
-          <IconButton
-            icon={ExternalLink}
-            size={sizes.headerButton}
-            onPress={() => openExternal(current)}
-            accessibilityLabel="Open in browser"
-            testID="webPage.browser"
-          />
+          {/* balances the close button so the title stays centred */}
+          <View style={styles.spacer} />
         </View>
       }
     >
@@ -272,6 +267,7 @@ const useStyles = makeStyles(t => ({
     paddingBottom: t.space.md,
   },
   title: { flex: 1, textAlign: 'center' },
+  spacer: { width: sizes.headerButton, height: sizes.headerButton },
   track: { height: 3, backgroundColor: t.colors.divider },
   bar: { height: 3 },
   web: { flex: 1, backgroundColor: t.colors.surface },

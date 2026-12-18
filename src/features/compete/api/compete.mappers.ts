@@ -75,8 +75,20 @@ export function contestFormat(c: QuestContestDto): string {
     .join(' · ');
 }
 
+/** Registration is over: the phase says so, or the close time has passed. */
+export function registrationClosed(c: QuestContestDto): boolean {
+  if (isRegistered(c)) return false;
+  if (['registration_closed', ...LIVE_PHASES, ...DONE_PHASES].includes(c.phase))
+    return true;
+  return (
+    !!c.registration_closes_at &&
+    secondsUntil(c.registration_closes_at, c.server_time) === 0
+  );
+}
+
 function registrationNote(c: QuestContestDto, opensLater: boolean): string {
   if (isRegistered(c)) return "You're registered";
+  if (registrationClosed(c)) return 'Registration closed';
   if (opensLater && c.registration_opens_at)
     return `Registration opens ${toIst(c.registration_opens_at).format(
       'D MMM',
@@ -108,6 +120,7 @@ export function toContest(c: QuestContestDto): Contest {
         ? { taken: c.registered_count, total: c.capacity }
         : null,
     opensLater,
+    closed: registrationClosed(c),
     registered: isRegistered(c),
   };
 }

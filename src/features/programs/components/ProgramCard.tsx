@@ -89,12 +89,20 @@ export function ProgramCard({ program: p, onDetails, onPrimary }: Props) {
             onPress={onPrimary}
             testID={`programs.card.${p.id}.open`}
           />
-        ) : (
+        ) : p.applyState === 'open' ? (
           <Button
             label="Apply"
             size="sm"
             onPress={onPrimary}
             testID={`programs.card.${p.id}.apply`}
+          />
+        ) : (
+          <Button
+            label={p.applyState === 'later' ? 'Opens soon' : 'Closed'}
+            size="sm"
+            disabled
+            onPress={() => {}}
+            testID={`programs.card.${p.id}.closed`}
           />
         )}
       </View>

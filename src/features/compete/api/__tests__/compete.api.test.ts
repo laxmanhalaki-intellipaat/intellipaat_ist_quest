@@ -40,7 +40,12 @@ describe('competeApi', () => {
   it('overview: live contest, open contests and my results from the real samples', async () => {
     const o = await competeApi.getOverview();
     expect(o.live).toMatchObject({ id: '2', solved: 0, total: 2 });
-    expect(o.contests.map(c => c.id)).toEqual(['3', '21', '22', '23']);
+    expect(o.contests.map(c => c.id)).toEqual(['3', '21', '22', '23', '24']);
+    expect(o.contests.find(c => c.id === '24')).toMatchObject({
+      closed: true,
+      note: 'Registration closed',
+    });
+    expect(o.contests.filter(c => c.closed).map(c => c.id)).toEqual(['24']);
     expect(o.contests[0]).toMatchObject({
       registered: true,
       note: "You're registered",
@@ -82,6 +87,7 @@ describe('competeApi', () => {
         note: '',
         capacity: null,
         opensLater: false,
+        closed: false,
         registered: false,
       },
       { name: 'Null Pointers', invite: 'asha@ist.edu.in' },

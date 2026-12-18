@@ -12,6 +12,9 @@ export type ProgramStatus = 'enrolled' | 'screening' | null;
 /** Tag colours: the prototype tones, or the grey default */
 export type StatusTone = ProgramTone | 'default';
 
+/** Applications: open now, opening later, or over. */
+export type ApplyState = 'open' | 'later' | 'closed';
+
 export type Program = {
   id: ID;
   /** "gsoc" | "icpc" | "hackathon": picks the My program view */
@@ -32,6 +35,8 @@ export type Program = {
   outcome: string;
   prerequisite: string;
   status: ProgramStatus;
+  /** applications open / later / closed (Apply only when open) */
+  applyState: ApplyState;
   /** the server's application status ("Submitted", "Shortlisted"), when applied */
   applicationLabel: string | null;
   /** enrolled only */
@@ -141,6 +146,7 @@ export type ProgramDetail = {
   /** the interview stage is open: GET /quest/icpc/cohorts/{id}/interview */
   interviewOpen: boolean;
   questions: string[];
+  applyState: ApplyState;
   canApply: boolean;
   application: {
     statusLabel: string;
@@ -209,6 +215,9 @@ export type IcpcCohort = {
   mentor: string | null;
   /** "Qualifier contest → Coach interview" */
   stages: string;
+  /** the student has an application in this cohort */
+  applied: boolean;
+  applyState: ApplyState;
   canApply: boolean;
 };
 

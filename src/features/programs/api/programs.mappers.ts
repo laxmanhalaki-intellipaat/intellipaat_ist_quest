@@ -16,6 +16,7 @@ import {
 } from '@services/api/quest';
 import { initials } from '@utils/string';
 import type {
+  ApplyState,
   GithubStatus,
   GsocDashboard,
   IcpcOverview,
@@ -132,6 +133,30 @@ function startLabel(p: ApplyWindow, serverTime: string): string {
   return `${p.season ? `${p.season} cohort` : 'Cohort'} running`;
 }
 
+const NOT_OPEN_YET = ['draft', 'published', 'upcoming', 'scheduled'];
+
+/**
+ * Can a student apply right now? "later" before the window opens, "closed"
+ * once the close time has passed or the program has moved on (screening,
+ * active …); the dates win over the status.
+ */
+export function applyState(
+  p: {
+    status: string;
+    applications_open_at?: string | null;
+    applications_close_at?: string | null;
+  },
+  serverTime: string | null | undefined,
+): ApplyState {
+  const now = parseServerDate(serverTime ?? null) ?? Date.now();
+  const open = parseServerDate(p.applications_open_at ?? null);
+  const close = parseServerDate(p.applications_close_at ?? null);
+  if (close != null && close <= now) return 'closed';
+  if (open != null && open > now) return 'later';
+  if (p.status === 'applications_open') return 'open';
+  return NOT_OPEN_YET.includes(p.status) ? 'later' : 'closed';
+}
+
 /** Program ids: the program key for the first of its kind ("gsoc"), else "gsoc-7". */
 export function toPrograms(
   items: QuestProgramDto[],
@@ -165,6 +190,7 @@ export function toPrograms(
       outcome: p.summary?.replace(/\.$/, '') ?? '',
       prerequisite: 'Your campus team checks eligibility when you apply',
       status,
+      applyState: applyState(p, serverTime),
       applicationLabel: p.application ? humanise(p.application.status) : null,
       week: status === 'enrolled' ? w?.week ?? null : null,
       weeks: status === 'enrolled' ? w?.weeks ?? null : null,
@@ -306,7 +332,8 @@ export function toProgramDetail(
       s => s.stage_type === 'interview' && s.status === 'open',
     ),
     questions: d.questions ?? [],
-    canApply: d.can_apply,
+    applyState: applyState(d, serverTime),
+    canApply: d.can_apply && applyState(d, serverTime) === 'open',
     application: d.application
       ? {
           statusLabel: humanise(d.application.status),
@@ -438,7 +465,9 @@ export function toIcpcOverview(d: QuestIcpcDto): IcpcOverview {
           .sort((a, b) => a.ordinal - b.ordinal)
           .map(s => s.title)
           .join(' → '),
-        canApply: c.can_apply,
+        applied: !!c.application,
+        applyState: applyState(c, null),
+        canApply: c.can_apply && applyState(c, null) === 'open',
       };
     }),
     teams: d.teams.map(t => {
