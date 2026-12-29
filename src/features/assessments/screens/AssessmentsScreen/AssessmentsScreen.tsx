@@ -13,6 +13,7 @@ import {
   Card,
   EmptyState,
   ErrorState,
+  HeaderBar,
   Screen,
   Skeleton,
   Text,
@@ -37,13 +38,13 @@ import { selectAttempts } from '../../store/assessments.selectors';
 import { attemptLoaded } from '../../store/assessments.slice';
 
 type Tab = 'todo' | 'completed';
-/** `{ tab }` is passed by the attempt's "See completed"; LearnStackParamList['Assessments'] should allow it. */
+/** `{ tab }` is passed by the attempt's "See completed". Mirrors RootStackParamList['Assessments']. */
 type Route = RouteProp<
   Record<'Assessments', { tab?: Tab } | undefined>,
   'Assessments'
 >;
 
-/** Learn → Assessments (prototype `assess`): To do / Completed, start rules, released results. */
+/** Assessments (prototype `assess`; opened from Learn, Today, notifications and the avatar menu): To do / Completed, start rules, released results. */
 export function AssessmentsScreen() {
   const styles = useStyles();
   const p = useProto();
@@ -86,8 +87,14 @@ export function AssessmentsScreen() {
     return [...submitted, ...data.completed];
   }, [data, attempts]);
 
-  const open = (id: string) =>
-    navigation.navigate('AssessmentAttempt', { assessmentId: id });
+  /** Opened by a link with the app closed (istquest://assessments), nothing is behind it. */
+  const leave = () =>
+    navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Main');
+  const open = (a: Assessment) =>
+    navigation.navigate('AssessmentAttempt', {
+      assessmentId: a.id,
+      ...(a.diagnostic ? { diagnostic: true } : null),
+    });
 
   /**
    * Starts the attempt on the server (or resumes the open one, e.g. started
@@ -109,7 +116,7 @@ export function AssessmentsScreen() {
         }),
       );
       setStarting(null);
-      open(a.id);
+      open(a);
     } catch (e) {
       toast.error(getErrorMessage(e), { placement: 'bottom' });
     } finally {
@@ -152,20 +159,24 @@ export function AssessmentsScreen() {
               assessment={a}
               state={stateOf(a)}
               onStart={() => setStarting(a)}
-              onContinue={() => (attempts[a.id] ? open(a.id) : begin(a))}
+              onContinue={() => (attempts[a.id] ? open(a) : begin(a))}
               onRemind={() =>
                 toast.success("We'll remind you 1 day and 1 hour before", {
-                  placement: 'aboveTabBar',
+                  placement: 'bottom',
                 })
               }
               onLocked={() =>
-                navigation.navigate('Main', {
-                  screen: 'LearnTab',
-                  params: {
-                    screen: 'Learn',
-                    params: { skillId: a.skillId ?? undefined },
+                navigation.navigate(
+                  'Main',
+                  {
+                    screen: 'LearnTab',
+                    params: {
+                      screen: 'Learn',
+                      params: { skillId: a.skillId ?? undefined },
+                    },
                   },
-                })
+                  { pop: true },
+                )
               }
             />
           ))}
@@ -197,24 +208,19 @@ export function AssessmentsScreen() {
 
   return (
     <Screen
-      edges={[]}
+      edges={['top']}
+      header={<HeaderBar title="Assessments" onBack={leave} variant="page" />}
       contentStyle={styles.content}
       refreshing={refreshing}
       onRefresh={refresh}
       testID="assess.screen"
     >
       <View style={styles.devWrap}>
-        {/* prototype .hd: h1 + 14 pt intro, 22 below */}
-        <View style={styles.hd}>
-          <Text variant="display" accessibilityRole="header">
-            Assessments
-          </Text>
-          <Text variant="body" color="textSecondary" style={styles.intro}>
-            Checkpoints, semester assessments and level tests. Answers save
-            automatically, and if you lose connection you come back to exactly
-            the same paper.
-          </Text>
-        </View>
+        <Text variant="body" color="textSecondary">
+          Checkpoints, semester assessments and level tests. Answers save
+          automatically, and if you lose connection you come back to exactly the
+          same paper.
+        </Text>
         <View
           style={styles.note}
           accessibilityRole="summary"
@@ -266,12 +272,20 @@ export function AssessmentsScreen() {
         onNext={target => {
           setResultId(null);
           if (target === 'learn') {
-            navigation.navigate('Main', {
-              screen: 'LearnTab',
-              params: { screen: 'Learn', params: { skillId: 'python' } },
-            });
+            navigation.navigate(
+              'Main',
+              {
+                screen: 'LearnTab',
+                params: { screen: 'Learn', params: { skillId: 'python' } },
+              },
+              { pop: true },
+            );
           } else {
-            navigation.navigate('Main', { screen: 'PracticeTab' });
+            navigation.navigate(
+              'Main',
+              { screen: 'PracticeTab' },
+              { pop: true },
+            );
           }
         }}
       />
@@ -280,9 +294,7 @@ export function AssessmentsScreen() {
 }
 
 const useStyles = makeStyles(t => ({
-  content: { gap: 20, paddingTop: 25, paddingBottom: 48 },
-  hd: { marginBottom: 2 },
-  intro: { marginTop: 6 },
+  content: { gap: 20, paddingTop: 16, paddingBottom: 48 },
   devWrap: { gap: 20 },
   list: { gap: 18 },
   /** `.ninfo`: light-blue note with a white round icon */

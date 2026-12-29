@@ -26,13 +26,13 @@ export function NextStepCard({
         YOUR NEXT STEP
       </Text>
       <Text
-        variant="headline"
+        variant="cardTitle"
         style={styles.title}
         testID="learn.nextStep.title"
       >
         {step.title}
       </Text>
-      <Text variant="body" color="textSecondary">
+      <Text variant="caption" color="textSecondary">
         {step.text}
       </Text>
       {step.action === 'practise' ? (
@@ -40,7 +40,7 @@ export function NextStepCard({
           label="Start practising"
           icon={Play}
           onPress={onPractise}
-          style={styles.action}
+          style={styles.button}
           testID="learn.nextStep.practise"
         />
       ) : step.action === 'verified' ? (
@@ -48,7 +48,7 @@ export function NextStepCard({
           label="Verified"
           icon={Check}
           tone="gr"
-          style={styles.action}
+          style={styles.tag}
           testID="learn.nextStep.verified"
         />
       ) : (
@@ -56,7 +56,7 @@ export function NextStepCard({
           label={`Go to L${currentLevel}`}
           variant="outline"
           onPress={onGoToCurrent}
-          style={styles.action}
+          style={styles.button}
           testID="learn.nextStep.goToCurrent"
         />
       )}
@@ -65,7 +65,7 @@ export function NextStepCard({
 }
 
 const useStyles = makeStyles(() => ({
-  // prototype .card.next on phone: plain white card, 24 padding
-  title: { marginVertical: 6 },
-  action: { alignSelf: 'flex-start', marginTop: 14 },
+  title: { marginVertical: 4 },
+  tag: { marginTop: 12 },
+  button: { marginTop: 12 },
 }));

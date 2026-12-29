@@ -14,14 +14,6 @@ export type Topic = {
   practiceProblemId: string;
 };
 
-/** Gate details for the level being worked on. */
-export type CurrentLevelGates = {
-  /** "18 of 24 problems solved"; null → "Keep going on the topics below" */
-  practiceProgress: string | null;
-  /** "24 Nov" when the topic quiz of the current level is already passed */
-  quizPassedOn: string | null;
-};
-
 export type SkillUnlock = {
   title: string;
   note: string;
@@ -48,11 +40,10 @@ export type Skill = {
   practiceProblemId: ID;
   /** level names from the server (L1 – L6); the prototype names when absent */
   levelNames?: string[];
-  /** the server's steps to verify the level being worked on (replaces the 4 template gates) */
-  steps?: Gate[];
+  /** the server's steps to verify the level being worked on */
+  steps: Gate[];
   /** topics of the level being worked on */
   topics: Topic[];
-  gates: CurrentLevelGates;
   /** 0 – 100 progress to the next level */
   progressPct: number;
   /** "About 9 hours left · +200 XP when verified" */
@@ -82,10 +73,7 @@ export type Gate = {
 };
 
 export type TopicRow = Topic & {
-  /** solved count shown for the selected level */
-  shown: number;
   done: boolean;
-  lockedForLevel: boolean;
 };
 
 /** A suggested starting level from "Find my level" (never a verified level). */
@@ -98,6 +86,13 @@ export type DiagnosticSuggestion = {
   levelLabel: string | null;
   /** score per level: "L1 1/2 · L2 0/2 · L3 0/1" */
   detail: string;
+  /** marks over all levels, and the marks possible */
+  score: number;
+  maxScore: number;
+  /** levels tested but not passed: "Areas to improve" */
+  toImprove: number[];
+  /** the semester goal level in Learn; null when none is set */
+  goal: number | null;
   /** "Low confidence" when the server isn't sure (few answers), else null */
   confidenceNote: string | null;
 };
@@ -131,4 +126,8 @@ export type Diagnostic = {
   /** shown when blocked */
   blockedMessage: string | null;
   suggestions: DiagnosticSuggestion[];
+  /** "2:17", how long the submitted attempt took */
+  timeTaken: string | null;
+  /** the server allows an attempt now: another one, or a newly opened check */
+  canRetake: boolean;
 };

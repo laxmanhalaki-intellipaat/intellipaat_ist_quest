@@ -58,7 +58,7 @@ describe('ContestResultsScreen', () => {
       { exact: false },
     );
     expect(screen.getByText('1 of 2')).toBeTruthy();
-    expect(screen.getByText('109 min')).toBeTruthy();
+    expect(screen.getByText('Problems solved · 109 min')).toBeTruthy();
     expect(screen.getByTestId('results.problem.1')).toHaveTextContent(
       'Longest Common Prefix',
       { exact: false },

@@ -1,13 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import {
-  ArrowLeft,
-  ExternalLink,
-  FileText,
-  Info,
-  Trophy,
-  Upload,
-} from 'lucide-react-native';
+import { ExternalLink, FileText, Trophy, Upload } from 'lucide-react-native';
 import { View } from 'react-native';
 import { openLink } from '@services/links/openLink';
 import { openWebApp } from '@services/links/webApp';
@@ -19,6 +12,7 @@ import {
   ConfirmDialog,
   EmptyState,
   ErrorState,
+  HeaderBar,
   ProgressBar,
   Screen,
   Skeleton,
@@ -27,23 +21,21 @@ import {
 } from '@ui';
 import { HackRegisterCard } from '../../components/HackRegisterCard';
 import { HackTeamCard } from '../../components/HackTeamCard';
+import { SectionTitle } from '../../components/SectionTitle';
 import { tagStyle } from '../../components/tagStyle';
+import { Timeline } from '../../components/Timeline';
 import { useHackathon } from '../../hooks/useHackathon';
 import type {
   Hackathon,
   HackRound,
-  HackStage,
   HackStatement,
 } from '../../models/compete.types';
 import { hackathonWebUrl } from '../../utils/compete';
 
-const PROBLEM_TIP =
-  'Each problem takes a limited number of teams. Open innovation lets you bring your own idea.';
-
 /**
  * Hackathon hub (prototype `hack`) on GET /quest/hackathons/{id or slug}:
- * registration, how it runs, overview and rules, problem statements, rounds,
- * team, awards.
+ * how it runs, problem statements, rules, overview, rounds, awards, then the
+ * team and registration.
  */
 export function HackathonScreen() {
   const styles = useStyles();
@@ -63,14 +55,12 @@ export function HackathonScreen() {
       onRefresh={q.data ? q.refresh : undefined}
       refreshing={q.refreshing && !q.busy}
       contentStyle={styles.content}
-      topBar={
-        <Button
-          label="Hackathons"
-          icon={ArrowLeft}
-          variant="outline"
-          size="sm"
-          onPress={navigation.goBack}
-          testID="hack.back"
+      header={
+        <HeaderBar
+          variant="page"
+          title="Hackathon"
+          onBack={navigation.goBack}
+          testID="hack.header"
         />
       }
       testID="hack.screen"
@@ -175,121 +165,39 @@ function HackathonBody({
 }) {
   const styles = useStyles();
   const { colors } = useTheme();
-  const [tipOpen, setTipOpen] = useState(false);
   const pick = h.registered ? h.registration?.statementId ?? null : chosen;
   const canPick = !h.registered && h.canRegister;
 
   return (
-    <View style={styles.blocks}>
-      <View>
-        <Text variant="display" accessibilityRole="header" testID="hack.title">
-          {h.title}
-        </Text>
-        <Text variant="body" color="textSecondary" style={styles.sub}>
-          {h.intro}
-        </Text>
-        <View style={styles.tags}>
-          <Chip
-            label={h.status.label}
-            tone={h.status.tone}
-            style={tagStyle}
-            testID="hack.status"
-          />
-          {h.features.map(f => (
-            <Chip key={f} label={f} tone="secondary" style={tagStyle} />
-          ))}
-        </View>
+    <View>
+      <View style={styles.tags}>
+        <Chip label={h.kindLabel} style={tagStyle} />
+        <Chip label={h.mode} tone="secondary" style={tagStyle} />
+        <Chip
+          label={h.status.label}
+          tone={h.status.tone}
+          style={tagStyle}
+          testID="hack.status"
+        />
       </View>
-
-      {register}
+      <Text variant="display" accessibilityRole="header" testID="hack.title">
+        {h.title}
+      </Text>
+      <Text variant="body" color="textSecondary" style={styles.sub}>
+        {h.intro}
+      </Text>
 
       {h.stages.length > 1 ? (
-        <Card testID="hack.stages">
-          <Text variant="cardTitle" style={styles.sec}>
-            How it runs
-          </Text>
-          <Stages stages={h.stages} />
-        </Card>
+        <>
+          <SectionTitle title="How it runs" />
+          <Card testID="hack.stages">
+            <Timeline steps={h.stages} testID="hack.stages.steps" />
+          </Card>
+        </>
       ) : null}
 
-      <Card testID="hack.overview">
-        <Text variant="cardTitle" style={styles.sec}>
-          About
-        </Text>
-        {h.description ? (
-          <Text variant="body" color="textSecondary">
-            {h.description}
-          </Text>
-        ) : null}
-        <View style={styles.facts}>
-          {h.facts.map(f => (
-            <View key={f.label} style={styles.fact}>
-              <Text
-                variant="caption"
-                color="textSecondary"
-                style={styles.factLabel}
-              >
-                {f.label}
-              </Text>
-              <Text variant="bodyStrong" style={styles.flex}>
-                {f.value}
-              </Text>
-            </View>
-          ))}
-        </View>
-        {h.rules ? (
-          <View style={styles.rules} testID="hack.rules">
-            <Text variant="bodyStrong">Rules</Text>
-            <Text variant="body" color="textSecondary" style={styles.sub}>
-              {h.rules}
-            </Text>
-          </View>
-        ) : null}
-      </Card>
-
-      {h.tracks.length > 0 ? (
-        <Card testID="hack.tracks">
-          <Text variant="cardTitle" style={styles.sec}>
-            Tracks
-          </Text>
-          {h.tracks.map((t, i) => (
-            <View
-              key={t.id}
-              style={[styles.lrow, i < h.tracks.length - 1 && styles.divider]}
-            >
-              <View style={styles.flex}>
-                <Text variant="bodyStrong">{t.title}</Text>
-                {t.description ? (
-                  <Text variant="caption" color="textSecondary">
-                    {t.description}
-                  </Text>
-                ) : null}
-              </View>
-            </View>
-          ))}
-        </Card>
-      ) : null}
-
+      <SectionTitle title={canPick ? 'Pick a problem' : 'Problems'} />
       <Card testID="hack.problems">
-        <View style={styles.secRow}>
-          <Text variant="cardTitle" style={styles.flex}>
-            {canPick ? 'Pick a problem' : 'Problems'}
-          </Text>
-          <Touchable
-            onPress={() => setTipOpen(o => !o)}
-            accessibilityRole="button"
-            accessibilityLabel={PROBLEM_TIP}
-            style={styles.tip}
-            testID="hack.problems.tip"
-          >
-            <Info size={16} color={colors.textSecondary} strokeWidth={2} />
-          </Touchable>
-        </View>
-        {tipOpen ? (
-          <Text variant="caption" color="textSecondary" style={styles.tipText}>
-            {PROBLEM_TIP}
-          </Text>
-        ) : null}
         {h.statements.length === 0 ? (
           <EmptyState
             title="Problems are announced soon"
@@ -309,15 +217,67 @@ function HackathonBody({
         )}
       </Card>
 
-      <Card testID="hack.submission">
-        <View style={styles.secRow}>
-          <Text variant="cardTitle" style={styles.flex}>
-            Your submission
+      {h.rules ? (
+        <>
+          <SectionTitle title="Rules" />
+          <Card testID="hack.rules">
+            <Text variant="body" color="textBody">
+              {h.rules}
+            </Text>
+          </Card>
+        </>
+      ) : null}
+
+      <SectionTitle title="About" />
+      <Card testID="hack.overview">
+        {h.description ? (
+          <Text variant="body" color="textBody">
+            {h.description}
           </Text>
-          <Text variant="caption" color="textSecondary">
-            Locks at each deadline
-          </Text>
+        ) : null}
+        <View style={styles.facts}>
+          {h.facts.map(f => (
+            <View key={f.label} style={styles.fact}>
+              <Text
+                variant="caption"
+                color="textSecondary"
+                style={styles.factLabel}
+              >
+                {f.label}
+              </Text>
+              <Text variant="bodyStrong" style={styles.flex}>
+                {f.value}
+              </Text>
+            </View>
+          ))}
         </View>
+      </Card>
+
+      {h.tracks.length > 0 ? (
+        <>
+          <SectionTitle title="Tracks" />
+          <Card testID="hack.tracks">
+            {h.tracks.map((t, i) => (
+              <View
+                key={t.id}
+                style={[styles.lrow, i < h.tracks.length - 1 && styles.divider]}
+              >
+                <View style={styles.flex}>
+                  <Text variant="cardTitle">{t.title}</Text>
+                  {t.description ? (
+                    <Text variant="caption" color="textSecondary">
+                      {t.description}
+                    </Text>
+                  ) : null}
+                </View>
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
+      <SectionTitle title="Your submission" note="Locks at each deadline" />
+      <Card testID="hack.submission">
         {h.rounds.length === 0 ? (
           <Text variant="body" color="textSecondary" style={styles.empty}>
             Rounds are announced soon.
@@ -335,37 +295,42 @@ function HackathonBody({
         )}
       </Card>
 
-      {team}
-
       {h.awards.length > 0 ? (
-        <Card testID="hack.awards">
-          <Text variant="cardTitle" style={styles.sec}>
-            Awards
-          </Text>
-          {h.awards.map((a, i) => (
-            <View
-              key={`${a.title}-${i}`}
-              style={[styles.lrow, i < h.awards.length - 1 && styles.divider]}
-            >
-              <View style={styles.ico}>
-                <Trophy size={16} color={colors.secondary} strokeWidth={2} />
+        <>
+          <SectionTitle title="Awards" />
+          <Card testID="hack.awards">
+            {h.awards.map((a, i) => (
+              <View
+                key={`${a.title}-${i}`}
+                style={[styles.lrow, i < h.awards.length - 1 && styles.divider]}
+              >
+                <View style={styles.ico}>
+                  <Trophy size={16} color={colors.secondary} strokeWidth={2} />
+                </View>
+                <View style={styles.flex}>
+                  <Text variant="cardTitle">{a.title}</Text>
+                  {a.detail ? (
+                    <Text variant="caption" color="textSecondary">
+                      {a.detail}
+                    </Text>
+                  ) : null}
+                </View>
               </View>
-              <View style={styles.flex}>
-                <Text variant="bodyStrong">{a.title}</Text>
-                {a.detail ? (
-                  <Text variant="caption" color="textSecondary">
-                    {a.detail}
-                  </Text>
-                ) : null}
-              </View>
-            </View>
-          ))}
-        </Card>
+            ))}
+          </Card>
+        </>
       ) : null}
+
+      {/* last, as in the design: pick a problem, form the team, then register */}
+      <View style={styles.actions}>
+        {team}
+        {register}
+      </View>
     </View>
   );
 }
 
+/** Title and one line, seats bar and "12 of 15 teams"; Choose / Full on the right. */
 function StatementRow({
   statement: p,
   last,
@@ -389,100 +354,102 @@ function StatementRow({
     >
       <View style={styles.stmtHead}>
         <View style={styles.flex}>
-          <Text variant="caption" color="textSecondary">
-            {[p.code, p.track ?? (p.openInnovation ? 'Any track' : '')]
-              .filter(Boolean)
-              .join(' · ')}
-          </Text>
-          <Text variant="bodyStrong">{p.title}</Text>
-        </View>
-        <View style={styles.side}>
+          <Text variant="cardTitle">{p.title}</Text>
           <Text
             variant="caption"
             color="textSecondary"
-            style={styles.right}
+            numberOfLines={open ? undefined : 1}
+          >
+            {p.body}
+          </Text>
+          {p.fill != null ? (
+            <View style={styles.bar}>
+              <ProgressBar
+                value={p.fill}
+                tone={p.full ? 'primary' : 'secondary'}
+                width="100%"
+                height={8}
+                accessibilityLabel={p.capacityLabel}
+              />
+            </View>
+          ) : null}
+          <Text
+            variant="caption"
+            color="textSecondary"
             testID={`hack.problem.${p.id}.capacity`}
           >
             {p.capacityLabel}
           </Text>
-          {mine ? (
-            <Chip
-              label="Your pick"
-              tone="success"
-              style={[tagStyle, styles.sideGap]}
-              testID={`hack.problem.${p.id}.chosen`}
-            />
-          ) : p.full ? (
-            <Chip
-              label="Full"
-              tone="primary"
-              style={[tagStyle, styles.sideGap]}
-              testID={`hack.problem.${p.id}.full`}
-            />
-          ) : canPick && p.canChoose ? (
-            <Button
-              label="Choose"
-              size="sm"
-              variant="outline"
-              onPress={onChoose}
-              style={styles.sideGap}
-              testID={`hack.problem.${p.id}.choose`}
-            />
-          ) : null}
         </View>
-      </View>
-      {p.fill != null ? (
-        <View style={styles.barGap}>
-          <ProgressBar
-            value={p.fill}
-            tone={p.full ? 'primary' : 'secondary'}
-            width="100%"
-            height={6}
-            accessibilityLabel={p.capacityLabel}
+        {mine ? (
+          <Chip
+            label="Your pick"
+            tone="success"
+            style={[tagStyle, styles.side]}
+            testID={`hack.problem.${p.id}.chosen`}
           />
-        </View>
-      ) : null}
-      <Text
-        variant="body"
-        color="textSecondary"
-        numberOfLines={open ? undefined : 3}
-        style={styles.body}
-      >
-        {p.body}
-      </Text>
-      <Touchable
-        onPress={() => setOpen(o => !o)}
-        accessibilityRole="button"
-        testID={`hack.problem.${p.id}.more`}
-      >
-        <Text variant="captionStrong" color="textLink">
-          {open ? 'Show less' : 'Read more'}
-        </Text>
-      </Touchable>
+        ) : p.full ? (
+          <Chip
+            label="Full"
+            tone="warning"
+            style={[tagStyle, styles.side]}
+            testID={`hack.problem.${p.id}.full`}
+          />
+        ) : canPick && p.canChoose ? (
+          <Button
+            label="Choose"
+            size="sm"
+            variant="outline"
+            onPress={onChoose}
+            style={styles.side}
+            testID={`hack.problem.${p.id}.choose`}
+          />
+        ) : null}
+      </View>
       {p.versionNote ? (
         <View style={styles.change} testID={`hack.problem.${p.id}.version`}>
           <Text variant="captionStrong">{p.versionNote}</Text>
-          {p.changeNote ? (
+          {p.changeNote && open ? (
             <Text variant="caption" color="textSecondary">
               {p.changeNote}
             </Text>
           ) : null}
         </View>
       ) : null}
-      {p.resources.map((r, i) => (
-        <Touchable
-          key={`${r.url}-${i}`}
-          onPress={() => openLink(r.url, { title: r.title })}
-          accessibilityRole="link"
-          style={styles.resource}
-          testID={`hack.problem.${p.id}.resource.${i}`}
-        >
-          <FileText size={15} color={colors.textLink} strokeWidth={2} />
-          <Text variant="caption" color="textLink" style={styles.flex}>
-            {r.title}
+      {open ? (
+        <>
+          <Text variant="caption" color="textSecondary">
+            {[p.code, p.track ?? (p.openInnovation ? 'Any track' : '')]
+              .filter(Boolean)
+              .join(' · ')}
           </Text>
-        </Touchable>
-      ))}
+          {p.resources.map((r, i) => (
+            <Touchable
+              key={`${r.url}-${i}`}
+              onPress={() => openLink(r.url, { title: r.title })}
+              accessibilityRole="link"
+              style={styles.resource}
+              testID={`hack.problem.${p.id}.resource.${i}`}
+            >
+              <FileText size={15} color={colors.textLink} strokeWidth={2} />
+              <Text variant="caption" color="textLink" style={styles.flex}>
+                {r.title}
+              </Text>
+            </Touchable>
+          ))}
+        </>
+      ) : null}
+      <Touchable
+        onPress={() => setOpen(o => !o)}
+        accessibilityRole="button"
+        accessibilityLabel={`${open ? 'Show less' : 'Read more'}: ${p.title}`}
+        hitSlop={8}
+        testID={`hack.problem.${p.id}.more`}
+      >
+        <Text variant="captionStrong" color="textLink">
+          {open ? 'Show less' : 'Read more'}
+        </Text>
+      </Touchable>
     </View>
   );
 }
@@ -548,83 +515,30 @@ function RoundRow({
   );
 }
 
-/** Prototype `.stg`: 2 columns of a 6px bar (done green, current orange), label, date. */
-function Stages({ stages }: { stages: HackStage[] }) {
-  const styles = useStyles();
-  return (
-    <View style={styles.stg}>
-      {stages.map(st => (
-        <View
-          key={st.title}
-          style={styles.stgItem}
-          accessible
-          accessibilityLabel={`${st.title}, ${st.detail}, ${
-            st.state === 'done'
-              ? 'done'
-              : st.state === 'now'
-              ? 'happening now'
-              : 'coming up'
-          }`}
-        >
-          <View
-            style={[
-              styles.stgBar,
-              st.state === 'done' && styles.stgDone,
-              st.state === 'now' && styles.stgNow,
-            ]}
-          />
-          <Text style={styles.stgLabel}>{st.title}</Text>
-          <Text variant="caption" color="textSecondary">
-            {st.detail}
-          </Text>
-        </View>
-      ))}
-    </View>
-  );
-}
-
 const useStyles = makeStyles(t => ({
-  content: { paddingTop: t.space.xs, paddingBottom: t.space.xxl },
+  content: { paddingTop: t.space.lg, paddingBottom: t.space.xxl },
   gap: { gap: t.space.md },
-  blocks: { gap: 18 },
-  sub: { marginTop: 6 },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  sec: { marginBottom: 14 },
-  secRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    marginBottom: 14,
-  },
-  tip: {
-    width: 22,
-    height: 22,
-    borderRadius: 11,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tipText: { marginBottom: 6 },
-  facts: { marginTop: 12, gap: 8 },
+  sub: { marginTop: 2 },
+  actions: { gap: t.space.md, marginTop: 22 },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 },
+  facts: { marginTop: t.space.md, gap: t.space.sm },
   fact: { flexDirection: 'row', gap: 12, alignItems: 'baseline' },
   factLabel: { width: 120 },
-  rules: { marginTop: 14 },
   lrow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    paddingVertical: 12,
-    paddingHorizontal: 4,
+    paddingVertical: 10,
   },
   divider: {
     borderBottomWidth: t.layout.hairline,
     borderBottomColor: t.colors.border,
   },
-  stmt: { paddingVertical: 14, paddingHorizontal: 4, gap: 6 },
-  stmtHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
-  body: { marginTop: 2 },
+  stmt: { paddingVertical: t.space.md, gap: 6 },
+  stmtHead: { flexDirection: 'row', alignItems: 'center', gap: t.space.md },
   change: {
-    marginTop: 4,
-    padding: 10,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
     borderRadius: t.radii.md,
     backgroundColor: t.colors.surfaceMuted,
     gap: 2,
@@ -635,11 +549,9 @@ const useStyles = makeStyles(t => ({
     gap: 6,
     paddingVertical: 4,
   },
-  barGap: { marginTop: 4 },
-  side: { minWidth: 96, alignItems: 'flex-end' },
-  sideGap: { marginTop: 4 },
-  right: { textAlign: 'right' },
-  round: { paddingVertical: 14, paddingHorizontal: 4 },
+  bar: { marginTop: 6, marginBottom: 2 },
+  side: { alignSelf: 'center' },
+  round: { paddingVertical: 10 },
   roundHead: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   roundWeb: { marginTop: 10, gap: 8, alignItems: 'flex-start' },
   ico: {
@@ -651,19 +563,5 @@ const useStyles = makeStyles(t => ({
     justifyContent: 'center',
   },
   empty: { padding: 20, textAlign: 'center' },
-  // .stg: 2 columns, 8 gap; each item 6 gap
-  stg: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, columnGap: 8 },
-  stgItem: { width: '48%', flexGrow: 1, flexBasis: '45%', gap: 6 },
-  stgBar: {
-    height: 6,
-    borderRadius: 6,
-    backgroundColor: t.colors.surfaceMuted,
-  },
-  stgDone: { backgroundColor: t.colors.success },
-  stgNow: { backgroundColor: t.colors.primary },
-  stgLabel: {
-    ...t.typography.captionStrong,
-    color: t.colors.textSecondary,
-  },
   flex: { flex: 1 },
 }));

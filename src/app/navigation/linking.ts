@@ -35,21 +35,17 @@ export const linking: LinkingOptions<RootStackParamList> = {
         screens: {
           TodayTab: 'today',
           LearnTab: {
+            // a link to a path or subject still has Learn behind it
+            // (React Navigation can't infer this nested stack's names)
+            initialRouteName: 'Learn' as never,
             screens: {
               Learn: 'learn',
-              Assessments: 'assessments',
               LearnPath: 'learnpath',
               LearnSubject: 'learnpath/subjects/:subjectId',
             },
           },
           PracticeTab: 'practice',
-          CompeteTab: {
-            screens: {
-              Compete: 'compete',
-              // istquest://github: GitHub's return after "Connect GitHub"
-              Programs: { path: 'programs', alias: ['github'] },
-            },
-          },
+          CompeteTab: 'compete',
           ProgressTab: 'progress',
         },
       },
@@ -60,7 +56,10 @@ export const linking: LinkingOptions<RootStackParamList> = {
       ContestRoom: 'contests/:contestId/room',
       ContestResults: 'contests/:contestId/results',
       Hackathon: 'hackathons/:hackathonId',
+      Assessments: 'assessments',
       AssessmentAttempt: 'assessments/:assessmentId',
+      // istquest://github: GitHub's return after "Connect GitHub"
+      Programs: { path: 'programs', alias: ['github'] },
       ProgramTask: 'programs/tasks/:taskId',
       Program: 'programs/:programId',
       LearnExercise: 'learnpath/exercises/:exerciseId',

@@ -64,9 +64,7 @@ describe('ProgressScreen', () => {
 
   it('opens a Passport achievement from Overview and the Passport tab', async () => {
     await renderWithProviders(<ProgressScreen />);
-    await fireEvent.press(
-      await screen.findByTestId('progress.achievement.2'),
-    );
+    await fireEvent.press(await screen.findByTestId('progress.achievement.2'));
     expect(mockNavigate).toHaveBeenCalledWith('PassportAchievement', {
       achievementId: '2',
     });
@@ -86,11 +84,13 @@ describe('ProgressScreen', () => {
   it('shows earned and locked badges', async () => {
     mockParams = { tab: 'badges' };
     await renderWithProviders(<ProgressScreen />);
-    // Century Club (earned 13 Dec), Seven-Day Streak (0 of 1)
+    // Century Club (earned), Seven-Day Streak (locked)
     expect(await screen.findByTestId('progress.badge.2')).toHaveTextContent(
-      /Earned 13 Dec/,
+      /contests\.Earned$/,
     );
-    expect(screen.getByTestId('progress.badge.3')).toHaveTextContent(/0 of 1/);
+    expect(screen.getByTestId('progress.badge.3')).toHaveTextContent(
+      /seven days in a row\.$/,
+    );
   });
 
   it('shows the server boards, hides your name and sends an alias', async () => {

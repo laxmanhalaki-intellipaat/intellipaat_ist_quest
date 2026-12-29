@@ -7,7 +7,6 @@ import {
   Clock,
   Rocket,
   Trophy,
-  Upload,
 } from 'lucide-react-native';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { useAsyncData } from '@hooks/useAsyncData';
@@ -19,7 +18,6 @@ import {
   Chip,
   EmptyState,
   ErrorState,
-  PageHeading,
   PageTabs,
   Screen,
   Skeleton,
@@ -33,6 +31,7 @@ import { ContestCard } from '../../components/ContestCard';
 import { LiveContestCard } from '../../components/LiveContestCard';
 import { OutsideHackathonSheet } from '../../components/OutsideHackathonSheet';
 import { RegisterSheet } from '../../components/RegisterSheet';
+import { SectionTitle } from '../../components/SectionTitle';
 import { tagStyle } from '../../components/tagStyle';
 import type {
   CompeteOverview,
@@ -50,7 +49,7 @@ type Tab = 'contests' | 'hackathons' | 'results';
 
 /**
  * Compete tab (prototype `compete`): Contests (live + open for registration),
- * Hackathons (IST + outside claims), My results. Links to Programs.
+ * Hackathons (IST + outside claims), My results. Programs is a separate flow.
  */
 export function CompeteScreen() {
   const styles = useStyles();
@@ -86,11 +85,11 @@ export function CompeteScreen() {
           />
         }
       >
-        <PageHeading
-          title="Compete"
-          intro="Contests and hackathons with other IST students. Fair rules, and every result is reviewed by a person."
-          testID="compete.heading"
-        />
+        {/* the title is in the app header */}
+        <Text variant="body" color="textSecondary" testID="compete.heading">
+          Contests and hackathons with other IST students. Fair rules, and every
+          result is reviewed by a person.
+        </Text>
         <View style={styles.tabs}>
           <PageTabs
             tabs={[
@@ -100,6 +99,7 @@ export function CompeteScreen() {
             ]}
             active={tab}
             onChange={setTab}
+            fill
             testID="compete.tabs"
           />
         </View>
@@ -135,33 +135,6 @@ export function CompeteScreen() {
             }
           />
         )}
-
-        {/* Not in the prototype (its side menu links Programs); the bottom tab
-            bar has no Programs tab, so this card is the way in. */}
-        <Card style={styles.programs}>
-          <Touchable
-            style={styles.programsRow}
-            onPress={() =>
-              navigation.navigate('Main', {
-                screen: 'CompeteTab',
-                params: { screen: 'Programs' },
-              })
-            }
-            accessibilityLabel="Programs: Build & Earn, Launchpad and more"
-            testID="compete.programs"
-          >
-            <View style={styles.programsIcon}>
-              <Rocket size={20} color={colors.secondary} />
-            </View>
-            <View style={styles.flex}>
-              <Text variant="bodyStrong">Programs</Text>
-              <Text variant="caption" color="textSecondary">
-                Build & Earn, Launchpad and more. Real projects with mentors.
-              </Text>
-            </View>
-            <ChevronRight size={20} color={colors.textPrimary} />
-          </Touchable>
-        </Card>
       </ScrollView>
 
       <RegisterSheet
@@ -270,20 +243,6 @@ function ContestsTab({
   );
 }
 
-/** h2 above a block: 20/28, 20 below the tabs, 26 below a card, 14 above its card */
-function SectionTitle({ title, first }: { title: string; first?: boolean }) {
-  const styles = useStyles();
-  return (
-    <Text
-      variant="headline"
-      accessibilityRole="header"
-      style={[styles.sec, !first && styles.secAfterCard]}
-    >
-      {title}
-    </Text>
-  );
-}
-
 function HackathonsTab({
   hackathons,
   onOpen,
@@ -315,12 +274,16 @@ function HackathonsTab({
             testID={`compete.hackathon.${h.id}`}
           >
             <View style={styles.tags}>
-              <Chip
-                label={h.status.label}
-                tone={h.status.tone}
-                style={tagStyle}
-                testID={`compete.hackathon.${h.id}.status`}
-              />
+              <Chip label={h.kindLabel} style={tagStyle} />
+              {/* the deadline line already says that registration is open */}
+              {h.deadline ? null : (
+                <Chip
+                  label={h.status.label}
+                  tone={h.status.tone}
+                  style={tagStyle}
+                  testID={`compete.hackathon.${h.id}.status`}
+                />
+              )}
               {h.myRegistration ? (
                 <Chip
                   label={h.myRegistration}
@@ -331,22 +294,12 @@ function HackathonsTab({
                 />
               ) : null}
             </View>
-            <View>
+            <View style={styles.title}>
               <Text variant="headline">{h.title}</Text>
-              {h.organiser ? (
-                <Text variant="caption" color="textSecondary">
-                  {`By ${h.organiser}`}
-                </Text>
-              ) : null}
-            </View>
-            {h.summary ? (
-              <Text variant="body" color="textSecondary" numberOfLines={3}>
-                {h.summary}
+              <Text variant="body" color="textSecondary">
+                {[h.teamSize, h.dates, h.mode].filter(Boolean).join(' · ')}
               </Text>
-            ) : null}
-            <Text variant="body" color="textSecondary">
-              {[h.dates, h.format].filter(Boolean).join(' · ')}
-            </Text>
+            </View>
             {h.deadline ? (
               <View style={styles.when}>
                 <Clock size={15} color={colors.textPrimary} strokeWidth={2} />
@@ -367,14 +320,15 @@ function HackathonsTab({
 
       <Card style={styles.cc} testID="compete.outside">
         <Chip label="Outside IST" style={tagStyle} />
-        <Text variant="headline">Took part in a hackathon outside IST?</Text>
-        <Text variant="body" color="textSecondary">
-          Add it with proof (certificate or result link). Your campus checks it
-          before it reaches your Passport.
-        </Text>
+        <View style={styles.title}>
+          <Text variant="headline">Took part in a hackathon outside IST?</Text>
+          <Text variant="body" color="textSecondary">
+            Add it with proof (certificate or result link). Your campus checks
+            it before it reaches your Passport.
+          </Text>
+        </View>
         <Button
           label="Add an outside hackathon"
-          icon={Upload}
           variant="outline"
           onPress={onAddOutside}
           testID="compete.outside.add"
@@ -457,22 +411,19 @@ const useStyles = makeStyles(t => ({
   screen: { paddingHorizontal: 0, paddingVertical: 0, gap: 0 },
   content: {
     paddingHorizontal: t.layout.screenPaddingX,
-    paddingTop: t.space.xl,
+    paddingTop: t.space.lg,
     paddingBottom: t.space.xxl,
   },
-  // prototype: 22 between the intro and the tabs, 20 below the tabs
-  tabs: { marginTop: 22, marginBottom: 20 },
-  sec: { marginBottom: 14 },
-  secAfterCard: { marginTop: 26 },
-  list: { gap: 18 },
-  cardSpace: { marginTop: 18 },
+  tabs: { marginTop: t.space.lg, marginBottom: t.space.md },
+  list: { gap: t.space.md },
+  cardSpace: { marginTop: t.space.md },
   skeletonCard: { gap: t.space.sm },
-  // prototype .card.cc: 12 gap (padding is the shared card padding)
-  cc: { gap: t.space.md },
+  cc: { gap: 10 },
+  title: { gap: 2 },
   tags: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 10,
+    gap: 6,
     alignItems: 'center',
   },
   when: { flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -503,19 +454,5 @@ const useStyles = makeStyles(t => ({
   },
   rank: { alignItems: 'flex-end', flexShrink: 0, maxWidth: '52%' },
   end: { textAlign: 'right' },
-  programs: { marginTop: 26 },
-  programsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-  },
-  programsIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: t.radii.lg,
-    backgroundColor: t.colors.secondarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   flex: { flex: 1 },
 }));

@@ -61,6 +61,21 @@ describe('TodayScreen', () => {
     });
   });
 
+  it('opens the same Practice tabs as the web', async () => {
+    await renderWithProviders(<TodayScreen />);
+    await fireEvent.press(await screen.findByTestId('today.findProblem'));
+    expect(mockNavigate).toHaveBeenCalledWith('Main', {
+      screen: 'PracticeTab',
+      params: { tab: 'all' },
+    });
+    // "Keep your streak going" → Start
+    await fireEvent.press(screen.getByTestId('today.plan.action.0'));
+    expect(mockNavigate).toHaveBeenLastCalledWith('Main', {
+      screen: 'PracticeTab',
+      params: { tab: 'for' },
+    });
+  });
+
   it('marks the mentor note as read', async () => {
     await renderWithProviders(<TodayScreen />);
     await fireEvent.press(

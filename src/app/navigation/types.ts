@@ -5,25 +5,17 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 export type LearnStackParamList = {
   /** skill roadmap; `skillId` selects that skill's tab */
   Learn: { skillId?: string } | undefined;
-  /** checkpoints, semester assessments, level tests */
-  Assessments: { tab?: 'todo' | 'completed' } | undefined;
   /** learning path (/lp): Learn XP, subjects in order, XP ledger, leaderboard */
   LearnPath: { pathId?: number } | undefined;
   /** one subject of a path: its levels and exercises */
   LearnSubject: { subjectId: string; pathId?: number };
 };
 
-/** Compete tab stack (keeps the tab bar). */
-export type CompeteStackParamList = {
-  Compete: undefined;
-  Programs: undefined;
-};
-
 export type MainTabParamList = {
   TodayTab: undefined;
   LearnTab: NavigatorScreenParams<LearnStackParamList> | undefined;
   PracticeTab: { tab?: 'for' | 'all' | 'quests' | 'saved' } | undefined;
-  CompeteTab: NavigatorScreenParams<CompeteStackParamList> | undefined;
+  CompeteTab: undefined;
   ProgressTab:
     | {
         tab?: 'overview' | 'passport' | 'badges' | 'board' | 'xp' | 'appeals';
@@ -66,19 +58,24 @@ export type RootStackParamList = {
   /** one Mini Quest: window, description, "x/y solved", its problems (each opens Code Lab in quest mode) */
   Quest: { questId: string };
   /** one assignment (task from the mentor): due date, instructions, "x/y solved", its problems (each opens Code Lab with the assignment) */
-  Assignment: { assignmentId: string };
+  /** `backLabel`: where it was opened from (default "Practice") */
+  Assignment: { assignmentId: string; backLabel?: string };
   /** live contest room */
   ContestRoom: { contestId: string };
   /** a finished contest: rank, per-problem results, "not final yet" */
   ContestResults: { contestId: string };
   /** hackathon hub: team, milestones, submission, referrals */
   Hackathon: { hackathonId: string };
+  /** checkpoints, semester assessments, level tests: its own screen, so it never takes over the Learn tab */
+  Assessments: { tab?: 'todo' | 'completed' } | undefined;
   /** timed assessment paper (autosaves, resumes) */
   AssessmentAttempt: { assessmentId: string; diagnostic?: boolean };
   /** in-app PDF / image viewer (services/links/openLink) */
   DocumentViewer: { url: string; kind: 'pdf' | 'image'; title?: string };
   /** an IST web / LMS page in the in-app WebView */
   WebPage: { url: string; title?: string };
+  /** all programs + My program: its own flow, not part of Compete */
+  Programs: undefined;
   /** one program (GSoC, ICPC, hackathon cohort): apply, stages, milestones, reports, reviews, PRs, interview */
   Program: { programId: string };
   /** one learning-path exercise: reading, video, PDF or quiz (code labs open on the web) */

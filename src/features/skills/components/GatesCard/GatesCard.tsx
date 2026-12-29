@@ -1,38 +1,18 @@
 import React from 'react';
-import { Check, Info, Lock } from 'lucide-react-native';
-import { Alert, View } from 'react-native';
+import { Check, Lock } from 'lucide-react-native';
+import { View } from 'react-native';
 import { makeStyles, useTheme } from '@theme';
-import { Card, Text, Touchable } from '@ui';
+import { Card, Text } from '@ui';
 import type { Gate } from '../../models/skills.types';
 import { Bar } from '../proto/Bar';
-import { CardHead } from '../proto/CardHead';
 
-const GATES_TIP =
-  'These are the steps your academic team set for this level. All of them must be done before the level is verified.';
-
-type Props = { level: number; gates: Gate[] };
-
-/** "How to reach Lx": the 4 steps that verify a level. */
-export function GatesCard({ level, gates }: Props) {
+/** "How to reach Lx": the steps that verify a level. */
+export function GatesCard({ gates }: { gates: Gate[] }) {
   const styles = useStyles();
   const { colors } = useTheme();
   const done = gates.filter(g => g.status === 'done').length;
   return (
     <Card testID="learn.gates">
-      <CardHead
-        title={`How to reach L${level}`}
-        right={
-          <Touchable
-            onPress={() => Alert.alert(`How to reach L${level}`, GATES_TIP)}
-            accessibilityRole="button"
-            accessibilityLabel="About these steps"
-            style={styles.tip}
-            testID="learn.gates.info"
-          >
-            <Info size={16} color={colors.textSecondary} />
-          </Touchable>
-        }
-      />
       <Text
         variant="caption"
         color="textSecondary"
@@ -41,7 +21,11 @@ export function GatesCard({ level, gates }: Props) {
       >
         {done} of {gates.length} steps done
       </Text>
-      <Bar value={done / gates.length} tone="gr" style={styles.bar} />
+      <Bar
+        value={gates.length ? done / gates.length : 0}
+        tone="gr"
+        style={styles.bar}
+      />
       {gates.map((g, i) => (
         <View key={g.title} style={styles.gate} testID={`learn.gate.${i}`}>
           <View
@@ -63,20 +47,8 @@ export function GatesCard({ level, gates }: Props) {
           </View>
           <View style={styles.flex}>
             <Text variant="bodyStrong">{g.title}</Text>
-            <Text
-              variant="captionStrong"
-              color={
-                g.status === 'done'
-                  ? 'success'
-                  : g.status === 'now'
-                  ? 'primary'
-                  : 'textSecondary'
-              }
-            >
+            <Text variant="caption" color="textSecondary">
               {g.detail}
-            </Text>
-            <Text variant="caption" color="textSecondary" style={styles.help}>
-              {g.help}
             </Text>
           </View>
         </View>
@@ -86,20 +58,18 @@ export function GatesCard({ level, gates }: Props) {
 }
 
 const useStyles = makeStyles(t => ({
-  tip: {
-    width: 22,
-    height: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   count: { marginBottom: 6 },
   bar: { marginBottom: 6 },
-  // .gate: 14 vertical padding, 14 gap, 32 status disc
-  gate: { flexDirection: 'row', gap: 14, paddingVertical: 14 },
+  gate: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 11,
+    paddingVertical: 8,
+  },
   icon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: t.colors.surfaceMuted,
@@ -111,5 +81,4 @@ const useStyles = makeStyles(t => ({
     borderColor: t.colors.primary,
   },
   flex: { flex: 1 },
-  help: { marginTop: 2 },
 }));

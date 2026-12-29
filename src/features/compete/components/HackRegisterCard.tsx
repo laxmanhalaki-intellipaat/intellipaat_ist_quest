@@ -53,7 +53,7 @@ export function HackRegisterCard({
         <Text variant="body" color="textSecondary">
           {registeredStatement
             ? `Your problem: ${registeredStatement}.`
-            : "You're in. Watch the rounds below for deadlines."}
+            : "You're in. Watch the rounds above for deadlines."}
         </Text>
         {h.canWithdraw ? (
           <View style={styles.actions}>
@@ -101,7 +101,7 @@ export function HackRegisterCard({
           <Text variant="body" color="textSecondary">
             {chosen
               ? `Your problem: ${chosen}.`
-              : 'Pick a problem below, or register now and choose later.'}
+              : 'Pick a problem above, or register now and choose later.'}
           </Text>
           <Checkbox
             checked={accepted}

@@ -172,5 +172,69 @@
       }
     }
   ],
+  "meetings": [
+    {
+      "id": 2,
+      "starts_at": "2026-12-24T06:00:00+00:00",
+      "duration_minutes": 30,
+      "mentor": "Farah Faculty",
+      "cohort": "CL R2 GSoC",
+      "status": "scheduled",
+      "upcoming": false,
+      "meeting_url": null
+    },
+    {
+      "id": 1,
+      "starts_at": "2026-12-23T17:58:00+00:00",
+      "duration_minutes": 30,
+      "mentor": "Rita Reviewer",
+      "cohort": "CL R2 GSoC",
+      "status": "cancelled",
+      "upcoming": false,
+      "meeting_url": null
+    }
+  ],
+  "milestones": [
+    {
+      "id": 1,
+      "title": "Set up the project and make a first contribution",
+      "due_at": "2026-12-04T18:29:00+00:00",
+      "cohort": "Open Source Mentorship: Pune Winter 2026",
+      "status": "approved",
+      "overdue": false
+    },
+    {
+      "id": 2,
+      "title": "Fix two beginner issues",
+      "due_at": "2026-12-18T18:29:00+00:00",
+      "cohort": "Open Source Mentorship: Pune Winter 2026",
+      "status": "in_progress",
+      "overdue": true
+    },
+    {
+      "id": 3,
+      "title": "Mid-program demo day",
+      "due_at": "2026-12-25T12:30:00+00:00",
+      "cohort": "Open Source Mentorship: Pune Winter 2026",
+      "status": "planned",
+      "overdue": true
+    },
+    {
+      "id": 4,
+      "title": "Write your project proposal",
+      "due_at": "2027-01-08T18:29:00+00:00",
+      "cohort": "Open Source Mentorship: Pune Winter 2026",
+      "status": "planned",
+      "overdue": false
+    },
+    {
+      "id": 5,
+      "title": "Final demo and write-up",
+      "due_at": "2027-02-12T18:29:00+00:00",
+      "cohort": "Open Source Mentorship: Pune Winter 2026",
+      "status": "planned",
+      "overdue": false
+    }
+  ],
   "server_time": "2026-12-15T06:53:44+00:00"
 }

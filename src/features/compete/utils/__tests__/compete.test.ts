@@ -9,7 +9,6 @@ import {
 describe('formatClock', () => {
   it('formats hours, minutes and seconds', () => {
     expect(formatClock(6138)).toBe('1:42:18');
-    expect(formatClock(6138, true)).toBe('01:42:18');
     expect(formatClock(59)).toBe('0:00:59');
   });
   it('never goes below zero', () => {

@@ -9,7 +9,6 @@ import { ChevronLeft, WifiOff } from 'lucide-react-native';
 import { Controller, useForm } from 'react-hook-form';
 import {
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   View,
   type TextInputInstance,
@@ -160,17 +159,13 @@ export function ForgotPasswordScreen() {
         <IconButton
           icon={ChevronLeft}
           size={sizes.headerButton}
-          onPress={() =>
-            login ? setLogin(null) : navigation.goBack()
-          }
+          onPress={() => (login ? setLogin(null) : navigation.goBack())}
           accessibilityLabel="Go back"
           testID="forgot.back"
         />
       </View>
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Android too: edge-to-edge means the window no longer resizes for the keyboard */}
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"

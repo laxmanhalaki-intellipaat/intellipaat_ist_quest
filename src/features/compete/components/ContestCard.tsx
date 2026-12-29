@@ -116,10 +116,12 @@ export function ContestCard({
           />
         ) : null}
       </View>
-      <Text variant="title">{c.title}</Text>
-      <Text variant="body" color="textSecondary">
-        {c.format}
-      </Text>
+      <View style={styles.title}>
+        <Text variant="title">{c.title}</Text>
+        <Text variant="body" color="textSecondary">
+          {c.format}
+        </Text>
+      </View>
       <View style={styles.when}>
         <Calendar size={15} color={colors.textPrimary} strokeWidth={2} />
         <Text variant="body" style={styles.flex}>
@@ -144,7 +146,7 @@ export function ContestCard({
             value={capacityRatio(cap)}
             tone={full ? 'primary' : 'secondary'}
             width="100%"
-            height={10}
+            height={8}
           />
         </View>
       ) : (
@@ -158,8 +160,8 @@ export function ContestCard({
 }
 
 const useStyles = makeStyles(t => ({
-  // prototype .card.cc: 12 gap (padding is the shared card padding)
-  card: { gap: t.space.md },
+  card: { gap: 10 },
+  title: { gap: 2 },
   tags: { flexDirection: 'row', gap: 10, alignItems: 'center' },
   when: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   capRow: { flexDirection: 'row', gap: 10, marginBottom: t.space.xs },

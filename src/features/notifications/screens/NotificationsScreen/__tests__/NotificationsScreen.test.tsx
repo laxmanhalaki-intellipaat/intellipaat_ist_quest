@@ -27,10 +27,7 @@ describe('NotificationsScreen', () => {
   it('opening one marks it read and opens the screen of its web link', async () => {
     await renderWithProviders(<NotificationsScreen />);
     await fireEvent.press(await screen.findByTestId('notifications.item.18'));
-    expect(mockNavigate).toHaveBeenCalledWith('Main', {
-      screen: 'CompeteTab',
-      params: { screen: 'Programs' },
-    });
+    expect(mockNavigate).toHaveBeenCalledWith('Programs');
     expect(screen.queryByTestId('notifications.item.18.unread')).toBeNull();
     await fireEvent.press(screen.getByTestId('notifications.item.17'));
     expect(mockNavigate).toHaveBeenCalledWith('Main', {

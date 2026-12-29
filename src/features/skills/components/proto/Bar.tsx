@@ -10,7 +10,7 @@ type Props = {
   testID?: string;
 };
 
-/** Prototype `.bar`: 10 high, r10, #EEF0F4 track, purple (or green `.bar.g`) fill. */
+/** `.bar`: 8 high, #EEF0F4 track, purple (or green `.bar.g`) fill. */
 export function Bar({ value, tone = 'pu', style, testID }: Props) {
   const styles = useStyles();
   const pct = Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
@@ -34,10 +34,10 @@ export function Bar({ value, tone = 'pu', style, testID }: Props) {
 
 const useStyles = makeStyles(t => ({
   track: {
-    height: 10,
+    height: 8,
     borderRadius: 10,
     overflow: 'hidden',
-    backgroundColor: '#EEF0F4', // prototype computed .bar track
+    backgroundColor: t.colors.progressTrack,
   },
   fill: {
     height: '100%',

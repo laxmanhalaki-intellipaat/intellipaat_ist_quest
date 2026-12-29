@@ -48,6 +48,39 @@ export type MentorThread = {
   messages: MentorMessage[];
 };
 
+export type ItemTone = 'primary' | 'success' | 'warning' | 'danger' | 'neutral';
+
+/** A meeting with a mentor. */
+export type MentorMeeting = {
+  id: ID;
+  /** "24 Dec 2026, 11:30 am" */
+  when: string;
+  /** "30 min with Farah Faculty · CL R2 GSoC" */
+  detail: string;
+  status: string;
+  tone: ItemTone;
+  /** set while the meeting can be joined: "Join" replaces the status */
+  joinUrl: string | null;
+};
+
+export type MentorMilestone = {
+  id: ID;
+  title: string;
+  /** "due 4 Dec 2026, 11:59 pm · Open Source Mentorship" */
+  detail: string;
+  status: string;
+  tone: ItemTone;
+};
+
+/** Problems set by faculty; opens the assignment. */
+export type FacultyAssignment = {
+  id: ID;
+  title: string;
+  /** "3 of 3 problems solved · due 18 Dec 2026, 11:59 pm" */
+  detail: string;
+  done: boolean;
+};
+
 export type Mentor = {
   name: string;
   firstName: string;
@@ -67,6 +100,9 @@ export type MentorOverview = {
   checkIn: { when: string; note: string; link: string };
   lastNotes: { date: string; items: string[] };
   allNotes: { date: string; text: string }[];
+  meetings: MentorMeeting[];
+  milestones: MentorMilestone[];
+  assignments: FacultyAssignment[];
   threads: MentorThread[];
 };
 

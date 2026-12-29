@@ -1,13 +1,12 @@
 import { env } from '@config/env';
 
-/** Countdown clock: 6138 s → "1:42:18"; pad=true → "01:42:18" (room). Never negative. */
-export function formatClock(seconds: number, pad = false): string {
+/** Countdown clock: 6138 s → "1:42:18". Never negative. */
+export function formatClock(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds));
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
-  const hh = pad ? String(h).padStart(2, '0') : String(h);
-  return `${hh}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
 }
 
 /** Spoken form for screen readers: "1 hour 42 minutes left". */

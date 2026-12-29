@@ -73,8 +73,8 @@ export const typography = {
   },
   /** Large countdown / hero number (contest clock 1:42:18) */
   countdown: {
-    fontSize: 34,
-    lineHeight: 38,
+    fontSize: 30,
+    lineHeight: 34,
     ...font('bold'),
     fontVariant: ['tabular-nums'],
   },
@@ -82,6 +82,13 @@ export const typography = {
   stat: {
     fontSize: 24,
     lineHeight: 28,
+    ...font('bold'),
+    fontVariant: ['tabular-nums'],
+  },
+  /** Side-by-side result tiles: "640", "Top 5%" */
+  statSm: {
+    fontSize: 22,
+    lineHeight: 26,
     ...font('bold'),
     fontVariant: ['tabular-nums'],
   },

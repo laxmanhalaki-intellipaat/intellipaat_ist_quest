@@ -9,15 +9,17 @@ import { selectUnreadNotifications } from '@features/notifications';
 import { selectHasUnreadMentorNote } from '@features/today';
 import { useAppSelector } from '@store';
 import { makeStyles, useTheme } from '@theme';
-import { Avatar, Touchable } from '@ui';
+import { Avatar, Text, Touchable } from '@ui';
 
 const logo = require('@assets/images/logo_login.png');
 
 /**
  * Top bar on every tab (prototype `.top` at phone width: 70 tall, 44×40 bordered
  * icon buttons, r10): IST logo · Ask mentor · notifications · avatar (account menu).
+ * With `title` (Learn and Compete, from their Figma): the page title in place of the logo,
+ * 56 tall, icons without borders.
  */
-export function AppHeader() {
+export function AppHeader({ title }: { title?: string }) {
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const navigation = useNavigation();
@@ -28,19 +30,40 @@ export function AppHeader() {
   const notifUnread = useAppSelector(selectUnreadNotifications) > 0;
 
   return (
-    <View style={[styles.bar, { paddingTop: insets.top + 15 }]} testID="header">
-      <Image
-        source={logo}
-        style={styles.logo}
-        resizeMode="contain"
-        accessibilityRole="image"
-        accessibilityLabel="IntelliPaat School of Technology, IST Quest"
-      />
-      <View style={styles.flex} />
+    <View
+      style={[
+        styles.bar,
+        title ? styles.barTitle : null,
+        { paddingTop: insets.top + (title ? 8 : 15) },
+      ]}
+      testID="header"
+    >
+      {title ? (
+        <Text
+          variant="title"
+          accessibilityRole="header"
+          style={styles.flex}
+          testID="header.title"
+        >
+          {title}
+        </Text>
+      ) : (
+        <>
+          <Image
+            source={logo}
+            style={styles.logo}
+            resizeMode="contain"
+            accessibilityRole="image"
+            accessibilityLabel="IntelliPaat School of Technology, IST Quest"
+          />
+          <View style={styles.flex} />
+        </>
+      )}
       <HeaderIcon
         icon={MessageSquare}
         label={mentorUnread ? 'Ask your mentor, new reply' : 'Ask your mentor'}
         dot={mentorUnread}
+        plain={!!title}
         onPress={() => navigation.navigate('Mentor')}
         testID="header.mentor"
       />
@@ -48,6 +71,7 @@ export function AppHeader() {
         icon={Bell}
         label={notifUnread ? 'Notifications, unread' : 'Notifications'}
         dot={notifUnread}
+        plain={!!title}
         onPress={() => navigation.navigate('Notifications')}
         testID="header.notifications"
       />
@@ -66,11 +90,20 @@ type IconProps = {
   icon: LucideIcon;
   label: string;
   dot?: boolean;
+  /** no border */
+  plain?: boolean;
   onPress: () => void;
   testID: string;
 };
 
-function HeaderIcon({ icon: Icon, label, dot, onPress, testID }: IconProps) {
+function HeaderIcon({
+  icon: Icon,
+  label,
+  dot,
+  plain,
+  onPress,
+  testID,
+}: IconProps) {
   const styles = useStyles();
   const { colors } = useTheme();
   return (
@@ -78,7 +111,7 @@ function HeaderIcon({ icon: Icon, label, dot, onPress, testID }: IconProps) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      style={styles.icon}
+      style={[styles.icon, plain && styles.iconPlain]}
       testID={testID}
     >
       <Icon size={20} color={colors.textPrimary} />
@@ -98,6 +131,7 @@ const useStyles = makeStyles(t => ({
     borderBottomWidth: t.layout.hairline,
     borderBottomColor: t.colors.border,
   },
+  barTitle: { paddingBottom: 8 },
   logo: { width: 112, height: 32 },
   flex: { flex: 1 },
   icon: {
@@ -110,6 +144,7 @@ const useStyles = makeStyles(t => ({
     borderWidth: 1,
     borderColor: t.colors.border,
   },
+  iconPlain: { borderWidth: 0 },
   dot: {
     position: 'absolute',
     top: 9,

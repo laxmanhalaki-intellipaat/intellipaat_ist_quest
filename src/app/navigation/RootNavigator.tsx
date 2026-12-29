@@ -1,6 +1,9 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { AssessmentAttemptScreen } from '@features/assessments';
+import {
+  AssessmentAttemptScreen,
+  AssessmentsScreen,
+} from '@features/assessments';
 import {
   AccessBlockedScreen,
   ChangePasswordScreen,
@@ -28,7 +31,11 @@ import {
   ProfileScreen,
   selectOnboardingSeen,
 } from '@features/profile';
-import { ProgramDetailScreen, ProgramTaskScreen } from '@features/programs';
+import {
+  ProgramDetailScreen,
+  ProgramsScreen,
+  ProgramTaskScreen,
+} from '@features/programs';
 import { AchievementScreen, PassportScreen } from '@features/progress';
 import { DiagnosticScreen } from '@features/skills';
 import { useAppSelector } from '@store/hooks';
@@ -93,12 +100,14 @@ export function RootNavigator() {
       <Stack.Screen name="ContestRoom" component={ContestRoomScreen} />
       <Stack.Screen name="ContestResults" component={ContestResultsScreen} />
       <Stack.Screen name="Hackathon" component={HackathonScreen} />
+      <Stack.Screen name="Assessments" component={AssessmentsScreen} />
       <Stack.Screen
         name="AssessmentAttempt"
         component={AssessmentAttemptScreen}
         // timer keeps running: leaving goes through the "Leave the assessment?" dialog
         options={{ gestureEnabled: false }}
       />
+      <Stack.Screen name="Programs" component={ProgramsScreen} />
       <Stack.Screen name="ProgramTask" component={ProgramTaskScreen} />
       <Stack.Screen name="Program" component={ProgramDetailScreen} />
       <Stack.Screen name="LearnExercise" component={ExerciseScreen} />

@@ -13,8 +13,8 @@ const STATE_LABEL = {
 } as const;
 
 /**
- * Prototype `.tl`: grey 2px rail 9 from the left; 16px dots — done green with
- * a white inner ring, now orange 3px ring, next grey ring. 18 between steps.
+ * Thin grey rail with 12px dots: done solid green, now solid orange, next a
+ * hollow grey ring.
  */
 export function Timeline({ steps, testID }: Props) {
   const styles = useStyles();
@@ -39,13 +39,13 @@ export function Timeline({ steps, testID }: Props) {
                 s.state === 'done' && styles.dotDone,
                 s.state === 'now' && styles.dotNow,
               ]}
-            >
-              {s.state === 'done' ? <View style={styles.dotCore} /> : null}
-            </View>
+            />
             <Text variant="bodyStrong">{s.title}</Text>
-            <Text variant="body" color="textSecondary">
-              {s.detail}
-            </Text>
+            {s.detail ? (
+              <Text variant="caption" color="textSecondary">
+                {s.detail}
+              </Text>
+            ) : null}
           </View>
         );
       })}
@@ -54,37 +54,35 @@ export function Timeline({ steps, testID }: Props) {
 }
 
 const useStyles = makeStyles(t => ({
-  tl: { paddingLeft: 32 },
+  tl: { paddingLeft: 22 },
   rail: {
     position: 'absolute',
-    left: 9,
+    left: 5,
     top: 10,
-    bottom: 10,
+    // ends behind the last dot
+    bottom: 26,
     width: 2,
-    borderRadius: 2,
     backgroundColor: t.colors.border,
   },
   step: {},
-  stepGap: { paddingBottom: 18 },
+  stepGap: { paddingBottom: 10 },
   dot: {
     position: 'absolute',
-    left: -29,
+    left: -22,
     top: 3,
-    width: 16,
-    height: 16,
-    borderRadius: 8,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
     borderWidth: 2,
-    borderColor: t.colors.border,
+    borderColor: t.colors.borderStrong,
     backgroundColor: t.colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  dotDone: { borderColor: t.colors.success },
-  dotCore: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+  dotDone: {
+    borderColor: t.colors.success,
     backgroundColor: t.colors.success,
   },
-  dotNow: { borderColor: t.colors.primary, borderWidth: 3 },
+  dotNow: {
+    borderColor: t.colors.primary,
+    backgroundColor: t.colors.primary,
+  },
 }));

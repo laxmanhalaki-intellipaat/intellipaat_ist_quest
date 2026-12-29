@@ -5,12 +5,12 @@ import {
   type RouteProp,
 } from '@react-navigation/native';
 import { useAsyncData } from '@hooks/useAsyncData';
+import { useRefreshOnReturn } from '@hooks/useRefreshOnReturn';
 import { practiceApi } from '../../api/practice.api';
 import { ProblemSetView } from '../../components/ProblemSet';
-import { useRefreshOnReturn } from '../../hooks/useRefreshOnReturn';
 
 type Route = RouteProp<
-  Record<'Assignment', { assignmentId: string }>,
+  Record<'Assignment', { assignmentId: string; backLabel?: string }>,
   'Assignment'
 >;
 
@@ -21,7 +21,7 @@ type Route = RouteProp<
  */
 export function AssignmentScreen() {
   const navigation = useNavigation();
-  const { assignmentId } = useRoute<Route>().params;
+  const { assignmentId, backLabel = 'Practice' } = useRoute<Route>().params;
   const q = useAsyncData(
     () => practiceApi.getAssignment(assignmentId),
     [assignmentId],
@@ -31,7 +31,7 @@ export function AssignmentScreen() {
 
   return (
     <ProblemSetView
-      backLabel="Practice"
+      backLabel={backLabel}
       onBack={() =>
         navigation.canGoBack()
           ? navigation.goBack()

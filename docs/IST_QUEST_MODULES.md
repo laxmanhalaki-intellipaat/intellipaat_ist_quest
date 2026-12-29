@@ -31,13 +31,13 @@ Root stack
 └── (logged in)   Main tabs + full-screen routes
     Main tabs (AppHeader on each: logo · search · Ask mentor · bell · streak pill · avatar menu)
     ├── Today      Today
-    ├── Learn      Learn (skill roadmap) → Diagnostic · Assessments → AssessmentAttempt
+    ├── Learn      Learn (skill roadmap) → Diagnostic · links to Assessments (own screen, not nested in the tab) → AssessmentAttempt
     ├── Practice   Practice (For you | All problems | Daily quests | Saved)
     ├── Compete    Compete (Contests | Hackathons | My results) → Hackathon · ContestResults
-    │              Programs (Explore | My program) → ProgramTask
     └── Progress   Progress (Overview | Badges | Leaderboard | XP history | Appeals) → Passport
     Full screen (no tab bar)
     ├── CodeLab           problem + editor + Input/Output/Error + Test/Submit (Practice | Quest | Contest)
+    ├── Programs          Explore | My program → Program · ProgramTask       (avatar menu, Today)
     ├── ContestRoom       live contest: countdown, problems, full standings
     ├── Mentor            "My mentor": doubt/task threads, check-in notes   (header "Ask mentor")
     ├── MentorThread
@@ -47,8 +47,8 @@ Root stack
 ```
 
 Sidebar groups in the prototype → where they live on the phone:
-`PRACTISE: Learn, Practice, Assessments` → Learn and Practice tabs (Assessments inside Learn).
-`COMPETE: Compete, Programs` → Compete tab (Programs is a stack screen in it).
+`PRACTISE: Learn, Practice, Assessments` → Learn and Practice tabs (Assessments is its own full screen, opened from Learn, Today, notifications and the avatar menu).
+`COMPETE: Compete, Programs` → Compete tab for Compete; Programs is its own full screen (avatar menu, Today "See all").
 `SUPPORT: My mentor, Progress` → header "Ask mentor" button and the Progress tab.
 
 ## 3. Feature modules (`src/features/*`)

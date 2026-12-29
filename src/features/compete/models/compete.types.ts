@@ -42,8 +42,12 @@ export type HackathonSummary = {
   organiser: string | null;
   /** plain text, entities decoded */
   summary: string;
-  /** "Teams of 2 to 4 · Hybrid" */
-  format: string;
+  /** "IST hackathon" / "External hackathon" */
+  kindLabel: string;
+  /** "Teams of 2 to 4" */
+  teamSize: string;
+  /** "Hybrid" */
+  mode: string;
   /** "28 to 29 Dec" */
   dates: string;
   /** "Registration closes Sat, 26 Dec" or "" */
@@ -202,7 +206,11 @@ export type Hackathon = {
   id: ID;
   slug: string;
   title: string;
-  /** "28 to 29 Dec · Hybrid · Teams of 2 to 4" */
+  /** "IST hackathon" */
+  kindLabel: string;
+  /** "Hybrid" */
+  mode: string;
+  /** "28 to 29 Dec · Teams of 2 to 4 · mentors and certificate are on" */
   intro: string;
   description: string;
   rules: string;
@@ -210,8 +218,6 @@ export type Hackathon = {
   status: { label: string; tone: HackStatusTone };
   /** label/value rows for the overview */
   facts: { label: string; value: string }[];
-  /** "Mentors", "Certificate", "Leaderboard" */
-  features: string[];
   tracks: { id: number; title: string; description: string }[];
   statements: HackStatement[];
   stages: HackStage[];

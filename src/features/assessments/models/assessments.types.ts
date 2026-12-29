@@ -23,6 +23,8 @@ export type Assessment = {
   durationMin: number;
   /** "Before you start" rules (open papers) */
   rules: string[];
+  /** a "Find my level" paper: opens in its own question layout */
+  diagnostic: boolean;
 };
 
 export type ResultTone = 'success' | 'warning' | 'danger' | 'neutral';

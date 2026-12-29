@@ -5,7 +5,7 @@ import {
   Code,
   Database,
   Flame,
-  GitMerge,
+  GitPullRequest,
   Layers,
   Star,
   Target,
@@ -25,7 +25,7 @@ const ICONS: Record<BadgeIcon, LucideIcon> = {
   flame: Flame,
   bug: Bug,
   users: Users,
-  git: GitMerge,
+  git: GitPullRequest,
   database: Database,
   target: Target,
   trophy: Trophy,
@@ -59,7 +59,7 @@ export function BadgeGrid({ badges }: { badges: Badge[] }) {
         return (
           <Card
             key={b.id}
-            style={styles.badge}
+            style={[styles.column, styles.badge]}
             accessible
             accessibilityLabel={`${b.name}, ${
               b.earned ? 'earned' : 'not earned yet'
@@ -82,13 +82,14 @@ export function BadgeGrid({ badges }: { badges: Badge[] }) {
             <Text variant="cardTitle" align="center">
               {b.name}
             </Text>
-            <Text variant="caption" color="textSecondary" align="center">
+            <Text variant="body" color="textSecondary" align="center">
               {b.description}
             </Text>
-            {b.earned ? (
-              <Tag label="Earned" tone="gr" style={styles.center} />
-            ) : (
-              <>
+            {/* pinned to the card's bottom so a row lines up whatever the text length */}
+            <View style={styles.status}>
+              {b.earned ? (
+                <Tag label="Earned" tone="gr" style={styles.center} />
+              ) : (
                 <View
                   style={styles.bar}
                   accessibilityRole="progressbar"
@@ -96,28 +97,22 @@ export function BadgeGrid({ badges }: { badges: Badge[] }) {
                 >
                   <View style={[styles.fill, { width: `${b.progress}%` }]} />
                 </View>
-                {b.progressLabel ? (
-                  <Text variant="caption" color="textSecondary" align="center">
-                    {b.progressLabel}
-                  </Text>
-                ) : null}
-              </>
-            )}
+              )}
+            </View>
           </Card>
         );
       })}
+      {/* keeps an odd last badge one column wide */}
+      {badges.length % 2 ? <View style={styles.column} /> : null}
     </View>
   );
 }
 
 const useStyles = makeStyles(t => ({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 18 },
-  badge: {
-    flexBasis: '40%',
-    flexGrow: 1,
-    alignItems: 'center',
-    gap: 8,
-  },
+  column: { flexBasis: '40%', flexGrow: 1 },
+  badge: { alignItems: 'center', gap: 8 },
+  status: { alignSelf: 'stretch', marginTop: 'auto' },
   center: { alignSelf: 'center' },
   locked: { opacity: 0.4 },
   medal: {
@@ -131,7 +126,7 @@ const useStyles = makeStyles(t => ({
     alignSelf: 'stretch',
     height: 6,
     borderRadius: 10,
-    backgroundColor: t.colors.surfaceMuted,
+    backgroundColor: t.colors.divider,
     overflow: 'hidden',
   },
   fill: {

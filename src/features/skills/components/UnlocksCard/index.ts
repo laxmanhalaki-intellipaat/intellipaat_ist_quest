@@ -1,1 +1,0 @@
-export { UnlocksCard } from './UnlocksCard';

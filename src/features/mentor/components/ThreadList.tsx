@@ -2,10 +2,10 @@ import React from 'react';
 import { View } from 'react-native';
 import { makeStyles } from '@theme';
 import { Chip, Text, Touchable } from '@ui';
-import type { MentorThread } from '../models/mentor.types';
+import type { FacultyAssignment, MentorThread } from '../models/mentor.types';
 import { THREAD_STATUS } from '../utils/threadStatus';
 
-export type ThreadTab = 'tasks' | 'questions';
+export type ThreadTab = 'tasks' | 'questions' | 'faculty';
 
 const PILL_TONE = {
   or: 'primary',
@@ -62,6 +62,38 @@ export function ThreadRow({
           testID={`mentor.thread.${t.id}.status`}
         />
       )}
+    </Touchable>
+  );
+}
+
+/** From faculty: a set of problems, how many are solved, Open / Completed. */
+export function AssignmentRow({
+  assignment: a,
+  onPress,
+}: {
+  assignment: FacultyAssignment;
+  onPress: () => void;
+}) {
+  const styles = useStyles();
+  const status = a.done ? 'Completed' : 'Open';
+  return (
+    <Touchable
+      onPress={onPress}
+      accessibilityLabel={`${a.title}, ${a.detail}, ${status}`}
+      style={styles.row}
+      testID={`mentor.assignment.${a.id}`}
+    >
+      <View style={styles.flex}>
+        <Text variant="cardTitle">{a.title}</Text>
+        <Text variant="caption" color="textSecondary" style={styles.sub}>
+          {a.detail}
+        </Text>
+      </View>
+      <Chip
+        label={status}
+        tone={a.done ? 'success' : 'primary'}
+        style={styles.pill}
+      />
     </Touchable>
   );
 }

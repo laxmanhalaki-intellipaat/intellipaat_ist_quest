@@ -5,9 +5,9 @@ import {
   type RouteProp,
 } from '@react-navigation/native';
 import { useAsyncData } from '@hooks/useAsyncData';
+import { useRefreshOnReturn } from '@hooks/useRefreshOnReturn';
 import { practiceApi } from '../../api/practice.api';
 import { ProblemSetView } from '../../components/ProblemSet';
-import { useRefreshOnReturn } from '../../hooks/useRefreshOnReturn';
 
 type Route = RouteProp<Record<'Quest', { questId: string }>, 'Quest'>;
 

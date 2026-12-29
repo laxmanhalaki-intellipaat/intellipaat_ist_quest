@@ -16,14 +16,10 @@ export function useNotificationNavigation() {
         case 'programTask':
           return navigation.navigate('ProgramTask', { taskId: target.taskId });
         case 'assessments':
-          return navigation.navigate('Main', {
-            screen: 'LearnTab',
-            params: { screen: 'Assessments' },
-          });
+          return navigation.navigate('Assessments');
         case 'compete':
           return navigation.navigate('Main', {
             screen: 'CompeteTab',
-            params: { screen: 'Compete' },
           });
         case 'practice':
           return navigation.navigate('Main', {
@@ -31,10 +27,7 @@ export function useNotificationNavigation() {
             params: target.tab ? { tab: target.tab } : undefined,
           });
         case 'programs':
-          return navigation.navigate('Main', {
-            screen: 'CompeteTab',
-            params: { screen: 'Programs' },
-          });
+          return navigation.navigate('Programs');
         case 'mentor':
           return navigation.navigate('Mentor');
         case 'passport':

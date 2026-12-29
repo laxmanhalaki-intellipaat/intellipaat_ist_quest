@@ -73,6 +73,7 @@ export function toAssessment(dto: QuestAssessmentDto): Assessment {
     skillId: null,
     durationMin: dto.duration_minutes,
     rules: rules(dto),
+    diagnostic: dto.purpose === 'diagnostic',
   };
 }
 

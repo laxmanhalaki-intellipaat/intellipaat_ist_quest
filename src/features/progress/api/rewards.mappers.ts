@@ -148,12 +148,19 @@ export function toXpHistory(
 
 // ── Badges ──────────────────────────────────────────────────────────────────
 
-const TIER_TONE: Record<string, BadgeTone> = {
-  bronze: 'primary',
-  silver: 'secondary',
-  gold: 'warning',
-  platinum: 'secondary',
-  special: 'success',
+/** Medal colour goes with the icon, as in the prototype (not with the server's tier). */
+const ICON_TONE: Record<BadgeIcon, BadgeTone> = {
+  code: 'secondary',
+  star: 'primary',
+  flame: 'primary',
+  bug: 'danger',
+  users: 'success',
+  git: 'success',
+  database: 'secondary',
+  target: 'secondary',
+  trophy: 'warning',
+  layers: 'secondary',
+  award: 'warning',
 };
 
 /** A medal icon from the badge's key (the server sends no icon yet). */
@@ -178,6 +185,7 @@ function badgeIcon(key: string): BadgeIcon {
 export function toBadge(c: RewardCatalogueBadgeDto): Badge {
   const earned = c.earned_count > 0;
   const prog = c.progress;
+  const icon = badgeIcon(c.badge_key);
   const pct =
     prog && prog.target > 0
       ? Math.min(100, Math.round((prog.current / prog.target) * 100))
@@ -185,16 +193,15 @@ export function toBadge(c: RewardCatalogueBadgeDto): Badge {
   return {
     id: String(c.badge_id),
     name: c.title,
-    icon: badgeIcon(c.badge_key),
-    tone: TIER_TONE[c.tier] ?? 'secondary',
+    icon,
+    tone: ICON_TONE[icon],
     earned,
+    // "0 of 1" says nothing the empty bar doesn't, so only real counts are shown
     description:
-      earned && c.last_earned_at
-        ? `${c.description} Earned ${toIst(c.last_earned_at).format('D MMM')}.`
+      !earned && prog && prog.target > 1
+        ? `${c.description} ${prog.current} of ${prog.target}.`
         : c.description,
     progress: earned ? 100 : pct,
-    progressLabel:
-      !earned && prog ? `${prog.current} of ${prog.target}` : undefined,
   };
 }
 
@@ -393,9 +400,7 @@ export function toPassport(
       ...toAchievementRows(d),
       ...(extra.drafts ?? [])
         .filter(a => a.status === 'draft')
-        .filter(
-          a => ![...d.recent, ...d.pending].some(b => b.id === a.id),
-        )
+        .filter(a => ![...d.recent, ...d.pending].some(b => b.id === a.id))
         .map(toAchievementRow),
     ],
     contests,

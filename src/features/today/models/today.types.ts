@@ -11,7 +11,8 @@ export type TodayTarget =
   | { kind: 'contestRoom'; contestId: ID }
   | { kind: 'programs' }
   | { kind: 'assessments' }
-  | { kind: 'practice' }
+  /** tab as on the web: "For you" unless given */
+  | { kind: 'practice'; tab?: 'for' | 'all' }
   | { kind: 'learn'; skillId?: ID };
 
 export type PlanStepIcon = 'flame' | 'calendar' | 'message';

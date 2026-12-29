@@ -71,12 +71,10 @@ export type Badge = {
   icon: BadgeIcon;
   tone: BadgeTone;
   earned: boolean;
-  /** what it is for; earned ones add the date ("Earned 13 Dec") */
+  /** what it is for; locked ones with a counter add it ("… 3 of 10.") */
   description: string;
   /** locked: 0–100 */
   progress: number;
-  /** locked with a counter: "0 of 1" */
-  progressLabel?: string;
 };
 
 /** A leaderboard the student can open (GET /rewards/leaderboards). */
@@ -301,7 +299,12 @@ export type AchievementDetail = {
   /** key facts from `details` (skill, level, framework, …) */
   facts: Fact[];
   evidence: Evidence[];
-  reviews: { id: ID; decision: string; note: string | null; date: string | null }[];
+  reviews: {
+    id: ID;
+    decision: string;
+    note: string | null;
+    date: string | null;
+  }[];
   history: { revision: number; source: string; date: string }[];
   /** draft or sent back: details and evidence can change */
   canEdit: boolean;
@@ -352,7 +355,9 @@ export type PassportProfileForm = {
 /** What the edit forms need beyond what the Passport shows. */
 export type PassportEditState = {
   /** null when /passport/me/profile couldn't load (editing is off) */
-  profile: (PassportProfileForm & { version: number; portfolio: string[] }) | null;
+  profile:
+    | (PassportProfileForm & { version: number; portfolio: string[] })
+    | null;
   /** self-reported skills with the student's own level labels */
   selfSkills: { name: string; levelLabel: string }[];
   /** null when /passport/me/portfolio couldn't load */

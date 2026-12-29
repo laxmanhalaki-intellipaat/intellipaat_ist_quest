@@ -22,7 +22,7 @@ export function BackButton({
       size="sm"
       onPress={onPress}
       style={styles.back}
-      accessibilityLabel={`Back to ${label}`}
+      accessibilityLabel={label === 'Back' ? label : `Back to ${label}`}
       testID={testID}
     />
   );

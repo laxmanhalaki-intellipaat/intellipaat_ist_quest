@@ -94,6 +94,8 @@ describe('skills mappers (real /quest/mastery sample)', () => {
 
     it('after the real attempt: done, a suggestion per skill with level scores', () => {
       const r = toDiagnostic(sample('diagnosticDone'), mastery);
+      expect(r.timeTaken).toBe('2:17');
+      expect(r.canRetake).toBe(false);
       expect(r.state).toBe('done');
       expect(r.suggestions).toEqual([
         {
@@ -102,6 +104,10 @@ describe('skills mappers (real /quest/mastery sample)', () => {
           level: 1,
           levelLabel: 'Beginner',
           detail: 'L1 0/2 · L2 0/2 · L3 0/1',
+          score: 0,
+          maxScore: 5,
+          toImprove: [1, 2, 3],
+          goal: 3,
           confidenceNote: null,
         },
         {
@@ -110,6 +116,10 @@ describe('skills mappers (real /quest/mastery sample)', () => {
           level: 1,
           levelLabel: 'Beginner',
           detail: 'L1 0/2 · L2 0/1 · L3 0/1',
+          score: 0,
+          maxScore: 4,
+          toImprove: [1, 2, 3],
+          goal: 1,
           confidenceNote: null,
         },
       ]);

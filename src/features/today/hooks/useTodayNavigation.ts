@@ -25,17 +25,15 @@ export function useTodayNavigation() {
             contestId: target.contestId,
           });
         case 'programs':
-          return navigation.navigate('Main', {
-            screen: 'CompeteTab',
-            params: { screen: 'Programs' },
-          });
+          return navigation.navigate('Programs');
         case 'assessments':
-          return navigation.navigate('Main', {
-            screen: 'LearnTab',
-            params: { screen: 'Assessments' },
-          });
+          return navigation.navigate('Assessments');
         case 'practice':
-          return navigation.navigate('Main', { screen: 'PracticeTab' });
+          // always name the tab: Practice otherwise stays on the last one used
+          return navigation.navigate('Main', {
+            screen: 'PracticeTab',
+            params: { tab: target.tab ?? 'for' },
+          });
         case 'learn':
           return navigation.navigate('Main', {
             screen: 'LearnTab',

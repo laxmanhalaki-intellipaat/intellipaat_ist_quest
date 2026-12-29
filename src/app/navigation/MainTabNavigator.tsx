@@ -15,14 +15,12 @@ import {
 } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AssessmentsScreen } from '@features/assessments';
 import { selectStartAt, startConsumed } from '@features/auth';
 import { CompeteScreen } from '@features/compete';
 import { LearnPathScreen, SubjectScreen } from '@features/learnPath';
 import { fetchMentor } from '@features/mentor';
 import { fetchNotifications } from '@features/notifications';
 import { PracticeScreen } from '@features/practice';
-import { ProgramsScreen } from '@features/programs';
 import { ProgressScreen } from '@features/progress';
 import { LearnScreen } from '@features/skills';
 import { TodayScreen } from '@features/today';
@@ -30,35 +28,19 @@ import { useAppDispatch, useAppSelector } from '@store';
 import { makeStyles, sizes, useTheme } from '@theme';
 import { Badge, Text } from '@ui';
 import { AppHeader } from './AppHeader';
-import type {
-  CompeteStackParamList,
-  LearnStackParamList,
-  MainTabParamList,
-} from './types';
+import type { LearnStackParamList, MainTabParamList } from './types';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 const LearnStack = createNativeStackNavigator<LearnStackParamList>();
-const CompeteStack = createNativeStackNavigator<CompeteStackParamList>();
 
-/** Learn tab: skill roadmap → Assessments (prototype sidebar group PRACTISE). */
+/** Learn tab: skill roadmap, and the learning path with its subjects. */
 function LearnStackNavigator() {
   return (
     <LearnStack.Navigator screenOptions={{ headerShown: false }}>
       <LearnStack.Screen name="Learn" component={LearnScreen} />
-      <LearnStack.Screen name="Assessments" component={AssessmentsScreen} />
       <LearnStack.Screen name="LearnPath" component={LearnPathScreen} />
       <LearnStack.Screen name="LearnSubject" component={SubjectScreen} />
     </LearnStack.Navigator>
-  );
-}
-
-/** Compete tab: contests + hackathons → Programs (prototype sidebar group COMPETE). */
-function CompeteStackNavigator() {
-  return (
-    <CompeteStack.Navigator screenOptions={{ headerShown: false }}>
-      <CompeteStack.Screen name="Compete" component={CompeteScreen} />
-      <CompeteStack.Screen name="Programs" component={ProgramsScreen} />
-    </CompeteStack.Navigator>
   );
 }
 
@@ -120,6 +102,8 @@ function useStartChoice() {
 }
 
 const renderHeader = () => <AppHeader />;
+const renderLearnHeader = () => <AppHeader title="Learn" />;
+const renderCompeteHeader = () => <AppHeader title="Compete" />;
 
 /** Phone layout of the prototype: 5 plain-word sections in a bottom tab bar. */
 export function MainTabNavigator() {
@@ -151,7 +135,7 @@ export function MainTabNavigator() {
       <Tab.Screen
         name="LearnTab"
         component={LearnStackNavigator}
-        options={tab('Learn', BookOpen)}
+        options={{ ...tab('Learn', BookOpen), header: renderLearnHeader }}
       />
       <Tab.Screen
         name="PracticeTab"
@@ -160,8 +144,8 @@ export function MainTabNavigator() {
       />
       <Tab.Screen
         name="CompeteTab"
-        component={CompeteStackNavigator}
-        options={tab('Compete', Trophy)}
+        component={CompeteScreen}
+        options={{ ...tab('Compete', Trophy), header: renderCompeteHeader }}
       />
       <Tab.Screen
         name="ProgressTab"

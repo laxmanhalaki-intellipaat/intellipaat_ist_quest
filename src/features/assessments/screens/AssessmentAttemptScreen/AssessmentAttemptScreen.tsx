@@ -31,6 +31,10 @@ import {
 } from '@ui';
 import { assessmentsApi } from '../../api/assessments.api';
 import { DialogFrame } from '../../components/DialogFrame';
+import {
+  LevelCheckQuestion,
+  type SaveState,
+} from '../../components/LevelCheckQuestion';
 import { PButton, SegmentTabs, useProto } from '../../components/proto';
 import { useNow } from '../../hooks/useNow';
 import { selectAttempt } from '../../store/assessments.selectors';
@@ -57,7 +61,7 @@ type Route = RouteProp<
   'AssessmentAttempt'
 >;
 
-/** Full-screen timed paper (prototype `attempt`): autosaves every answer and resumes where you left off. */
+/** Full-screen timed paper (prototype `attempt`): autosaves every answer and resumes where you left off. "Find my level" (`diagnostic`) has its own question layout. */
 export function AssessmentAttemptScreen() {
   const styles = useStyles();
   const p = useProto();
@@ -83,6 +87,8 @@ export function AssessmentAttemptScreen() {
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const leaving = useRef(false);
+  /** per question: whether the chosen answer reached the server */
+  const [saves, setSaves] = useState<Record<number, SaveState>>({});
 
   // Keep the timer, answers saved on another device and the submitted state
   // in step with the server.
@@ -111,6 +117,7 @@ export function AssessmentAttemptScreen() {
         dispatch(appSwitched({ id }));
       } else if (s === 'active' && away) {
         away = false;
+        if (diagnostic) return;
         toast.neutral(
           'Tab switch noted. A person reviews it; it never fails you on its own',
           { placement: 'bottom' },
@@ -118,7 +125,7 @@ export function AssessmentAttemptScreen() {
       }
     });
     return () => sub.remove();
-  }, [running, id, dispatch]);
+  }, [running, id, dispatch, diagnostic]);
 
   // Hardware back / swipe while running → same "Leave the assessment?" dialog.
   useEffect(
@@ -176,9 +183,9 @@ export function AssessmentAttemptScreen() {
 
   const toAssessments = (tab?: 'completed') => {
     leaving.current = true;
-    navigation.navigate('Main', {
-      screen: 'LearnTab',
-      params: { screen: 'Assessments', params: tab ? { tab } : undefined },
+    // back to the list this paper was opened from, not a second copy of it
+    navigation.navigate('Assessments', tab ? { tab } : undefined, {
+      pop: true,
     });
   };
 
@@ -190,7 +197,7 @@ export function AssessmentAttemptScreen() {
     >
       <View style={styles.exitPad}>
         <Text variant="headline" style={styles.mb8}>
-          Leave the assessment?
+          {diagnostic ? 'Leave the level check?' : 'Leave the assessment?'}
         </Text>
         <Text variant="bodyLarge" color="textSecondary" style={styles.exitText}>
           Your answers are saved, but the timer keeps running while you are
@@ -261,10 +268,10 @@ export function AssessmentAttemptScreen() {
           >
             {total > 0 ? `You answered ${answered} of ${total}. ` : ''}
             {diagnostic
-              ? 'Your suggested starting levels are ready. They never change a verified level.'
+              ? 'Your suggested starting levels show in Find my level. They never change a verified level.'
               : "Your faculty releases the result, and you'll get a notification."}
           </Text>
-          {n > 0 ? (
+          {n > 0 && !diagnostic ? (
             <Text
               variant="caption"
               color="textSecondary"
@@ -281,7 +288,11 @@ export function AssessmentAttemptScreen() {
               variant="p"
               onPress={() => {
                 leaving.current = true;
-                navigation.navigate('Main', { screen: 'TodayTab' });
+                navigation.navigate(
+                  'Main',
+                  { screen: 'TodayTab' },
+                  { pop: true },
+                );
               }}
               testID="attempt.submitted.today"
             />
@@ -290,7 +301,7 @@ export function AssessmentAttemptScreen() {
                 label="See my suggested levels"
                 onPress={() => {
                   leaving.current = true;
-                  navigation.navigate('Diagnostic');
+                  navigation.navigate('Diagnostic', undefined, { pop: true });
                 }}
                 testID="attempt.submitted.levels"
               />
@@ -356,10 +367,15 @@ export function AssessmentAttemptScreen() {
 
   /** Picks an option and autosaves it. A failed save is sent again on submit. */
   const choose = (option: number) => {
+    const mark = (state: SaveState) =>
+      setSaves(x => ({ ...x, [index]: state }));
     dispatch(answerChosen({ id, index, option }));
+    mark('saving');
     assessmentsApi
       .saveAnswer(attempt.attemptId, q, option)
+      .then(() => mark('saved'))
       .catch((e: unknown) => {
+        mark('failed');
         if (errorCode(e) === 'qst_attempt_closed') {
           dispatch(attemptSubmitted({ id, now: Date.now(), timedOut: true }));
           toast.warning('Time is up. Your saved answers were submitted', {
@@ -372,6 +388,125 @@ export function AssessmentAttemptScreen() {
         });
       });
   };
+
+  const welcome = attempt.away ? (
+    <View style={[p.help, p.helpGr]} testID="attempt.welcome">
+      <Text variant="bodyLarge" style={p.sp}>
+        <Text variant="bodyStrong">Welcome back.</Text> Your timer kept running
+        and your paper and answers are exactly as you left them.
+      </Text>
+      <PButton
+        label="OK"
+        variant="t"
+        small
+        onPress={() => dispatch(welcomeDismissed({ id }))}
+        testID="attempt.welcome.ok"
+      />
+    </View>
+  ) : null;
+  const webOnly = q.answerable ? null : (
+    <View style={[p.help, p.helpAm]} testID="attempt.webOnly">
+      <Text variant="body" style={p.sp}>
+        This type of question can't be answered in the app. Answer it on the web
+        before time runs out.
+      </Text>
+      <PButton
+        label="Open on the web"
+        icon={ExternalLink}
+        variant="t"
+        small
+        onPress={async () => {
+          if (!(await openWebApp(questAssessmentsUrl())))
+            toast.error("Couldn't open the browser", {
+              placement: 'bottom',
+            });
+        }}
+        testID="attempt.webOnly.open"
+      />
+    </View>
+  );
+  const finishDialog = (
+    <DialogFrame
+      visible={confirmFinish}
+      onClose={() => setConfirmFinish(false)}
+      testID="attempt.finishDialog"
+    >
+      <View style={styles.finishPad}>
+        <Text variant="headline">Submit your answers?</Text>
+        <View style={styles.counts}>
+          {[
+            { label: 'Answered', value: sum.answered, color: colors.success },
+            {
+              label: 'Not answered',
+              value: sum.unanswered,
+              color: colors.danger,
+            },
+            { label: 'Flagged', value: sum.flagged, color: colors.primary },
+          ].map(c => (
+            <View key={c.label} style={[p.inner, styles.count]}>
+              <Text
+                variant="stat"
+                style={[styles.countValue, { color: c.color }]}
+              >
+                {c.value}
+              </Text>
+              <Text variant="caption" color="textSecondary">
+                {c.label}
+              </Text>
+            </View>
+          ))}
+        </View>
+        <Text variant="bodyLarge" color="textSecondary">
+          {sum.unanswered ? 'Unanswered questions score zero. ' : ''}You can't
+          change answers after submitting.
+        </Text>
+        <View style={styles.dialogActions}>
+          <PButton
+            label="Keep working"
+            onPress={() => setConfirmFinish(false)}
+            testID="attempt.finishDialog.cancel"
+          />
+          <PButton
+            label="Submit"
+            variant="p"
+            loading={submitting}
+            onPress={() => submit(false)}
+            testID="attempt.finishDialog.confirm"
+          />
+        </View>
+      </View>
+    </DialogFrame>
+  );
+
+  if (diagnostic) {
+    const states = Object.values(saves);
+    return (
+      <LevelCheckQuestion
+        question={q}
+        index={index}
+        total={total}
+        chosen={chosen}
+        timeLeft={formatClock(left)}
+        saveState={
+          states.includes('failed')
+            ? 'failed'
+            : states.includes('saving')
+            ? 'saving'
+            : 'saved'
+        }
+        onChoose={choose}
+        onBack={() => go(index - 1)}
+        onNext={() => go(index + 1)}
+        onFinish={() => setConfirmFinish(true)}
+        onExit={() => setConfirmExit(true)}
+        notice={welcome}
+        webOnly={webOnly}
+      >
+        {finishDialog}
+        {exitDialog}
+      </LevelCheckQuestion>
+    );
+  }
 
   return (
     <Screen
@@ -413,21 +548,7 @@ export function AssessmentAttemptScreen() {
       }
     >
       <View style={styles.devWrap}>
-        {attempt.away ? (
-          <View style={[p.help, p.helpGr]} testID="attempt.welcome">
-            <Text variant="bodyLarge" style={p.sp}>
-              <Text variant="bodyStrong">Welcome back.</Text> Your timer kept
-              running and your paper and answers are exactly as you left them.
-            </Text>
-            <PButton
-              label="OK"
-              variant="t"
-              small
-              onPress={() => dispatch(welcomeDismissed({ id }))}
-              testID="attempt.welcome.ok"
-            />
-          </View>
-        ) : null}
+        {welcome}
 
         <Card style={p.card} testID={`attempt.q.${index}`}>
           <View style={styles.tabs}>
@@ -457,27 +578,7 @@ export function AssessmentAttemptScreen() {
               <Text variant="caption">{q.code}</Text>
             </ScrollView>
           ) : null}
-          {q.answerable ? null : (
-            <View style={[p.help, p.helpAm]} testID="attempt.webOnly">
-              <Text variant="body" style={p.sp}>
-                This type of question can't be answered in the app. Answer it on
-                the web before time runs out.
-              </Text>
-              <PButton
-                label="Open on the web"
-                icon={ExternalLink}
-                variant="t"
-                small
-                onPress={async () => {
-                  if (!(await openWebApp(questAssessmentsUrl())))
-                    toast.error("Couldn't open the browser", {
-                      placement: 'bottom',
-                    });
-                }}
-                testID="attempt.webOnly.open"
-              />
-            </View>
-          )}
+          {webOnly}
           <View style={styles.options} accessibilityRole="radiogroup">
             {q.options.map((o, oi) => {
               const on = chosen === oi;
@@ -628,56 +729,7 @@ export function AssessmentAttemptScreen() {
         </View>
       </View>
 
-      <DialogFrame
-        visible={confirmFinish}
-        onClose={() => setConfirmFinish(false)}
-        testID="attempt.finishDialog"
-      >
-        <View style={styles.finishPad}>
-          <Text variant="headline">Submit your answers?</Text>
-          <View style={styles.counts}>
-            {[
-              { label: 'Answered', value: sum.answered, color: colors.success },
-              {
-                label: 'Not answered',
-                value: sum.unanswered,
-                color: colors.danger,
-              },
-              { label: 'Flagged', value: sum.flagged, color: colors.primary },
-            ].map(c => (
-              <View key={c.label} style={[p.inner, styles.count]}>
-                <Text
-                  variant="stat"
-                  style={[styles.countValue, { color: c.color }]}
-                >
-                  {c.value}
-                </Text>
-                <Text variant="caption" color="textSecondary">
-                  {c.label}
-                </Text>
-              </View>
-            ))}
-          </View>
-          <Text variant="bodyLarge" color="textSecondary">
-            {sum.unanswered ? 'Unanswered questions score zero. ' : ''}You can't
-            change answers after submitting.
-          </Text>
-          <View style={styles.dialogActions}>
-            <PButton
-              label="Keep working"
-              onPress={() => setConfirmFinish(false)}
-              testID="attempt.finishDialog.cancel"
-            />
-            <PButton
-              label="Submit"
-              variant="p"
-              loading={submitting}
-              onPress={() => submit(false)}
-              testID="attempt.finishDialog.confirm"
-            />
-          </View>
-        </View>
-      </DialogFrame>
+      {finishDialog}
       {exitDialog}
     </Screen>
   );

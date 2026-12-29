@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { ArrowLeft, Check, ListChecks } from 'lucide-react-native';
+import { Check, ListChecks } from 'lucide-react-native';
 import { RefreshControl, ScrollView, View } from 'react-native';
 import { useAsyncData } from '@hooks/useAsyncData';
 import { useAppSelector } from '@store/hooks';
@@ -11,6 +11,7 @@ import {
   Chip,
   EmptyState,
   ErrorState,
+  HeaderBar,
   Screen,
   Skeleton,
   Text,
@@ -18,6 +19,7 @@ import {
 } from '@ui';
 import { competeApi } from '../../api/compete.api';
 import { AppealSheet } from '../../components/AppealSheet';
+import { SectionTitle } from '../../components/SectionTitle';
 import { tagStyle } from '../../components/tagStyle';
 import { Timeline } from '../../components/Timeline';
 import type { ContestResult, ResultProblem } from '../../models/compete.types';
@@ -40,14 +42,12 @@ export function ContestResultsScreen() {
       edges={['top']}
       scroll={false}
       contentStyle={styles.screen}
-      topBar={
-        <Button
-          label="My results"
-          icon={ArrowLeft}
-          variant="outline"
-          size="sm"
-          onPress={navigation.goBack}
-          testID="results.back"
+      header={
+        <HeaderBar
+          variant="page"
+          title="Contest result"
+          onBack={navigation.goBack}
+          testID="results.header"
         />
       }
       testID="results.screen"
@@ -116,9 +116,15 @@ function Result({
   const sent = appeals.filter(a => a.startsWith(`${r.contestId}:`)).length;
 
   return (
-    <View style={styles.blocks}>
+    <View>
       <View style={styles.hd}>
-        <View style={styles.flex}>
+        <Chip
+          label={r.final ? 'Final' : 'Not final yet'}
+          tone={r.final ? 'success' : 'warning'}
+          style={tagStyle}
+          testID="results.status"
+        />
+        <View>
           <Text
             variant="display"
             accessibilityRole="header"
@@ -126,28 +132,23 @@ function Result({
           >
             {r.headline}
           </Text>
-          <Text variant="body" color="textSecondary" style={styles.sub}>
+          <Text variant="body" color="textSecondary">
             {r.subtitle}
           </Text>
         </View>
-        <Chip
-          label={r.final ? 'Final' : 'Not final yet'}
-          tone={r.final ? 'success' : 'warning'}
-          style={[tagStyle, styles.endTag]}
-          testID="results.status"
-        />
       </View>
 
       {r.stats.length ? (
-        <View style={styles.blocks} testID="results.stats">
+        <View style={styles.stats} testID="results.stats">
           {r.stats.map(s => (
             <Card
               key={s.label}
+              style={styles.flex}
               accessible
-              accessibilityLabel={`${s.label}: ${s.value}`}
+              accessibilityLabel={`${s.value}, ${s.label}`}
             >
               <Text style={styles.stat}>{s.value}</Text>
-              <Text variant="body" color="textSecondary">
+              <Text variant="caption" color="textSecondary">
                 {s.label}
               </Text>
             </Card>
@@ -155,10 +156,8 @@ function Result({
         </View>
       ) : null}
 
+      <SectionTitle title="Problem by problem" />
       <Card testID="results.problems">
-        <Text variant="cardTitle" style={styles.sec}>
-          Problem by problem
-        </Text>
         {r.problems.length === 0 ? (
           <EmptyState
             icon={ListChecks}
@@ -178,7 +177,7 @@ function Result({
         )}
         {r.weakNote ? (
           <View style={styles.help} testID="results.practise">
-            <Text style={styles.helpText}>
+            <Text variant="body" color="textSecondary">
               {`${r.weakNote} `}
               <Text
                 variant="bodyStrong"
@@ -194,14 +193,12 @@ function Result({
         ) : null}
       </Card>
 
+      <SectionTitle title="What happens next" />
       <Card testID="results.timeline">
-        <Text variant="cardTitle" style={styles.tlTitle}>
-          What happens next
-        </Text>
         <Timeline steps={r.timeline} testID="results.timeline.steps" />
       </Card>
 
-      <Card testID="results.appeal">
+      <Card style={styles.appeal} testID="results.appeal">
         <Text variant="cardTitle">Think something is wrong?</Text>
         {r.appealOptions.length ? (
           <>
@@ -287,32 +284,22 @@ const useStyles = makeStyles(t => ({
   screen: { paddingHorizontal: 0, paddingVertical: 0, gap: 0 },
   content: {
     paddingHorizontal: t.layout.screenPaddingX,
-    paddingTop: t.space.xs,
+    paddingTop: t.space.lg,
     paddingBottom: t.space.xxl,
   },
   gap: { gap: t.space.md },
-  blocks: { gap: 18 },
-  hd: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: 14,
-    marginBottom: 4,
-  },
-  sub: { marginTop: 6 },
-  endTag: { alignSelf: 'flex-end' },
+  hd: { gap: 10 },
+  stats: { flexDirection: 'row', gap: t.space.md, marginTop: t.space.lg },
   stat: {
-    ...t.typography.stat,
+    ...t.typography.statSm,
     color: t.colors.textPrimary,
   },
-  sec: { marginBottom: 14 },
-  tlTitle: { marginBottom: 15 },
-  // prototype .lrow: 14×4 padding, 14 gap, line between rows
+  appeal: { marginTop: t.space.md },
   lrow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    paddingVertical: 14,
-    paddingHorizontal: 4,
+    gap: t.space.md,
+    paddingVertical: 10,
   },
   divider: {
     borderBottomWidth: t.layout.hairline,
@@ -339,8 +326,7 @@ const useStyles = makeStyles(t => ({
     borderLeftWidth: 3,
     borderLeftColor: t.colors.secondary,
   },
-  helpText: { ...t.typography.bodyLarge, color: t.colors.textPrimary },
-  appealP: { marginTop: 6, marginBottom: 12 },
+  appealP: { marginTop: 2, marginBottom: 12 },
   sent: { marginBottom: 12 },
   closed: { marginTop: 6 },
   flex: { flex: 1 },

@@ -292,8 +292,8 @@ export function toRoom(
     members: (team?.members ?? []).map(m => m.name),
     secondsLeft: secondsUntil(c.ends_at, c.server_time),
     ruleSummary: icpc
-      ? `Solve as many problems as you can. Fewer wrong tries means a better rank. Each wrong try adds ${c.penalty_minutes} minutes.`
-      : 'Solve as many problems as you can. Each test you pass adds points.',
+      ? `Fewer wrong tries means a better rank. Each wrong try adds ${c.penalty_minutes} minutes.`
+      : 'Each test you pass adds points.',
     rule:
       c.rules_text?.trim() ||
       (icpc
@@ -346,9 +346,8 @@ export function toResult(
       ? [
           {
             value: `${r.solved} of ${problems.length}`,
-            label: 'Problems solved',
+            label: `Problems solved · ${r.penalty} min`,
           },
-          { value: `${r.penalty} min`, label: 'Total time' },
           ...(r.rank != null && total > 0
             ? [
                 {
@@ -469,9 +468,9 @@ export function toHackathonSummary(h: QuestHackathonDto): HackathonSummary {
     title: decodeHtmlEntities(h.title),
     organiser: h.organiser,
     summary: plain(h.summary),
-    format: [teamSizeLabel(h.team_min, h.team_max), modeLabel(h.mode)].join(
-      ' · ',
-    ),
+    kindLabel: h.origin === 'external' ? 'External hackathon' : 'IST hackathon',
+    teamSize: teamSizeLabel(h.team_min, h.team_max),
+    mode: modeLabel(h.mode),
     dates: hackDates(h),
     deadline: registrationLine(h),
     status: hackStatus(h.status),
@@ -564,7 +563,20 @@ function toTeam(t: QuestTeamDto, h: Detail): HackTeam {
   };
 }
 
-/** The "How it runs" bars: registration, then each round. */
+/** "mentors, certificate and leaderboard are on", "" when none is. */
+function featuresOn(h: Detail): string {
+  const on = [
+    h.mentor_enabled ? 'mentors' : '',
+    h.certificate_enabled ? 'certificate' : '',
+    h.leaderboard_enabled ? 'leaderboard' : '',
+  ].filter(Boolean);
+  if (!on.length) return '';
+  const list =
+    on.length > 1 ? `${on.slice(0, -1).join(', ')} and ${on.at(-1)}` : on[0];
+  return `${list} ${on.length > 1 || on[0] === 'mentors' ? 'are' : 'is'} on`;
+}
+
+/** The "How it runs" timeline: registration, then each round. */
 function toStages(h: Detail, rounds: HackRound[]): HackStage[] {
   const regOpen = h.status === 'registration_open';
   const regNotYet = ['published', 'upcoming', 'draft'].includes(h.status);
@@ -596,7 +608,11 @@ export function toHackathonDetail(h: Detail): Hackathon {
     id: String(h.id),
     slug: h.slug,
     title: summary.title,
-    intro: [summary.dates, summary.format].filter(Boolean).join(' · '),
+    kindLabel: summary.kindLabel,
+    mode: summary.mode,
+    intro: [summary.dates, summary.teamSize, featuresOn(h)]
+      .filter(Boolean)
+      .join(' · '),
     description: plain(h.description) || summary.summary,
     rules: plain(h.rules_text),
     organiser: h.organiser,
@@ -625,11 +641,6 @@ export function toHackathonDetail(h: Detail): Hackathon {
         : []),
       ...(h.organiser ? [{ label: 'Organiser', value: h.organiser }] : []),
     ],
-    features: [
-      h.mentor_enabled ? 'Mentors' : '',
-      h.certificate_enabled ? 'Certificate' : '',
-      h.leaderboard_enabled ? 'Leaderboard' : '',
-    ].filter(Boolean),
     tracks: [...h.tracks]
       .sort((a, b) => a.ordinal - b.ordinal)
       .map(t => ({

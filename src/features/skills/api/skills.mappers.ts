@@ -88,7 +88,6 @@ export function toSkill(dto: QuestSkillDto, index: number): Skill {
   const focus = dto.focus;
   const steps = focus?.steps ?? [];
   const pending = steps.filter(s => s.mandatory && !s.met);
-  const practice = steps.find(s => s.type === 'problem_count');
   const due = dto.target_due_at
     ? toIst(dto.target_due_at).format('D MMM')
     : null;
@@ -138,15 +137,6 @@ export function toSkill(dto: QuestSkillDto, index: number): Skill {
         ? String(t.practice_problem_id)
         : '',
     })),
-    gates: {
-      practiceProgress:
-        practice?.need != null
-          ? `${Math.min(practice.value ?? 0, practice.need)} of ${
-              practice.need
-            } problems solved`
-          : null,
-      quizPassedOn: null,
-    },
     progressPct: Math.round(focus?.pct ?? dto.next_level_pct ?? 0),
     progressNote: [
       due && goal > level ? `Goal L${goal} by ${due}` : null,
@@ -181,6 +171,14 @@ const BLOCKED: Record<string, string> = {
   qst_closed: 'This check has closed.',
 };
 
+/** "2:17" between two server times; null when they make no sense. */
+function duration(from: string, to: string): string | null {
+  const s = Math.round((Date.parse(to) - Date.parse(from)) / 1000);
+  return s > 0
+    ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+    : null;
+}
+
 /** GET /quest/diagnostic (+ mastery for skill keys and level names) → the screen's state. */
 export function toDiagnostic(
   dto: QuestDiagnosticStateDto,
@@ -195,6 +193,7 @@ export function toDiagnostic(
       d?.skills.find(x => x.id === r.skill_id)?.name ||
       (m ? shortName(m.title) : 'Skill');
     const level = r.suggested_level;
+    const tested = (r.levels ?? []).filter(l => l.max > 0);
     return {
       skillId: m?.key ?? null,
       skill: name,
@@ -203,10 +202,11 @@ export function toDiagnostic(
         r.level_label ??
         m?.levels.find(l => l.level_no === level)?.label ??
         null,
-      detail: (r.levels ?? [])
-        .filter(l => l.max > 0)
-        .map(l => `L${l.level} ${l.score}/${l.max}`)
-        .join(' · '),
+      score: tested.reduce((n, l) => n + l.score, 0),
+      maxScore: tested.reduce((n, l) => n + l.max, 0),
+      toImprove: tested.filter(l => !l.passed).map(l => l.level),
+      goal: m?.target_level ?? null,
+      detail: tested.map(l => `L${l.level} ${l.score}/${l.max}`).join(' · '),
       confidenceNote:
         r.confidence && r.confidence !== 'high'
           ? `${r.confidence[0].toUpperCase()}${r.confidence.slice(
@@ -247,5 +247,12 @@ export function toDiagnostic(
       ? BLOCKED[d.blocked_reason] ?? "You can't take this check right now."
       : null,
     suggestions,
+    // results are the latest per skill, so they can come from an older attempt
+    timeTaken:
+      d?.attempt?.submitted_at &&
+      dto.results.every(r => r.attempt_id === d.attempt?.id)
+        ? duration(d.attempt.started_at, d.attempt.submitted_at)
+        : null,
+    canRetake: !!d?.can_start,
   };
 }

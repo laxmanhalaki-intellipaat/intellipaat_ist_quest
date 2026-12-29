@@ -92,24 +92,14 @@ export function AccountScreen() {
             icon={ClipboardCheck}
             title="Assessments"
             divider
-            onPress={() =>
-              navigation.navigate('Main', {
-                screen: 'LearnTab',
-                params: { screen: 'Assessments' },
-              })
-            }
+            onPress={() => navigation.navigate('Assessments')}
             testID="account.row.assessments"
           />
           <MenuRow
             icon={GitPullRequest}
             title="Programs"
             divider
-            onPress={() =>
-              navigation.navigate('Main', {
-                screen: 'CompeteTab',
-                params: { screen: 'Programs' },
-              })
-            }
+            onPress={() => navigation.navigate('Programs')}
             testID="account.row.programs"
           />
           <MenuRow

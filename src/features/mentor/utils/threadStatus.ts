@@ -17,12 +17,16 @@ export const THREAD_STATUS: Record<
 export const isClosed = (t: MentorThread) =>
   t.status === 'done' || t.status === 'solved';
 
-/** Open items count shown on the Tasks / Questions tabs. */
+/**
+ * Counts on the Tasks / Questions tabs, as on the web: tasks waiting for the
+ * student (not in review or done), and questions with a new reply.
+ */
 export function openCounts(threads: MentorThread[]) {
   return {
-    tasks: threads.filter(t => t.type === 'task' && !isClosed(t)).length,
-    questions: threads.filter(t => t.type === 'question' && !isClosed(t))
-      .length,
+    tasks: threads.filter(
+      t => t.type === 'task' && !isClosed(t) && t.status !== 'review',
+    ).length,
+    questions: threads.filter(t => t.type === 'question' && t.unread).length,
   };
 }
 

@@ -5,7 +5,6 @@ import { Controller } from 'react-hook-form';
 import {
   Image,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   View,
   type TextInputInstance,
@@ -35,10 +34,8 @@ export function SignInScreen() {
       edges={['top', 'bottom']}
       testID="signin.screen"
     >
-      <KeyboardAvoidingView
-        style={styles.flex}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
+      {/* Android too: edge-to-edge means the window no longer resizes for the keyboard */}
+      <KeyboardAvoidingView style={styles.flex} behavior="padding">
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"

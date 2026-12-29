@@ -38,25 +38,22 @@ function runningContest() {
 }
 
 describe('ContestRoomScreen', () => {
-  it('shows the clock, problems, frozen scoreboard and you in the standings', async () => {
+  it('shows the clock, problems, and you in the frozen standings', async () => {
     runningContest();
     await renderWithProviders(<ContestRoomScreen />);
     expect(await screen.findByTestId('room.clock')).toHaveTextContent(
-      '00:30:00',
+      '0:30:00',
       { exact: false },
     );
     expect(screen.getByTestId('room.team')).toHaveTextContent('Solo', {
       exact: false,
     });
-    expect(screen.getByTestId('room.problems.header')).toHaveTextContent(
-      '2 solved',
-      { exact: false },
-    );
     expect(screen.getByTestId('room.problem.A')).toHaveTextContent(
       'Solved at 18 min · 1 wrong try',
       { exact: false },
     );
-    expect(screen.getByText('Paused')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Standings'));
+    expect(screen.getByText(/^Frozen at \d+ min left/)).toBeTruthy();
     expect(screen.getByText('Test Student (you)')).toBeTruthy();
   });
 
@@ -71,13 +68,12 @@ describe('ContestRoomScreen', () => {
     });
   });
 
-  it('shows full standings with per-problem cells and legend', async () => {
+  it('shows every team in the standings', async () => {
     await renderWithProviders(<ContestRoomScreen />);
     await screen.findByTestId('room.clock');
-    await fireEvent.press(screen.getByText('Full standings'));
+    await fireEvent.press(screen.getByText('Standings'));
     expect(screen.getByTestId('room.standings.table')).toBeTruthy();
     expect(screen.getByTestId('room.standings.table.row.4')).toBeTruthy();
-    expect(screen.getByText('Submitted after the freeze')).toBeTruthy();
   });
 
   it('before the start the scoreboard (409 qst_not_started) is empty, not an error', async () => {
@@ -85,7 +81,7 @@ describe('ContestRoomScreen', () => {
     await renderWithProviders(<ContestRoomScreen />);
     await screen.findByTestId('room.clock');
     expect(screen.queryByTestId('room.error')).toBeNull();
-    await fireEvent.press(screen.getByText('Full standings'));
+    await fireEvent.press(screen.getByText('Standings'));
     expect(screen.getByTestId('room.standings.empty')).toBeTruthy();
   });
 });

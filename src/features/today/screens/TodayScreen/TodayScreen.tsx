@@ -89,7 +89,7 @@ export function TodayScreen() {
         {d.weeklyGoal ? (
           <WeeklyGoalCard
             goal={d.weeklyGoal}
-            onFindProblem={() => go({ kind: 'practice' })}
+            onFindProblem={() => go({ kind: 'practice', tab: 'all' })}
           />
         ) : null}
 

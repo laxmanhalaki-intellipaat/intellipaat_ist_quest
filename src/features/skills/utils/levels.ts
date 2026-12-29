@@ -1,9 +1,4 @@
-import type {
-  Gate,
-  Skill,
-  TopicRow,
-  UnlockOrder,
-} from '../models/skills.types';
+import type { Skill, TopicRow } from '../models/skills.types';
 
 /** L1 – L6 names (prototype `LV`). */
 export const LEVELS = [
@@ -40,63 +35,13 @@ export function levelState(skill: Skill, level: number): LevelState {
   return level === currentLevel(skill) ? 'current' : 'locked';
 }
 
-/** The 4 steps to verify level `sel` (prototype `gates`). */
-export function levelGates(skill: Skill, sel: number): Gate[] {
-  const verified = skill.level >= sel;
-  const isCurrent = sel === currentLevel(skill);
-  if (isCurrent && skill.steps?.length) return skill.steps;
-  const quizDone = verified || (isCurrent && !!skill.gates.quizPassedOn);
-  return [
-    {
-      title: 'Practice the topics',
-      status: verified ? 'done' : isCurrent ? 'now' : 'locked',
-      detail: verified
-        ? 'Done'
-        : isCurrent
-        ? skill.gates.practiceProgress ?? 'Keep going on the topics below'
-        : `Opens after L${sel - 1}`,
-      help: 'Solve the required problems for each topic. Optional ones help but are not needed.',
-    },
-    {
-      title: 'Pass the topic quiz',
-      status: quizDone ? 'done' : 'locked',
-      detail: verified
-        ? 'Passed'
-        : quizDone
-        ? `Passed on ${skill.gates.quizPassedOn}`
-        : 'After practice',
-      help: 'A short quiz to check you understood each topic.',
-    },
-    {
-      title: 'Pass the level test',
-      status: verified ? 'done' : 'locked',
-      detail: verified ? 'Passed' : 'Unlocks after practice',
-      help: 'A timed test in Code Lab. You can retake it up to 3 times a semester.',
-    },
-    {
-      title: 'Project review by faculty',
-      status: verified ? 'done' : 'locked',
-      detail: verified ? 'Approved' : 'After the level test',
-      help: 'Your faculty reviews one small project. Then the level is verified.',
-    },
-  ];
-}
-
-/** Topics as shown for the selected level. */
-export function topicRows(skill: Skill, sel: number): TopicRow[] {
-  const verified = sel <= skill.level;
-  const isCurrent = sel === currentLevel(skill);
-  return skill.topics.map(tp => {
-    const shown = verified ? tp.required : isCurrent ? tp.solved : 0;
-    const lockedForLevel =
-      sel > currentLevel(skill) || (tp.locked && isCurrent);
-    return {
-      ...tp,
-      shown,
-      done: !lockedForLevel && shown >= tp.required,
-      lockedForLevel,
-    };
-  });
+/** Topics of the level being worked on (the only level the server sends them for). */
+export function topicRows(skill: Skill): TopicRow[] {
+  return skill.topics.map(tp => ({
+    ...tp,
+    // a topic can have no problems yet: that isn't "done"
+    done: !tp.locked && tp.required > 0 && tp.solved >= tp.required,
+  }));
 }
 
 export type NextStep = {
@@ -122,21 +67,3 @@ export function nextStep(skill: Skill, sel: number): NextStep {
     action: 'goToCurrent',
   };
 }
-
-export const UNLOCK_ORDER: Record<
-  UnlockOrder,
-  { label: string; note: string }
-> = {
-  mixed: {
-    label: 'Mixed',
-    note: 'Practise in order, but you may try a higher level test once its practice is done.',
-  },
-  inOrder: {
-    label: 'In order',
-    note: 'Levels open one after another: finish one level to start the next.',
-  },
-  anyOrder: {
-    label: 'Test any time',
-    note: 'You may take any level test when you feel ready.',
-  },
-};

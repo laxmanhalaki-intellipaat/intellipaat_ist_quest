@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { makeStyles } from '@theme';
 import { Text, Touchable } from '@ui';
 import type { Skill } from '../../models/skills.types';
@@ -11,7 +11,7 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-/** One tab per skill: colour, full name, level and goal. Scrolls sideways. */
+/** One pill per skill. Scrolls sideways. */
 export function SkillTabs({ skills, selectedId, onSelect }: Props) {
   const styles = useStyles();
   return (
@@ -38,15 +38,13 @@ export function SkillTabs({ skills, selectedId, onSelect }: Props) {
             style={[styles.tab, on && styles.tabOn]}
             testID={`learn.skillTab.${s.id}`}
           >
-            <View style={[styles.swatch, { backgroundColor: s.color }]} />
-            <View>
-              <Text variant="subtitle" numberOfLines={1}>
-                {s.fullName}
-              </Text>
-              <Text variant="caption" color="textSecondary">
-                {levelLabel(s.level, s)} · goal L{s.goal}
-              </Text>
-            </View>
+            <Text
+              variant="tab"
+              color={on ? 'primary' : 'textBody'}
+              numberOfLines={1}
+            >
+              {s.fullName}
+            </Text>
           </Touchable>
         );
       })}
@@ -55,23 +53,19 @@ export function SkillTabs({ skills, selectedId, onSelect }: Props) {
 }
 
 const useStyles = makeStyles(t => ({
-  // prototype .sktabs: 10 apart, 20 below
-  scroll: { marginHorizontal: -t.layout.screenPaddingX, marginBottom: 8 },
-  row: { gap: 10, paddingHorizontal: t.layout.screenPaddingX },
-  // .skt: white, 1px line border (purple when on), r14, 10/16/10/12 padding
+  scroll: { marginHorizontal: -t.layout.screenPaddingX },
+  row: { gap: t.space.sm, paddingHorizontal: t.layout.screenPaddingX },
   tab: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    minHeight: 56,
-    paddingVertical: 10,
-    paddingLeft: 12,
-    paddingRight: t.space.lg,
-    borderRadius: 14,
+    height: 34,
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+    borderRadius: t.radii.pill,
     borderWidth: 1,
     borderColor: t.colors.border,
     backgroundColor: t.colors.surface,
   },
-  tabOn: { borderColor: t.colors.secondary },
-  swatch: { width: 12, height: 36, borderRadius: 6 },
+  tabOn: {
+    borderColor: t.colors.primaryBorder,
+    backgroundColor: t.colors.primarySoft,
+  },
 }));

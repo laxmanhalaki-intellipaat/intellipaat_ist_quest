@@ -50,15 +50,31 @@ describe('DiagnosticScreen', () => {
     await renderWithProviders(<DiagnosticScreen />);
     expect(
       await screen.findByTestId('diagnostic.result.title'),
-    ).toHaveTextContent('Start Python at L1 and SQL at L1');
+    ).toHaveTextContent('Diagnostic result');
+    expect(screen.getByText('Your result')).toBeTruthy();
+    expect(screen.getByTestId('diagnostic.result.summary')).toHaveTextContent(
+      /You scored 0 of 10/,
+    );
+    expect(
+      screen.getByTestId('diagnostic.score.demo-python'),
+    ).toHaveTextContent(/0 \/ 5.*0%/);
+    expect(screen.getByTestId('diagnostic.areas')).toHaveTextContent(
+      /Level 1 · Python/,
+    );
+    // the only attempt is used
+    expect(screen.queryByTestId('diagnostic.retake')).toBeNull();
     expect(
       screen.getByTestId('diagnostic.suggest.demo-python'),
-    ).toHaveTextContent(/Start at L1 Beginner/);
+    ).toHaveTextContent(/PythonL1 Beginner/);
     await fireEvent.press(screen.getByTestId('diagnostic.suggest.demo-sql'));
-    expect(mockNavigate).toHaveBeenCalledWith('Main', {
-      screen: 'LearnTab',
-      params: { screen: 'Learn', params: { skillId: 'demo-sql' } },
-    });
+    expect(mockNavigate).toHaveBeenCalledWith(
+      'Main',
+      {
+        screen: 'LearnTab',
+        params: { screen: 'Learn', params: { skillId: 'demo-sql' } },
+      },
+      { pop: true },
+    );
     expect(screen.queryByTestId('diagnostic.start')).toBeNull();
   });
 

@@ -48,6 +48,18 @@ describe('PracticeScreen', () => {
     expect(screen.queryByTestId('practice.for')).toBeNull();
   });
 
+  it('opens on the tab the link asks for, again after switching tabs', async () => {
+    mockRoute.params = { tab: 'all' };
+    const { rerender } = await renderWithProviders(<PracticeScreen />);
+    expect(await screen.findByTestId('practice.all')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('practice.tabs.for'));
+    expect(screen.queryByTestId('practice.all')).toBeNull();
+    // the same link followed again: new params object, same tab
+    mockRoute.params = { tab: 'all' };
+    await rerender(<PracticeScreen />);
+    expect(await screen.findByTestId('practice.all')).toBeTruthy();
+  });
+
   it('searches and clears the catalogue', async () => {
     await renderWithProviders(<PracticeScreen />);
     await fireEvent.press(await screen.findByTestId('practice.tabs.all'));

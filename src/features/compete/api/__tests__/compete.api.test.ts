@@ -118,7 +118,9 @@ describe('hackathon mappers (real samples)', () => {
       slug: 'ist-build-sprint-2027',
       title: 'IST Build Sprint 2027',
       organiser: 'IST Quest team',
-      format: 'Teams of 2 to 4 · Hybrid',
+      kindLabel: 'IST hackathon',
+      teamSize: 'Teams of 2 to 4',
+      mode: 'Hybrid',
       dates: '28 to 29 Dec',
       deadline: 'Registration closes Sat, 26 Dec',
       status: { label: 'Registration open', tone: 'success' },
@@ -137,7 +139,9 @@ describe('hackathon mappers (real samples)', () => {
         { label: 'Teammates', value: 'Must be from your campus' },
       ]),
     );
-    expect(h.features).toEqual(['Mentors', 'Certificate', 'Leaderboard']);
+    expect(h.intro).toBe(
+      '28 to 29 Dec · Teams of 2 to 4 · mentors, certificate and leaderboard are on',
+    );
     expect(h.tracks.map(t => t.title)).toEqual([
       'Campus Life',
       'Sustainability',

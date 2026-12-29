@@ -107,18 +107,15 @@ describe('CompeteScreen', () => {
     await fireEvent.press(screen.getByText('Hackathons'));
     const card = screen.getByTestId('compete.hackathon.1');
     expect(card).toHaveTextContent('IST Build Sprint 2027', { exact: false });
-    expect(card).toHaveTextContent('By IST Quest team', { exact: false });
-    expect(card).toHaveTextContent('28 to 29 Dec · Teams of 2 to 4 · Hybrid', {
+    expect(card).toHaveTextContent('IST hackathon', { exact: false });
+    expect(card).toHaveTextContent('Teams of 2 to 4 · 28 to 29 Dec · Hybrid', {
       exact: false,
     });
     expect(card).toHaveTextContent('Registration closes Sat, 26 Dec', {
       exact: false,
     });
-    expect(card).toHaveTextContent('Mentors drop…', { exact: false });
-    expect(screen.getByTestId('compete.hackathon.1.status')).toHaveTextContent(
-      'Registration open',
-      { exact: false },
-    );
+    // the deadline says it's open, so no status tag
+    expect(screen.queryByTestId('compete.hackathon.1.status')).toBeNull();
     expect(screen.queryByTestId('compete.hackathon.1.registered')).toBeNull();
     await fireEvent.press(screen.getByTestId('compete.hackathon.1.open'));
     expect(mockNavigate).toHaveBeenCalledWith('Hackathon', {
@@ -148,7 +145,7 @@ describe('CompeteScreen', () => {
     );
   });
 
-  it('my results tab opens a result; Programs link opens Programs', async () => {
+  it('my results tab opens a result; Programs is not part of Compete', async () => {
     await renderWithProviders(<CompeteScreen />);
     await screen.findByTestId('compete.live');
     await fireEvent.press(screen.getByText('My results'));
@@ -161,10 +158,6 @@ describe('CompeteScreen', () => {
     expect(mockNavigate).toHaveBeenCalledWith('ContestResults', {
       contestId: '1',
     });
-    await fireEvent.press(screen.getByTestId('compete.programs'));
-    expect(mockNavigate).toHaveBeenCalledWith('Main', {
-      screen: 'CompeteTab',
-      params: { screen: 'Programs' },
-    });
+    expect(screen.queryByText('Programs')).toBeNull();
   });
 });

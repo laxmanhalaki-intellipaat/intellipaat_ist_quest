@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { ArrowLeft, ArrowRight, Clock, Target } from 'lucide-react-native';
+import { ArrowRight, Clock, Target } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useStartDiagnostic } from '@features/assessments';
 import { useAsyncData } from '@hooks/useAsyncData';
@@ -9,6 +9,7 @@ import {
   Button,
   Card,
   ErrorState,
+  HeaderBar,
   Screen,
   Skeleton,
   Text,
@@ -16,6 +17,7 @@ import {
 } from '@ui';
 import { skillsApi } from '../../api/skills.api';
 import { Tag } from '../../components/proto/Tag';
+import { SectionTitle } from '../../components/SectionTitle';
 import type { Diagnostic } from '../../models/skills.types';
 
 /**
@@ -46,10 +48,14 @@ export function DiagnosticScreen() {
           params: { screen: 'Learn' },
         });
   const openSkill = (skillId?: string) =>
-    navigation.navigate('Main', {
-      screen: 'LearnTab',
-      params: { screen: 'Learn', params: { skillId } },
-    });
+    navigation.navigate(
+      'Main',
+      {
+        screen: 'LearnTab',
+        params: { screen: 'Learn', params: { skillId } },
+      },
+      { pop: true },
+    );
 
   let body;
   if (q.loading && !q.data) {
@@ -74,8 +80,9 @@ export function DiagnosticScreen() {
     body = (
       <Result
         d={q.data}
+        retaking={starting}
+        onRetake={start}
         onSkill={openSkill}
-        onToday={() => navigation.navigate('Main', { screen: 'TodayTab' })}
       />
     );
   } else {
@@ -189,18 +196,13 @@ export function DiagnosticScreen() {
       contentStyle={styles.content}
       onRefresh={q.refresh}
       refreshing={q.refreshing}
-      topBar={
-        <Touchable
-          onPress={exit}
-          accessibilityRole="link"
-          style={styles.exit}
-          testID="diagnostic.exit"
-        >
-          <ArrowLeft size={16} color={colors.textLink} />
-          <Text variant="bodyStrong" color="textLink">
-            Back
-          </Text>
-        </Touchable>
+      header={
+        <HeaderBar
+          title={q.data?.state === 'done' ? 'Your result' : 'Find my level'}
+          onBack={exit}
+          variant="page"
+          testID="diagnostic.header"
+        />
       }
       testID="skills.diagnostic.screen"
     >
@@ -211,67 +213,126 @@ export function DiagnosticScreen() {
 
 type ResultProps = {
   d: Diagnostic;
+  retaking: boolean;
+  onRetake: () => void;
   onSkill: (skillId?: string) => void;
-  onToday: () => void;
 };
 
-/** Submitted: the suggested starting level per skill. */
-function Result({ d, onSkill, onToday }: ResultProps) {
+/** Submitted: score per skill, levels to improve and the suggested starting levels. */
+function Result({ d, retaking, onRetake, onSkill }: ResultProps) {
   const styles = useStyles();
+  const list = d.suggestions;
+  const score = list.reduce((n, x) => n + x.score, 0);
+  const max = list.reduce((n, x) => n + x.maxScore, 0);
+  const areas = list.flatMap(x =>
+    x.toImprove.map(level => `Level ${level} · ${x.skill}`),
+  );
   const level = (x: Diagnostic['suggestions'][number]) =>
     `L${x.level}${x.levelLabel ? ` ${x.levelLabel}` : ''}`;
   return (
-    <Card testID="diagnostic.result">
-      <Tag label="Suggestion only" tone="pu" />
+    <View testID="diagnostic.result">
+      <Tag label="Suggestion only · never changes a verified level" tone="pu" />
       <Text
         variant="display"
         accessibilityRole="header"
-        style={styles.title}
+        style={styles.resultTitle}
         testID="diagnostic.result.title"
       >
-        {d.suggestions.length
-          ? `Start ${d.suggestions
-              .map(x => `${x.skill} at L${x.level}`)
-              .join(' and ')}`
-          : 'Check submitted'}
+        {list.length ? 'Diagnostic result' : 'Check submitted'}
       </Text>
-      <Text variant="bodyLarge" color="textSecondary">
-        {d.suggestions.length
-          ? 'This helps you pick the right problems. Your verified levels stay the same until you complete each level in Learn.'
-          : 'Your suggested levels show here once your faculty releases them.'}
+      <Text
+        variant="body"
+        color="textSecondary"
+        testID="diagnostic.result.summary"
+      >
+        {!list.length
+          ? 'Your suggested levels show here once your faculty releases them.'
+          : `${
+              max > 0
+                ? `You scored ${score} of ${max}${
+                    d.timeTaken ? ` in ${d.timeTaken}` : ''
+                  }. `
+                : ''
+            }Use this to pick the right problems for you.`}
       </Text>
-      {d.suggestions.length ? (
-        <View style={styles.suggestList}>
-          {d.suggestions.map(x => (
-            <Touchable
-              key={`${x.skill}-${x.level}`}
-              onPress={() => onSkill(x.skillId ?? undefined)}
-              accessibilityRole="button"
-              accessibilityLabel={`${x.skill}: start at ${level(x)}`}
-              style={styles.suggest}
-              testID={`diagnostic.suggest.${x.skillId ?? x.skill}`}
-            >
-              <Text variant="bodyStrong">{x.skill}</Text>
-              <Text variant="body" color="textSecondary">
-                Start at {level(x)}
-              </Text>
-              {x.detail ? (
-                <Text
-                  variant="caption"
-                  color="textSecondary"
-                  testID={`diagnostic.suggest.${x.skillId ?? x.skill}.detail`}
+      {list.some(x => x.maxScore > 0) ? (
+        <View style={styles.scores}>
+          {list
+            .filter(x => x.maxScore > 0)
+            .map(x => {
+              const pct = Math.round((x.score / x.maxScore) * 100);
+              const color = pct >= 80 ? 'success' : 'primary';
+              return (
+                <Card
+                  key={x.skill}
+                  testID={`diagnostic.score.${x.skillId ?? x.skill}`}
                 >
-                  {`Score by level: ${x.detail}`}
-                </Text>
-              ) : null}
-              {x.confidenceNote ? (
-                <Text variant="caption" color="textSecondary">
-                  {x.confidenceNote}
-                </Text>
-              ) : null}
-            </Touchable>
-          ))}
+                  <Text variant="bodyStrong">{x.skill}</Text>
+                  <View style={styles.tiles}>
+                    {[
+                      ['Score', `${x.score} / ${x.maxScore}`],
+                      ['Accuracy', `${pct}%`],
+                    ].map(([label, value]) => (
+                      <View key={label} style={styles.tile}>
+                        <Text variant="caption" color="textSecondary">
+                          {label}
+                        </Text>
+                        <Text variant="headline" color={color}>
+                          {value}
+                        </Text>
+                      </View>
+                    ))}
+                  </View>
+                </Card>
+              );
+            })}
         </View>
+      ) : null}
+      {areas.length ? (
+        <>
+          <SectionTitle title="Areas to improve" />
+          <View style={styles.areas} testID="diagnostic.areas">
+            {areas.map(label => (
+              <View key={label} style={styles.area}>
+                <Text variant="label" color="textBody">
+                  {label}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </>
+      ) : null}
+      {list.length ? (
+        <>
+          <SectionTitle title="Suggested starting levels" />
+          <Card>
+            {list.map((x, i) => (
+              <Touchable
+                key={x.skill}
+                onPress={() => onSkill(x.skillId ?? undefined)}
+                accessibilityRole="button"
+                accessibilityLabel={`${x.skill}: start at ${level(x)}`}
+                style={[styles.suggest, i > 0 && styles.divider]}
+                testID={`diagnostic.suggest.${x.skillId ?? x.skill}`}
+              >
+                <View style={styles.flex}>
+                  <Text variant="caption" color="textSecondary">
+                    {x.skill}
+                  </Text>
+                  <Text variant="cardTitle">{level(x)}</Text>
+                  {x.confidenceNote ? (
+                    <Text variant="caption" color="textSecondary">
+                      {x.confidenceNote}
+                    </Text>
+                  ) : null}
+                </View>
+                <Text variant="caption" color="textSecondary">
+                  {x.goal ? `Your class goal is L${x.goal}` : 'No class goal'}
+                </Text>
+              </Touchable>
+            ))}
+          </Card>
+        </>
       ) : null}
       <View style={styles.actions}>
         <Button
@@ -280,26 +341,24 @@ function Result({ d, onSkill, onToday }: ResultProps) {
           onPress={() => onSkill()}
           testID="diagnostic.seePlan"
         />
-        <Button
-          label="Back to Today"
-          variant="outline"
-          onPress={onToday}
-          testID="diagnostic.today"
-        />
+        {d.canRetake ? (
+          <Button
+            label="Take it again"
+            variant="outline"
+            loading={retaking}
+            onPress={onRetake}
+            testID="diagnostic.retake"
+          />
+        ) : null}
       </View>
-    </Card>
+    </View>
   );
 }
 
 const useStyles = makeStyles(t => ({
-  content: { paddingTop: t.space.xs, paddingBottom: t.space.xxl },
+  content: { paddingTop: 14, paddingBottom: t.space.xxl },
   gap: { gap: t.layout.cardGap },
-  exit: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: t.space.xs,
-    alignSelf: 'flex-start',
-  },
+  flex: { flex: 1 },
   title: { marginTop: 14, marginBottom: t.space.sm },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   paras: { gap: t.space.sm, marginTop: t.space.md },
@@ -310,19 +369,36 @@ const useStyles = makeStyles(t => ({
     marginTop: t.space.md,
   },
   blocked: { marginTop: t.space.md },
-  suggestList: { gap: 18, marginVertical: 18 },
-  // the prototype's inner `.card.pad` with no shadow
+  resultTitle: { marginTop: t.space.md, marginBottom: 4 },
+  scores: { gap: t.space.md, marginTop: 14 },
+  tiles: { flexDirection: 'row', gap: t.space.sm, marginTop: 10 },
+  tile: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: t.colors.border,
+  },
+  areas: { flexDirection: 'row', flexWrap: 'wrap', gap: t.space.sm },
+  area: {
+    paddingVertical: 7,
+    paddingHorizontal: 14,
+    borderRadius: t.radii.pill,
+    borderWidth: 1,
+    borderColor: t.colors.border,
+    backgroundColor: t.colors.surface,
+  },
   suggest: {
-    paddingVertical: t.layout.cardPaddingY,
-    paddingHorizontal: t.layout.cardPaddingX,
-    borderRadius: t.radii.lg,
-    backgroundColor: t.colors.surfaceMuted,
-    gap: 4,
-  },
-  actions: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-    marginTop: t.space.lg,
+    alignItems: 'center',
+    gap: t.space.md,
+    paddingVertical: 11,
   },
+  divider: {
+    borderTopWidth: t.layout.hairline,
+    borderTopColor: t.colors.border,
+  },
+  actions: { gap: 10, marginTop: t.space.lg },
 }));

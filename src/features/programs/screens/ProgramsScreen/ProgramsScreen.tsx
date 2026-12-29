@@ -36,7 +36,8 @@ const INTRO =
   'Mentored tracks for college students and working professionals. Learn by doing real work, a few hours a week, with a mentor who reviews everything you submit.';
 
 /**
- * Compete → Programs (prototype V.programs): Explore (continue banner, filters,
+ * Programs (prototype V.programs; opened from the avatar menu, Today,
+ * notifications and mentor threads): Explore (continue banner, filters,
  * program cards, FAQ) and My program (GSoC dashboard / the ICPC page). A card
  * opens the Program screen (details, apply, my application).
  */
@@ -56,6 +57,9 @@ export function ProgramsScreen() {
     setMineId(id);
     setTab('mine');
   };
+  /** Opened by a link with the app closed (istquest://github), nothing is behind it. */
+  const leave = () =>
+    navigation.canGoBack() ? navigation.goBack() : navigation.navigate('Main');
   const openProgram = (p: Program) =>
     navigation.navigate('Program', { programId: String(p.sourceId ?? p.id) });
   /** In the program or in selection: My program (GSoC / ICPC); else the Program screen. */
@@ -116,7 +120,13 @@ export function ProgramsScreen() {
 
         <View style={styles.listHead}>
           <Text style={T.h2}>All programs</Text>
-          <View style={styles.chips}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.chipsScroll}
+            contentContainerStyle={styles.chips}
+            testID="programs.filters"
+          >
             {FILTERS.map(([key, label]) => {
               const on = key === filter;
               return (
@@ -133,7 +143,7 @@ export function ProgramsScreen() {
                 </Touchable>
               );
             })}
-          </View>
+          </ScrollView>
         </View>
 
         <View style={styles.grid}>
@@ -189,7 +199,7 @@ export function ProgramsScreen() {
 
   return (
     <Screen
-      edges={[]}
+      edges={['top']}
       scroll={false}
       contentStyle={styles.screen}
       topBar={
@@ -199,7 +209,9 @@ export function ProgramsScreen() {
             onPress={() => setTab('explore')}
             testID="programs.allPrograms"
           />
-        ) : undefined
+        ) : (
+          <BackButton label="Back" onPress={leave} testID="programs.back" />
+        )
       }
       testID="programs.screen"
     >
@@ -279,7 +291,9 @@ const styles = StyleSheet.create({
   onPurple: { color: P.card },
   onPurpleMut: { color: 'rgba(255, 255, 255, 0.85)', marginTop: 4 },
   listHead: { gap: 12, marginBottom: 14 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  // one row that scrolls sideways, out to the screen edges
+  chipsScroll: { marginHorizontal: -16 },
+  chips: { flexDirection: 'row', gap: 8, paddingHorizontal: 16 },
   chip: {
     height: 32,
     paddingHorizontal: 14,

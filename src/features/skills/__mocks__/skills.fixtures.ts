@@ -29,10 +29,7 @@ export function buildSkills(): Skill[] {
         t('Modules & packaging', 0, 4),
         t('Testing with unittest', 0, 4, true),
       ],
-      gates: {
-        practiceProgress: '18 of 24 problems solved',
-        quizPassedOn: '24 Nov',
-      },
+      steps: [],
       progressPct: 62,
       progressNote: 'About 9 hours left · +200 XP when verified',
       goalInfo: {
@@ -67,7 +64,7 @@ export function buildSkills(): Skill[] {
         t('Binary search', 0, 6),
         t('Recursion', 0, 6, true),
       ],
-      gates: { practiceProgress: null, quizPassedOn: null },
+      steps: [],
       progressPct: 35,
       progressNote: 'About 14 hours left · +150 XP when verified',
       goalInfo: {
@@ -101,7 +98,7 @@ export function buildSkills(): Skill[] {
         t('Streams API', 0, 6),
         t('Concurrency basics', 0, 5, true),
       ],
-      gates: { practiceProgress: null, quizPassedOn: null },
+      steps: [],
       progressPct: 0,
       progressNote: 'Optional · +250 XP when verified',
       goalInfo: {
@@ -128,7 +125,7 @@ export function buildSkills(): Skill[] {
         t('Joins', 0, 8),
         t('Aggregation', 0, 6, true),
       ],
-      gates: { practiceProgress: null, quizPassedOn: null },
+      steps: [],
       progressPct: 0,
       progressNote: 'About 6 hours to finish L1',
       goalInfo: { goal: 'L1 Foundation', due: null, status: 'On track' },

@@ -20,9 +20,10 @@ jest.mock('@react-navigation/native', () => ({
   useRoute: () => ({
     key: 'attempt',
     name: 'AssessmentAttempt',
-    params: { assessmentId: '1' },
+    params: { assessmentId: '1', diagnostic: mockDiagnostic },
   }),
 }));
+let mockDiagnostic = false;
 
 // Assessment 1 ("Python basics quiz") is open in the real sample; the mock
 // serves the real attempt paper (one section, 10 single-choice questions).
@@ -48,6 +49,7 @@ const withAttempt = (a: Attempt) => ({
 
 beforeEach(async () => {
   jest.restoreAllMocks();
+  mockDiagnostic = false;
   mockNavigate.mockClear();
   mockGoBack.mockClear();
   resetQuestMock();
@@ -139,10 +141,11 @@ describe('AssessmentAttemptScreen', () => {
       /We noted 1 tab switch\. A person reviews/,
     );
     await fireEvent.press(screen.getByTestId('attempt.submitted.completed'));
-    expect(mockNavigate).toHaveBeenCalledWith('Main', {
-      screen: 'LearnTab',
-      params: { screen: 'Assessments', params: { tab: 'completed' } },
-    });
+    expect(mockNavigate).toHaveBeenCalledWith(
+      'Assessments',
+      { tab: 'completed' },
+      { pop: true },
+    );
   });
 
   it('shows Submitted when the server already closed the attempt', async () => {
@@ -214,9 +217,60 @@ describe('AssessmentAttemptScreen', () => {
     await renderWithProviders(<AssessmentAttemptScreen />);
     expect(screen.getByText("This assessment hasn't started")).toBeTruthy();
     await fireEvent.press(screen.getByTestId('attempt.toAssessments'));
-    expect(mockNavigate).toHaveBeenCalledWith('Main', {
-      screen: 'LearnTab',
-      params: { screen: 'Assessments', params: undefined },
+    expect(mockNavigate).toHaveBeenCalledWith('Assessments', undefined, {
+      pop: true,
+    });
+  });
+
+  describe('Find my level', () => {
+    beforeEach(() => {
+      mockDiagnostic = true;
+    });
+
+    it('one question at a time: saves, skips, goes back and finishes', async () => {
+      await renderWithProviders(
+        <AssessmentAttemptScreen />,
+        withAttempt(attempt()),
+      );
+      expect(await screen.findByText('Find my level')).toBeTruthy();
+      expect(screen.getByTestId('attempt.position')).toHaveTextContent(
+        'Question 1 of 10',
+      );
+      expect(screen.getByTestId('attempt.timer')).toHaveTextContent(/left$/);
+      expect(screen.queryByTestId('attempt.palette')).toBeNull();
+      await fireEvent.press(screen.getByTestId('attempt.skip'));
+      expect(screen.getByTestId('attempt.position')).toHaveTextContent(
+        'Question 2 of 10',
+      );
+      await fireEvent.press(screen.getByTestId('attempt.option.1'));
+      expect(screen.queryByTestId('attempt.skip')).toBeNull();
+      await waitFor(async () => expect(await saved()).toEqual({ '2': 'b' }));
+      await waitFor(() =>
+        expect(screen.getByTestId('attempt.saveState')).toHaveTextContent(
+          'Saved',
+        ),
+      );
+      await fireEvent.press(screen.getByTestId('attempt.prev'));
+      for (let i = 0; i < 9; i++)
+        await fireEvent.press(screen.getByTestId('attempt.next'));
+      await fireEvent.press(screen.getByTestId('attempt.finish'));
+      expect(screen.getByText('Submit your answers?')).toBeTruthy();
+    });
+
+    it('says when an answer did not reach the server', async () => {
+      jest
+        .spyOn(questApi, 'saveAnswers')
+        .mockRejectedValue(new Error('offline'));
+      await renderWithProviders(
+        <AssessmentAttemptScreen />,
+        withAttempt(attempt()),
+      );
+      await fireEvent.press(await screen.findByTestId('attempt.option.0'));
+      await waitFor(() =>
+        expect(screen.getByTestId('attempt.saveState')).toHaveTextContent(
+          'Not saved yet',
+        ),
+      );
     });
   });
 });

@@ -62,6 +62,9 @@ describe('HackathonScreen', () => {
       'Version 2 · updated 14 Dec',
       { exact: false },
     );
+    // resources and the full text open with "Read more"
+    expect(screen.queryByTestId('hack.problem.2.resource.1')).toBeNull();
+    await fireEvent.press(screen.getByTestId('hack.problem.2.more'));
     await fireEvent.press(screen.getByTestId('hack.problem.2.resource.1'));
     expect(openLink).toHaveBeenCalledWith(
       'https://example.test/hackathon/timetable.json',

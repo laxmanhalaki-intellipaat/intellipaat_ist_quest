@@ -1,6 +1,9 @@
 import type {
+  QuestAssignmentDto,
   QuestMentorDto,
+  QuestMentorMeetingDto,
   QuestMentorMessageDto,
+  QuestMentorMilestoneDto,
   QuestMentorQuestionDto,
   QuestMentorTaskDetailDto,
   QuestMentorThreadDto,
@@ -8,7 +11,11 @@ import type {
 import { toIst } from '@services/api/quest';
 import { initials } from '@utils/string';
 import type {
+  FacultyAssignment,
+  ItemTone,
+  MentorMeeting,
   MentorMessage,
+  MentorMilestone,
   MentorOverview,
   MentorThread,
   ThreadStatus,
@@ -155,6 +162,89 @@ function toQuestion(q: QuestionDto, now: number): MentorThread {
 }
 
 /**
+ * "24 Dec 2026, 11:30 am" (India time, as on the web). A no-break space keeps
+ * "am" / "pm" with its time when the line wraps.
+ */
+const dateTime = (iso: string) =>
+  toIst(iso).format('D MMM YYYY, h:mm[\u00A0]a');
+
+const joinParts = (...parts: (string | null | undefined)[]) =>
+  parts.filter(Boolean).join(' · ');
+
+/** An unknown status from the server: "on_hold" → "On hold". */
+const plainStatus = (s: string): [string, ItemTone] => {
+  const text = s.replace(/_/g, ' ');
+  return [text.charAt(0).toUpperCase() + text.slice(1), 'neutral'];
+};
+
+// labels and colours as on the web's My mentor page
+const MEETING_STATUS: Record<string, [string, ItemTone]> = {
+  scheduled: ['Planned', 'primary'],
+  rescheduled: ['Moved', 'warning'],
+  completed: ['Done', 'success'],
+  missed: ['Missed', 'danger'],
+  cancelled: ['Cancelled', 'neutral'],
+};
+
+const MILESTONE_STATUS: Record<string, [string, ItemTone]> = {
+  planned: ['Planned', 'neutral'],
+  in_progress: ['In progress', 'primary'],
+  submitted: ['Submitted', 'primary'],
+  approved: ['Done', 'success'],
+  missed: ['Missed', 'danger'],
+};
+
+function toMeeting(m: QuestMentorMeetingDto): MentorMeeting {
+  // still "scheduled" after its time: nobody recorded what happened
+  const past =
+    !m.upcoming && (m.status === 'scheduled' || m.status === 'rescheduled');
+  const [status, tone]: [string, ItemTone] = past
+    ? ['Past', 'neutral']
+    : MEETING_STATUS[m.status] ?? plainStatus(m.status);
+  return {
+    id: String(m.id),
+    when: dateTime(m.starts_at),
+    detail: joinParts(`${m.duration_minutes} min with ${m.mentor}`, m.cohort),
+    status,
+    tone,
+    joinUrl: m.meeting_url || null,
+  };
+}
+
+function toMilestone(m: QuestMentorMilestoneDto): MentorMilestone {
+  const [status, tone]: [string, ItemTone] = m.overdue
+    ? ['Overdue', 'danger']
+    : MILESTONE_STATUS[m.status] ?? plainStatus(m.status);
+  return {
+    id: String(m.id),
+    title: m.title,
+    detail: joinParts(
+      m.due_at ? `due ${dateTime(m.due_at)}` : 'no due date',
+      m.cohort,
+    ),
+    status,
+    tone,
+  };
+}
+
+function toFacultyAssignment(a: QuestAssignmentDto): FacultyAssignment {
+  const p = a.progress;
+  const total = p?.total ?? a.problems.length;
+  const due = p?.extended_due_at ?? a.due_at;
+  return {
+    id: String(a.id),
+    title: a.title,
+    detail: joinParts(
+      `${p?.solved ?? 0} of ${total} ${
+        total === 1 ? 'problem' : 'problems'
+      } solved`,
+      due ? `due ${dateTime(due)}` : null,
+    ),
+    done: p?.done ?? p?.status === 'completed',
+  };
+}
+
+/**
  * GET /quest/mentor → the My mentor screen. The goal, check-in and notes
  * cards are hidden and have no API; they stay empty.
  */
@@ -177,6 +267,9 @@ export function toMentorOverview(
     checkIn: { when: '', note: '', link: '' },
     lastNotes: { date: '', items: [] },
     allNotes: [],
+    meetings: (dto.meetings ?? []).map(toMeeting),
+    milestones: (dto.milestones ?? []).map(toMilestone),
+    assignments: (dto.assignments ?? []).map(toFacultyAssignment),
     threads: [
       ...dto.tasks.map(t =>
         toTask(

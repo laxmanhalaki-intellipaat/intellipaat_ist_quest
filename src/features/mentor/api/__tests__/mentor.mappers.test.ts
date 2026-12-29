@@ -39,6 +39,40 @@ describe('mentor mappers (real /quest/mentor sample)', () => {
     expect(byId['q-3'].messages[0].text).toBe('2 earlier messages');
   });
 
+  it('meetings: joinable, planned and past; older servers have none', () => {
+    const base = sample('mentor').meetings![0];
+    const o = toMentorOverview(
+      {
+        ...sample('mentor'),
+        milestones: undefined,
+        meetings: [
+          { ...base, upcoming: true, meeting_url: 'https://meet.test/a' },
+          { ...base, status: 'rescheduled', upcoming: true },
+          { ...base, status: 'on_hold' },
+        ],
+      },
+      NOW,
+    );
+    expect(o.meetings.map(m => [m.status, m.joinUrl])).toEqual([
+      ['Planned', 'https://meet.test/a'],
+      ['Moved', null],
+      ['On hold', null],
+    ]);
+    expect(o.milestones).toEqual([]);
+  });
+
+  it('an assignment is completed by `done`, or by its status', () => {
+    const a = sample('mentor').assignments[0];
+    const done = (progress: Partial<typeof a.progress>) =>
+      toMentorOverview({
+        ...sample('mentor'),
+        assignments: [{ ...a, progress: { ...a.progress, ...progress } }],
+      }).assignments[0].done;
+    expect(done({ done: true })).toBe(true);
+    expect(done({ status: 'completed' })).toBe(true);
+    expect(done({})).toBe(false);
+  });
+
   it('works without a mentor', () => {
     const o = toMentorOverview({ ...sample('mentor'), mentor: null }, NOW);
     expect(o.mentor.name).toBe('No mentor yet');

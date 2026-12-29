@@ -55,10 +55,12 @@ export function PracticeScreen() {
   const p = usePractice();
   const [tab, setTab] = useState<PracticeTabKey>(route.params?.tab ?? 'for');
 
-  const routeTab = route.params?.tab;
+  // Keyed on the params object, not the tab name: each link makes a new one, so
+  // the same link works again after the student has switched tabs here.
+  const { params } = route;
   useEffect(() => {
-    if (routeTab) setTab(routeTab);
-  }, [routeTab]);
+    if (params?.tab) setTab(params.tab);
+  }, [params]);
 
   let body;
   if (p.loading) {

@@ -195,12 +195,7 @@ export function MentorThreadScreen() {
           </Touchable>
         ) : t.programTaskId ? (
           <Touchable
-            onPress={() =>
-              navigation.navigate('Main', {
-                screen: 'CompeteTab',
-                params: { screen: 'Programs' },
-              })
-            }
+            onPress={() => navigation.navigate('Programs')}
             style={styles.headLink}
             testID="thread.openProgram"
           >

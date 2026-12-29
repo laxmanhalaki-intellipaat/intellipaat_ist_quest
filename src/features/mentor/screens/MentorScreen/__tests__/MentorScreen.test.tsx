@@ -8,7 +8,11 @@ import { MentorScreen } from '../MentorScreen';
 const mockNavigate = jest.fn();
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn() }),
+  useNavigation: () => ({
+    navigate: mockNavigate,
+    goBack: jest.fn(),
+    addListener: () => () => {},
+  }),
 }));
 
 beforeEach(() => {
@@ -26,7 +30,13 @@ describe('MentorScreen', () => {
     expect(await screen.findByTestId('mentor.card')).toHaveTextContent(
       /Ethan External Mentor/,
     );
-    expect(screen.getByTestId('mentor.tabs.tasks')).toHaveTextContent(/Tasks/);
+    expect(screen.getByTestId('mentor.tabs.tasks')).toHaveTextContent(
+      'Tasks 3',
+    );
+    // only the question with a new reply counts
+    expect(screen.getByTestId('mentor.tabs.questions')).toHaveTextContent(
+      'Questions 1',
+    );
     // task 2's thread has an unread reply from the mentor
     expect(screen.getByTestId('mentor.thread.task-2.unread')).toBeTruthy();
     expect(screen.getByTestId('mentor.thread.task-4.status')).toHaveTextContent(
@@ -45,6 +55,34 @@ describe('MentorScreen', () => {
     await fireEvent.press(screen.getByTestId('mentor.thread.q-2'));
     expect(mockNavigate).toHaveBeenCalledWith('MentorThread', {
       threadId: 'q-2',
+    });
+  });
+
+  it('shows meetings and milestones with their status', async () => {
+    await renderWithProviders(<MentorScreen />);
+    expect(await screen.findByTestId('mentor.meeting.2')).toHaveTextContent(
+      '24 Dec 2026, 11:30 am · 30 min with Farah Faculty · CL R2 GSoCPast',
+    );
+    expect(screen.getByTestId('mentor.meeting.1')).toHaveTextContent(
+      /Cancelled$/,
+    );
+    expect(screen.getByTestId('mentor.milestone.1')).toHaveTextContent(/Done$/);
+    expect(screen.getByTestId('mentor.milestone.2')).toHaveTextContent(
+      /due 18 Dec 2026, 11:59 pm · .*Overdue$/,
+    );
+  });
+
+  it('From faculty lists assignments and opens one', async () => {
+    await renderWithProviders(<MentorScreen />);
+    await fireEvent.press(await screen.findByTestId('mentor.tabs.faculty'));
+    const row = screen.getByTestId('mentor.assignment.1');
+    expect(row).toHaveTextContent(
+      /1 of 3 problems solved · due 18 Dec 2026, 11:59 pmOpen$/,
+    );
+    await fireEvent.press(row);
+    expect(mockNavigate).toHaveBeenCalledWith('Assignment', {
+      assignmentId: '1',
+      backLabel: 'My mentor',
     });
   });
 

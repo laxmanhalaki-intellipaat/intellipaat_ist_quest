@@ -488,6 +488,8 @@ export type QuestAssignmentDto = {
     solved: number;
     total: number;
     score: number;
+    /** newer servers; older ones only have `status` */
+    done?: boolean;
     extended_due_at: IsoDate | null;
     completed_at: IsoDate | null;
   };
@@ -1226,8 +1228,37 @@ export type QuestMentorDto = {
     } | null;
   }[];
   questions: QuestMentorQuestionDto[];
+  /** problems set by faculty */
   assignments: QuestAssignmentDto[];
+  /** newest first; missing on older servers */
+  meetings?: QuestMentorMeetingDto[];
+  /** across the student's programs; missing on older servers */
+  milestones?: QuestMentorMilestoneDto[];
   server_time: IsoDate;
+};
+
+export type QuestMentorMeetingDto = {
+  id: number;
+  starts_at: IsoDate;
+  duration_minutes: number;
+  /** the mentor's name */
+  mentor: string;
+  cohort: string | null;
+  /** "scheduled" | "rescheduled" | "completed" | "missed" | "cancelled" */
+  status: string;
+  upcoming: boolean;
+  /** set while the student can join */
+  meeting_url: string | null;
+};
+
+export type QuestMentorMilestoneDto = {
+  id: number;
+  title: string;
+  due_at: IsoDate | null;
+  cohort: string | null;
+  /** "planned" | "in_progress" | "submitted" | "approved" | "missed" */
+  status: string;
+  overdue: boolean;
 };
 
 export type QuestMentorMessageDto = {

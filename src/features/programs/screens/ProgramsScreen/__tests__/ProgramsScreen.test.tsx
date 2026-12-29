@@ -10,9 +10,15 @@ import { toast } from '@ui';
 import { ProgramsScreen } from '../ProgramsScreen';
 
 const mockNavigate = jest.fn();
+const mockGoBack = jest.fn();
+const mockCanGoBack = jest.fn(() => true);
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
-  useNavigation: () => ({ navigate: mockNavigate, goBack: jest.fn() }),
+  useNavigation: () => ({
+    navigate: mockNavigate,
+    goBack: mockGoBack,
+    canGoBack: mockCanGoBack,
+  }),
 }));
 jest.mock('@services/links/openLink', () => ({
   ...jest.requireActual('@services/links/openLink'),
@@ -34,6 +40,15 @@ const openIcpc = async () => {
 };
 
 describe('ProgramsScreen', () => {
+  it('goes back to where it was opened, or to the tabs from a cold link', async () => {
+    await renderWithProviders(<ProgramsScreen />);
+    await fireEvent.press(await screen.findByTestId('programs.back'));
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
+    mockCanGoBack.mockReturnValueOnce(false);
+    await fireEvent.press(screen.getByTestId('programs.back'));
+    expect(mockNavigate).toHaveBeenCalledWith('Main');
+  });
+
   it('lists the programs with status tags and the continue banner', async () => {
     await renderWithProviders(<ProgramsScreen />);
     expect(await screen.findByTestId('programs.card.gsoc')).toBeTruthy();
@@ -170,6 +185,8 @@ describe('ProgramsScreen', () => {
     const icpc = sample('icpc');
     icpc.is_icpc_student = true;
     icpc.cohorts[1].can_apply = true;
+    // the sample's own closing date (23 Dec 2026) has passed
+    icpc.cohorts[1].applications_close_at = '2099-01-01T00:00:00+00:00';
     server.use(http.get('*/quest/icpc', () => HttpResponse.json(icpc)));
     await renderWithProviders(<ProgramsScreen />);
     await openIcpc();

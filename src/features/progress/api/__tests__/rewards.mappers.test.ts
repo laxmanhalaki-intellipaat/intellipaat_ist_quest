@@ -70,10 +70,26 @@ describe('rewards mappers (real ist-core samples)', () => {
     ]);
     expect(b[2]).toMatchObject({
       icon: 'flame',
+      tone: 'primary',
       progress: 0,
-      progressLabel: '0 of 1',
+      description: 'Practised on IST Quest seven days in a row.',
     });
-    expect(b[0].description).toMatch(/Earned 13 Dec\.$/);
+    // colours follow the icon, as in the prototype: star orange, code purple
+    expect(b[0]).toMatchObject({ icon: 'star', tone: 'primary' });
+    expect(b[1]).toMatchObject({ icon: 'code', tone: 'secondary' });
+  });
+
+  it('adds the count to a locked badge that needs more than one', () => {
+    const d = sample('badges');
+    const streak = d.catalogue[2];
+    const [b] = toBadges({
+      ...d,
+      catalogue: [
+        { ...streak, progress: { current: 3, target: 10, label: '' } },
+      ],
+    });
+    expect(b.progress).toBe(30);
+    expect(b.description).toMatch(/in a row\. 3 of 10\.$/);
   });
 
   it('maps a board with the student in it, and an empty one', () => {

@@ -4,30 +4,21 @@ import { ClipboardList, Target } from 'lucide-react-native';
 import { View } from 'react-native';
 import { LearnPathCard } from '@features/learnPath';
 import { LMS_PAGES, openLms } from '@services/links/openLms';
-import { makeStyles, useTheme } from '@theme';
-import {
-  Button,
-  Card,
-  EmptyState,
-  ErrorState,
-  LinkButton,
-  Screen,
-  Skeleton,
-  Text,
-} from '@ui';
+import { makeStyles } from '@theme';
+import { Card, EmptyState, ErrorState, Screen, Skeleton, Text } from '@ui';
 import { GatesCard } from '../../components/GatesCard';
-import { GoalInfoCard } from '../../components/GoalInfoCard';
-import { LevelProgressCard } from '../../components/LevelProgressCard';
 import { LevelStepper } from '../../components/LevelStepper';
+import { LinkCard } from '../../components/LinkCard';
 import { NextStepCard } from '../../components/NextStepCard';
+import { SectionTitle } from '../../components/SectionTitle';
+import { SkillSummaryCard } from '../../components/SkillSummaryCard';
 import { SkillTabs } from '../../components/SkillTabs';
 import { TopicsCard } from '../../components/TopicsCard';
-import { UnlocksCard } from '../../components/UnlocksCard';
 import { useSkills } from '../../hooks/useSkills';
 import {
   currentLevel,
   defaultSelected,
-  levelGates,
+  levelLabel,
   nextStep,
   topicRows,
 } from '../../utils/levels';
@@ -35,13 +26,12 @@ import {
 type LearnParams = { skillId?: string } | undefined;
 
 /**
- * Learn tab (prototype `learn`): each skill has 6 levels; the stepper shows
- * where the student is, the next step, the level's topics and the 4 steps
- * that verify it.
+ * Learn tab (prototype `learn`, laid out from its Figma): each skill has 6 levels.
+ * Skill pills, summary, next step, level path, the level's topics and the steps
+ * that verify it. The page title is in the tab header.
  */
 export function LearnScreen() {
   const styles = useStyles();
-  const { colors } = useTheme();
   const navigation = useNavigation();
   const route = useRoute();
   const paramSkill = (route.params as LearnParams)?.skillId;
@@ -79,7 +69,6 @@ export function LearnScreen() {
     }
     navigation.navigate('CodeLab', { problemId: id });
   };
-  const findLevel = () => navigation.navigate('Diagnostic');
 
   let body;
   if (q.loading) {
@@ -118,72 +107,65 @@ export function LearnScreen() {
     const step = nextStep(skill, selected);
     const goalReached = skill.level >= skill.goal && selected === cur;
     body = (
-      <View style={styles.gap}>
+      <View>
         <SkillTabs
           skills={skills}
           selectedId={skill.id}
           onSelect={selectSkill}
         />
-        <LevelStepper skill={skill} selected={selected} onSelect={setLevel} />
-        {goalReached ? (
-          <View style={styles.reached} testID="learn.goalReached">
-            <Text variant="bodyLarge" style={styles.flex}>
-              <Text variant="subtitle">
-                You reached your semester goal for {skill.name}.
-              </Text>{' '}
-              Going further is optional and still earns XP.
-            </Text>
-          </View>
-        ) : null}
-        <NextStepCard
-          step={step}
-          currentLevel={cur}
-          onPractise={() => practise()}
-          onGoToCurrent={() => setLevel(null)}
-        />
-        <TopicsCard
-          skill={skill}
-          level={selected}
-          locked={selected > cur}
-          rows={topicRows(skill, selected)}
-          onPractise={row => practise(row.practiceProblemId)}
-          onStudy={() =>
-            openLms(LMS_PAGES.lesson(`${skill.fullName} L${selected}`))
-          }
-        />
-        <GatesCard level={selected} gates={levelGates(skill, selected)} />
-        <LevelProgressCard skill={skill} />
-        <GoalInfoCard skill={skill} />
-        <UnlocksCard skill={skill} />
-        <Card style={styles.check} testID="learn.findLevelCard">
-          <View style={styles.checkIcon}>
-            <Target size={20} color={colors.secondary} />
-          </View>
-          <View style={styles.flex}>
-            <Text variant="bodyStrong">Not sure where you stand?</Text>
-            <Text variant="body" color="textSecondary" style={styles.checkText}>
-              A diagnostic check from your faculty suggests a starting level. It
-              will not change your verified level.
-            </Text>
-            {skill.suggestedLevel ? (
-              <Text
-                variant="bodyStrong"
-                style={styles.checkText}
-                testID="learn.suggestedLevel"
-              >
-                {`Find my level suggested L${skill.suggestedLevel} for ${skill.name}.`}
+        <View style={styles.top}>
+          <SkillSummaryCard skill={skill} />
+          {goalReached ? (
+            <View style={styles.reached} testID="learn.goalReached">
+              <Text variant="body" style={styles.flex}>
+                <Text variant="bodyStrong">
+                  You reached your semester goal for {skill.name}.
+                </Text>{' '}
+                Going further is optional and still earns XP.
               </Text>
-            ) : null}
-            <View style={styles.link}>
-              <LinkButton
-                label="Take the level check"
-                chevron
-                onPress={findLevel}
-                testID="learn.takeCheck"
-              />
             </View>
-          </View>
-        </Card>
+          ) : null}
+          <NextStepCard
+            step={step}
+            currentLevel={cur}
+            onPractise={() => practise()}
+            onGoToCurrent={() => setLevel(null)}
+          />
+        </View>
+        <SectionTitle title="Level path" />
+        <LevelStepper skill={skill} selected={selected} onSelect={setLevel} />
+        {selected === cur ? (
+          <>
+            <SectionTitle title={`Topics in L${selected}`} />
+            <TopicsCard
+              rows={topicRows(skill)}
+              onPractise={row => practise(row.practiceProblemId)}
+              onStudy={() =>
+                openLms(LMS_PAGES.lesson(`${skill.fullName} L${selected}`))
+              }
+            />
+            {skill.steps.length ? (
+              <>
+                <SectionTitle title={`How to reach L${selected}`} />
+                <GatesCard gates={skill.steps} />
+              </>
+            ) : null}
+          </>
+        ) : (
+          // the server sends topics and steps only for the current level
+          <>
+            <SectionTitle title={levelLabel(selected, skill)} />
+            <Card testID="learn.otherLevel">
+              <Text variant="body" color="textSecondary">
+                {selected < cur
+                  ? 'You have verified this level.'
+                  : `Its topics and steps show here once you verify L${
+                      selected - 1
+                    }.`}
+              </Text>
+            </Card>
+          </>
+        )}
       </View>
     );
   }
@@ -196,63 +178,42 @@ export function LearnScreen() {
       contentStyle={styles.content}
       testID="skills.learn.screen"
     >
-      <View>
-        {/* prototype .hd: title + intro on the left, actions bottom-right */}
-        <View style={styles.hd}>
-          <View style={styles.flex}>
-            <Text variant="display" accessibilityRole="header">
-              Learn
-            </Text>
-            <Text variant="body" color="textSecondary" style={styles.intro}>
-              Each skill has 6 levels. Reach your semester goal one level at a
-              time.
-            </Text>
-          </View>
-          <View style={styles.actions}>
-            <Button
-              label="Find my level"
-              icon={Target}
-              variant="outline"
-              onPress={findLevel}
-              testID="learn.findLevel"
-            />
-            {/* not in the prototype header: the side menu that linked Assessments is now the tab bar */}
-            <Button
-              label="Assessments"
-              icon={ClipboardList}
-              variant="outline"
-              onPress={() =>
-                navigation.navigate('Main', {
-                  screen: 'LearnTab',
-                  params: { screen: 'Assessments' },
-                })
-              }
-              testID="learn.assessments"
-            />
-          </View>
-        </View>
-        {/* learning path (web "LearnPath courses"); hidden when it can't load */}
-        <LearnPathCard style={styles.pathCard} />
-        {body}
-      </View>
+      <Text variant="body" color="textSecondary">
+        Each skill has 6 levels. Reach your semester goal one level at a time.
+      </Text>
+      {body}
+      <LinkCard
+        icon={Target}
+        title="Not sure where you stand?"
+        text="A short check suggests a starting level. It never changes a verified level."
+        note={
+          skill?.suggestedLevel
+            ? `Find my level suggested L${skill.suggestedLevel} for ${skill.name}.`
+            : null
+        }
+        onPress={() => navigation.navigate('Diagnostic')}
+        testID="learn.findLevel"
+      />
+      {/* not in the Learn design: the only ways in from this tab */}
+      <LinkCard
+        icon={ClipboardList}
+        title="Assessments"
+        text="Checkpoints, semester assessments and level tests."
+        onPress={() => navigation.navigate('Assessments')}
+        testID="learn.assessments"
+      />
+      {/* learning path (web "LearnPath courses"); hidden when it can't load */}
+      <LearnPathCard />
     </Screen>
   );
 }
 
 const useStyles = makeStyles(t => ({
-  content: { paddingTop: 25, paddingBottom: t.space.xxl },
-  gap: { gap: 18 },
+  content: { paddingTop: 14, paddingBottom: t.space.xxl, gap: 14 },
+  gap: { gap: 14 },
+  top: { gap: t.space.md, marginTop: 14 },
   flex: { flex: 1 },
-  hd: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    gap: 14,
-    marginBottom: 22,
-  },
-  intro: { marginTop: 6 },
-  pathCard: { marginBottom: 18 },
-  actions: { gap: t.space.sm, alignItems: 'stretch' },
-  // .help.g: green rule on the left, 15 pt text
+  // .help.g: green rule on the left
   reached: {
     flexDirection: 'row',
     paddingVertical: 2,
@@ -260,15 +221,4 @@ const useStyles = makeStyles(t => ({
     borderLeftWidth: 3,
     borderLeftColor: t.colors.success,
   },
-  check: { flexDirection: 'row', gap: 14 },
-  checkIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 13,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: t.colors.secondarySoft,
-  },
-  checkText: { marginTop: t.space.xs, marginBottom: 10 },
-  link: { alignSelf: 'flex-start' },
 }));

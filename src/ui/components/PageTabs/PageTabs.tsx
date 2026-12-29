@@ -15,6 +15,8 @@ type Props<K extends string> = {
   tabs: PageTab<K>[];
   active: K;
   onChange: (key: K) => void;
+  /** equal tabs across the full width (2–3 short labels) instead of scrolling */
+  fill?: boolean;
   testID?: string;
 };
 
@@ -28,6 +30,7 @@ export function PageTabs<K extends string>({
   tabs,
   active,
   onChange,
+  fill,
   testID = 'tabs',
 }: Props<K>) {
   const styles = useStyles();
@@ -36,9 +39,14 @@ export function PageTabs<K extends string>({
       horizontal
       showsHorizontalScrollIndicator={false}
       style={styles.scroll}
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[styles.content, fill && styles.contentFill]}
+      scrollEnabled={!fill}
     >
-      <View style={styles.track} accessibilityRole="tablist" testID={testID}>
+      <View
+        style={[styles.track, fill && styles.trackFill]}
+        accessibilityRole="tablist"
+        testID={testID}
+      >
         {tabs.map(tab => {
           const selected = tab.key === active;
           return (
@@ -48,7 +56,11 @@ export function PageTabs<K extends string>({
               accessibilityRole="tab"
               accessibilityState={{ selected }}
               feedback="none"
-              style={[styles.tab, selected && styles.selected]}
+              style={[
+                styles.tab,
+                fill && styles.tabFill,
+                selected && styles.selected,
+              ]}
               testID={`${testID}.${tab.key}`}
             >
               <Text
@@ -75,6 +87,9 @@ export function PageTabs<K extends string>({
 const useStyles = makeStyles(t => ({
   scroll: { flexGrow: 0 },
   content: { flexGrow: 0 },
+  contentFill: { flexGrow: 1 },
+  trackFill: { flex: 1 },
+  tabFill: { flex: 1, justifyContent: 'center', paddingHorizontal: 4 },
   track: {
     flexDirection: 'row',
     gap: 2,
