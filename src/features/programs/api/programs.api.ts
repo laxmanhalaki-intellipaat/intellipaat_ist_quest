@@ -85,7 +85,7 @@ export const programsApi = {
   },
   /** POST /me/github/connect → the GitHub page to open (returns to istquest://github) */
   async githubConnectUrl(): Promise<string> {
-    return (await coreApi.githubConnect()).url;
+    return (await coreApi.githubConnect()).authorize_url;
   },
   /** Answers keyed by question index. 409 qst_closed, 422 qst_missing_answers */
   async apply(programId: string, answers: string[]): Promise<void> {

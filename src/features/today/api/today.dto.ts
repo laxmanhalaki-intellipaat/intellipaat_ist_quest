@@ -1,9 +1,10 @@
 import type {
   CoreMeDto,
+  LpDashboardDto,
+  LpPathsDto,
   QuestAssessmentDto,
   QuestHomeDto,
   QuestMentorDto,
-  QuestSkillDto,
   QuestSubmissionDto,
 } from '@services/api/quest';
 
@@ -16,8 +17,10 @@ export type TodaySourcesDto = {
   home: QuestHomeDto;
   /** GET /me: the greeting */
   me: CoreMeDto | null;
-  /** GET /quest/mastery → skills */
-  skills: QuestSkillDto[];
+  /** GET /lp/paths: the student's skills */
+  paths: LpPathsDto | null;
+  /** GET /lp/dashboard → currentSubject: the level the student is on */
+  currentLevel: LpDashboardDto['currentSubject'];
   /** GET /quest/mentor */
   mentor: QuestMentorDto | null;
   /** GET /quest/assessments → items */

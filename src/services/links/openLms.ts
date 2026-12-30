@@ -10,7 +10,6 @@ export const LMS_PAGES = {
   home: '/',
   fees: '/fees',
   help: '/help-support',
-  lesson: (topic: string) => `/search?q=${encodeURIComponent(topic)}`,
 } as const;
 
 /**

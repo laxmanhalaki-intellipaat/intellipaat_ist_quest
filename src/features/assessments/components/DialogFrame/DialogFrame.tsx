@@ -1,6 +1,13 @@
 import React, { type ReactNode } from 'react';
 import { X } from 'lucide-react-native';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { makeStyles, useTheme } from '@theme';
 import { Touchable } from '@ui';
 
@@ -30,7 +37,10 @@ export function DialogFrame({
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.root}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.root}
+      >
         <Pressable
           style={[StyleSheet.absoluteFill, styles.backdrop]}
           onPress={onClose}
@@ -44,7 +54,7 @@ export function DialogFrame({
         >
           {children}
         </View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }

@@ -5,6 +5,7 @@ import {
   type QuestRunDto,
   type QuestSubmissionDto,
 } from '@services/api/quest';
+import { verdictLabel } from '@utils/verdict';
 import type {
   LabContext,
   LabHint,
@@ -133,23 +134,6 @@ export function toSubmission(dto: QuestSubmissionDto): Submission {
     language: toLanguage(dto.runtime) ?? 'python',
     when: formatWhen(dto.submitted_at),
   };
-}
-
-const VERDICTS: Record<string, string> = {
-  accepted: 'Accepted',
-  wrong_answer: 'Wrong answer',
-  time_limit: 'Time limit exceeded',
-  memory_limit: 'Memory limit exceeded',
-  runtime_error: 'Runtime error',
-  compile_error: 'Compilation error',
-  output_limit: 'Output limit exceeded',
-  partial: 'Partially correct',
-};
-
-/** "wrong_answer" → "Wrong answer" */
-export function verdictLabel(verdict: string | null | undefined): string {
-  if (!verdict) return 'Not judged';
-  return VERDICTS[verdict] ?? cap(verdict.replace(/_/g, ' '));
 }
 
 /** A run or a submit that ends on the Error tab instead of Output. */

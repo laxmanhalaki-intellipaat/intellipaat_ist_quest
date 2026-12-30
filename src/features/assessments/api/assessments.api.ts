@@ -39,22 +39,16 @@ export const assessmentsApi = {
   },
   /**
    * POST /quest/assessments/{id}/attempts: starts an attempt, or resumes the
-   * open one. Throws the server's reason (not open yet, no attempts left…).
+   * open one. `accessCode` for papers with needsCode. Throws the server's reason (not open yet, no attempts left…).
    */
-  start: async (assessmentId: string): Promise<AttemptSession> =>
-    toAttempt(await questApi.startAttempt(assessmentId), assessmentId),
-  /**
-   * POST /quest/diagnostic ("Find my level"): starts or resumes the open
-   * diagnostic. The paper is keyed by its assessment (instance) id.
-   */
-  startDiagnostic: async (): Promise<{
-    assessmentId: string;
-    session: AttemptSession;
-  }> => {
-    const dto = await questApi.startDiagnostic();
-    const assessmentId = String(dto.instance_id);
-    return { assessmentId, session: toAttempt(dto, assessmentId) };
-  },
+  start: async (
+    assessmentId: string,
+    accessCode?: string,
+  ): Promise<AttemptSession> =>
+    toAttempt(
+      await questApi.startAttempt(assessmentId, accessCode),
+      assessmentId,
+    ),
   /** GET /quest/assessments/attempts/{attempt_id}: paper, saved answers, time. */
   attempt: async (
     assessmentId: string,

@@ -51,4 +51,20 @@ export const migrations: MigrationManifest = {
     const s = state as Persisted;
     return { ...s, progress: { privacy: null } } as PersistedState;
   },
+  /**
+   * 30 Dec 2026, Practice filters: the skill is a learning path's id
+   * (`skillId`, before: a skill name) and there is a sort order. Resets them.
+   */
+  5: (state: PersistedState) => {
+    if (!state) return state;
+    const s = state as Persisted;
+    if (!s.practice) return state;
+    return {
+      ...s,
+      practice: {
+        ...(s.practice as Record<string, unknown>),
+        filters: { query: '', difficulty: '', skillId: '', sort: '' },
+      },
+    } as PersistedState;
+  },
 };

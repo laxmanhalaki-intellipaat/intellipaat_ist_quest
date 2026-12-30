@@ -30,19 +30,19 @@ async function lockable<T>(load: () => Promise<T>): Promise<Lockable<T>> {
 
 export const learnPathApi = {
   home: async () => mapHome(await lpApi.dashboard()),
-  /** the path page: dashboard + the path's subjects + the student's paths */
-  path: async (pathId?: number | null) => {
-    const [home, journey, paths] = await Promise.all([
-      lpApi.dashboard(),
-      lpApi.journey(pathId),
+  /**
+   * The Learn tab: the student's skills (required) and the dashboard: current
+   * level, XP, comeback bonus (null when it can't load).
+   */
+  skills: async () => {
+    const [paths, home] = await Promise.all([
       lpApi.paths(),
+      lpApi.dashboard().catch(() => null),
     ]);
-    return {
-      home: mapHome(home),
-      journey: mapJourney(journey),
-      paths: mapPaths(paths),
-    };
+    return { paths: mapPaths(paths), home: home ? mapHome(home) : null };
   },
+  /** one skill with its levels */
+  journey: async (pathId: number) => mapJourney(await lpApi.journey(pathId)),
   subject: (subjectId: string | number, pathId?: number | null) =>
     lockable(async () => mapSubject(await lpApi.subject(subjectId, pathId))),
   exercise: (exerciseId: string | number, pathId?: number | null) =>
@@ -83,5 +83,5 @@ export const webExerciseUrl = (exerciseId: number, pathId?: number | null) =>
     pathId ? `?path=${pathId}` : ''
   }`;
 
-/** The web app's Learn page with the learning-path courses. */
-export const webLearnUrl = () => `${webBase()}/quest/learn?view=courses`;
+/** The web app's Learn page. */
+export const webLearnUrl = () => `${webBase()}/quest/learn`;

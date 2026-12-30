@@ -1,26 +1,28 @@
 import React from 'react';
 import { View } from 'react-native';
+import { plural } from '@features/learnPath';
 import { makeStyles } from '@theme';
-import { Text, Touchable } from '@ui';
+import { ProgressBar, Text, Touchable } from '@ui';
 import type { SkillSummary } from '../../models/today.types';
 import { Tag } from '../Tag';
 
 type Props = { skill: SkillSummary; onPress: () => void };
 
-const LEVELS = 6;
-const STRIPES = Array.from({ length: 8 });
-
-/** Prototype `.skm` tile: level, semester goal, the 6 level bars and the next step. */
+/** One Learn skill (web `.skm`): levels done, progress and the level the student is on. */
 export function SkillCard({ skill, onPress }: Props) {
   const styles = useStyles();
-  const reached = skill.level >= skill.goal;
+  const of = `of ${plural(skill.levels, 'level')} done`;
   return (
     <Touchable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${skill.name}, ${
-        skill.level ? `level ${skill.level}` : 'not started'
-      }, ${reached ? 'goal reached' : `goal level ${skill.goal}`}`}
+      accessibilityLabel={[
+        skill.name,
+        skill.started ? `${skill.levelsDone} ${of}` : 'not started',
+        skill.now ? `now: ${skill.now}` : null,
+      ]
+        .filter(Boolean)
+        .join(', ')}
       style={styles.card}
       testID={`today.skill.${skill.id}`}
     >
@@ -28,44 +30,22 @@ export function SkillCard({ skill, onPress }: Props) {
         <Text variant="bodyStrong" style={styles.flex}>
           {skill.name}
         </Text>
-        <Tag
-          label={reached ? 'Goal reached' : `Goal L${skill.goal}`}
-          tone={reached ? 'gr' : 'or'}
-        />
+        {skill.done ? <Tag label="Done" tone="gr" /> : null}
       </View>
       <Text variant="stat">
-        {skill.level ? `L${skill.level}` : 'Not started'}
-        {skill.levelName ? (
+        {skill.started ? String(skill.levelsDone) : 'Not started'}
+        {skill.started ? (
           <Text variant="body" color="textSecondary">
-            {' '}
-            {skill.levelName}
+            {` ${of}`}
           </Text>
         ) : null}
       </Text>
-      {/* .lvdots: verified = purple, levels still to reach for the goal = orange stripes */}
-      <View style={styles.dots}>
-        {Array.from({ length: LEVELS }, (_, i) => {
-          const n = i + 1;
-          const isGoal = n > skill.level && n <= skill.goal;
-          return (
-            <View
-              key={n}
-              style={[
-                styles.dot,
-                n <= skill.level && styles.done,
-                isGoal && styles.goal,
-              ]}
-            >
-              {isGoal
-                ? STRIPES.map((__, k) => <View key={k} style={styles.stripe} />)
-                : null}
-            </View>
-          );
-        })}
-      </View>
-      <Text variant="body" color="textSecondary">
-        Next: <Text variant="body">{skill.next}</Text>
-      </Text>
+      <ProgressBar value={skill.progress} width="100%" tone="secondary" />
+      {skill.now ? (
+        <Text variant="body" color="textSecondary">
+          Now: <Text variant="body">{skill.now}</Text>
+        </Text>
+      ) : null}
     </Touchable>
   );
 }
@@ -81,20 +61,4 @@ const useStyles = makeStyles(t => ({
   },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   flex: { flex: 1 },
-  dots: { flexDirection: 'row', gap: 5 },
-  dot: {
-    flex: 1,
-    height: 8,
-    borderRadius: 5,
-    flexDirection: 'row',
-    overflow: 'hidden',
-    backgroundColor: t.colors.progressTrack,
-  },
-  done: { backgroundColor: t.colors.secondary },
-  goal: { backgroundColor: 'transparent' },
-  stripe: {
-    width: 6,
-    marginRight: 3,
-    backgroundColor: t.colors.primary,
-  },
 }));

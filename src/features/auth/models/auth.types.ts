@@ -15,9 +15,6 @@ export type User = {
  */
 export type QuestAccess = 'active' | 'ineligible' | 'suspended';
 
-/** Where a first SSO visit lands: "Find my level first" or "Jump straight in". */
-export type StartChoice = 'diagnostic' | 'today';
-
 /** Shown on the SSO steps ("Active in B.Tech CSE · Semester 3 · …"). */
 export type AccessSummary = {
   status: QuestAccess;
@@ -25,8 +22,8 @@ export type AccessSummary = {
   message: string | null;
   /** "CSE-A · Year 1 · Test Campus Pune" (class · semester · college) */
   classLabel: string | null;
-  /** number of skills the academic team set as goals */
-  goalCount: number;
+  /** number of skills the student has in Learn */
+  skillCount: number;
 };
 
 /** The "Ask my campus office" request (GET /quest/access/request). */

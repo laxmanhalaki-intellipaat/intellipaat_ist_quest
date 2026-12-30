@@ -1,0 +1,72 @@
+{
+  "title": "PRAC-05 Practice: topics, assignments and submissions",
+  "description": "The three tabs load, and a topic, an assignment and a submission open.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Practice' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "Swipe the tab row to the left if needed and tap 'Topics'",
+      "type": "act"
+    },
+    {
+      "title": "Topic cards show a title, a line like '5 problem sets · 7 problems · 7 solved', a progress bar and 'Open topic', or 'No topics for you yet' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "If a topic is shown, tap its 'Open topic' button, then the first 'See problems' button",
+      "type": "act"
+    },
+    {
+      "title": "If a topic was opened, a list of problems is shown under 'x of y problems solved'",
+      "type": "assert"
+    },
+    {
+      "title": "Go back to the Practice screen and tap 'Assignments'",
+      "type": "act"
+    },
+    {
+      "title": "Assignment cards show a status such as 'New', 'Late' or 'Completed', a line like '1 of 3 solved · due …' and an 'Open' or 'Open again' button, or 'No assignments for you yet' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "Swipe the tab row to the left and tap 'My submissions'",
+      "type": "act"
+    },
+    {
+      "title": "Rows show a problem, a verdict such as 'Accepted' or 'Wrong answer', and a line like '#255 · mini quest · python', or 'No submissions yet' is shown",
+      "type": "assert"
+    },
+    {
+      "title": "If a submission is shown, tap the first one",
+      "type": "act"
+    },
+    {
+      "title": "If a submission was opened, 'Submission #' with its number, the verdict, tests, score, language and the code are shown",
+      "type": "assert"
+    }
+  ]
+}

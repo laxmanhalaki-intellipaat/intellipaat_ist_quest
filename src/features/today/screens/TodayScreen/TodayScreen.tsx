@@ -71,7 +71,7 @@ export function TodayScreen() {
             </Text>
           </View>
           <Button
-            label="My goals this semester"
+            label="My skills"
             icon={Target}
             variant="outline"
             size="sm"
@@ -102,28 +102,32 @@ export function TodayScreen() {
           />
         ) : null}
 
-        <View style={styles.sec}>
-          <Text
-            variant="headline"
-            accessibilityRole="header"
-            style={styles.flex}
-          >
-            Your skills
-          </Text>
-          <LinkButton
-            label="See all"
-            chevron
-            onPress={() => go({ kind: 'learn' })}
-            testID="today.skills.all"
-          />
-        </View>
-        {d.skills.map(s => (
-          <SkillCard
-            key={s.id}
-            skill={s}
-            onPress={() => go({ kind: 'learn', skillId: s.id })}
-          />
-        ))}
+        {d.skills.length > 0 ? (
+          <>
+            <View style={styles.sec}>
+              <Text
+                variant="headline"
+                accessibilityRole="header"
+                style={styles.flex}
+              >
+                Your skills
+              </Text>
+              <LinkButton
+                label="See all"
+                chevron
+                onPress={() => go({ kind: 'learn' })}
+                testID="today.skills.all"
+              />
+            </View>
+            {d.skills.map(s => (
+              <SkillCard
+                key={s.id}
+                skill={s}
+                onPress={() => go({ kind: 'learn', skillId: s.id })}
+              />
+            ))}
+          </>
+        ) : null}
 
         <ComingUpCard
           items={d.comingUp}

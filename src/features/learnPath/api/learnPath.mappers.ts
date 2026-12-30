@@ -127,11 +127,43 @@ export const mapPaths = (d: LpPathsDto): LpPath[] =>
     description: p.description,
     completedSubjects: p.completedSubjects,
     subjectCount: p.subjectCount,
+    percent: p.completionPercent,
     isAssigned: p.isAssigned,
+    hasProgress: p.hasProgress,
   }));
 
-const subjectRow = (s: LpSubjectSummaryDto): LpSubjectRow => ({
+/** The current skill first (web: Today's skills), the rest in server order. */
+export const currentFirst = <T extends { id: number }>(
+  paths: T[],
+  currentId: number | null | undefined,
+): T[] => [
+  ...paths.filter(p => p.id === currentId),
+  ...paths.filter(p => p.id !== currentId),
+];
+
+export const pathDone = (p: {
+  completedSubjects: number;
+  subjectCount: number;
+}) => p.subjectCount > 0 && p.completedSubjects >= p.subjectCount;
+
+/** "In progress · 1 of 3 levels done" (same words as the web). */
+export function pathStatus(p: LpPath): string {
+  if (!p.subjectCount) return 'No levels yet';
+  if (pathDone(p)) return 'All levels done';
+  const levels = plural(p.subjectCount, 'level');
+  return p.hasProgress
+    ? `In progress · ${p.completedSubjects} of ${levels} done`
+    : `Not started · ${levels}`;
+}
+
+const subjectRow = (
+  s: LpSubjectSummaryDto,
+  no: number,
+  extra: boolean,
+): LpSubjectRow => ({
   id: s.id,
+  no: s.no ?? no,
+  extra,
   name: s.name,
   description: s.description,
   completed: s.completedCount,
@@ -142,13 +174,37 @@ const subjectRow = (s: LpSubjectSummaryDto): LpSubjectRow => ({
 });
 
 export const mapJourney = (d: LpJourneyDto): LpJourney => ({
-  path: {
-    id: d.path.id,
-    name: d.path.name,
-    description: d.path.description,
-  },
-  subjects: [...d.mainFlow, ...(d.branches ?? [])].map(subjectRow),
+  path: d.path
+    ? {
+        id: d.path.id,
+        name: d.path.name,
+        description: d.path.description,
+        semester: d.path.semester?.name ?? null,
+      }
+    : null,
+  subjects: [
+    ...(d.mainFlow ?? []).map((s, i) => subjectRow(s, i + 1, false)),
+    ...(d.branches ?? []).map((s, i) =>
+      subjectRow(s, (d.mainFlow?.length ?? 0) + i + 1, true),
+    ),
+  ],
 });
+
+export const levelDone = (l: LpSubjectRow) =>
+  l.total > 0 && l.completed >= l.total;
+
+/** "You are here": the first open level with something left to do. */
+export const currentLevel = (levels: LpSubjectRow[]) =>
+  levels.find(l => !l.locked && !levelDone(l) && l.total > 0);
+
+/** The exercise to do next in a level; a skipped one only when nothing else is left. */
+export function nextExercise(s: LpSubject): LpExerciseRow | undefined {
+  const open = s.levels
+    .filter(l => !l.locked)
+    .flatMap(l => l.exercises)
+    .filter(e => e.status === 'todo' || e.status === 'skipped');
+  return open.find(e => e.status !== 'skipped') ?? open[0];
+}
 
 function exerciseStatus(e: LpExerciseSummaryDto): LpExerciseStatus {
   if (e.status === 'completed') return 'done';
@@ -171,6 +227,7 @@ export const mapSubject = (d: LpSubjectDto): LpSubject => ({
   id: d.subject.id,
   name: d.subject.name,
   pathId: d.pathId,
+  openAll: !!d.openAll,
   levels: d.difficultyLevels.map(l => ({
     key: l.key,
     name: l.name,
@@ -291,6 +348,13 @@ export function mapExercise(d: LpExerciseDto): LpExercise {
   };
 }
 
+/** Tries left; null = until passed. Without a pass mark a quiz has one try. */
+function triesLeft(d: LpQuizDto): number | null {
+  if (!d.passPercent) return d.submission ? 0 : 1;
+  if (!d.maxAttempts) return null;
+  return Math.max(0, d.maxAttempts - (d.attempts ?? 0));
+}
+
 export const mapQuiz = (d: LpQuizDto): LpQuiz => ({
   title: d.quiz.title,
   description: d.quiz.description,
@@ -312,6 +376,10 @@ export const mapQuiz = (d: LpQuizDto): LpQuiz => ({
         xp: d.submission.xp,
       }
     : null,
+  passPercent: d.passPercent ?? 0,
+  passed: d.passed ?? null,
+  canRetry: !!d.submission && d.canSubmit === true,
+  triesLeft: triesLeft(d),
 });
 
 /** "2026-12-14 11:35:38" (India time) → "14 Dec · 11:35 AM" */

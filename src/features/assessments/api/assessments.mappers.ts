@@ -28,7 +28,13 @@ const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
 function rules(dto: QuestAssessmentDto): string[] {
   return [
-    `${dto.duration_minutes} minutes. The timer keeps running even if you close the page.`,
+    ...(dto.instructions ?? '')
+      .split('\n')
+      .map(l => l.trim())
+      .filter(Boolean),
+    dto.duration_minutes
+      ? `${dto.duration_minutes} minutes. The timer keeps running even if you close the page.`
+      : `No time limit. You can work until ${when(dto.closes_at)} IST.`,
     'Every answer saves as you go.',
     'Lose connection? Come back and you get exactly the same paper.',
     'Tab switches are noted and reviewed by a person.',
@@ -45,6 +51,7 @@ export function isTodo(dto: QuestAssessmentDto): boolean {
   return (
     !dto.done &&
     dto.window !== 'closed' &&
+    dto.window !== 'cancelled' &&
     dto.attempts_used < Math.max(1, dto.max_attempts)
   );
 }
@@ -61,7 +68,7 @@ export function toAssessment(dto: QuestAssessmentDto): Assessment {
       ? `Open until ${when(dto.closes_at)} IST`
       : `${when(dto.opens_at)} IST`,
     meta: [
-      duration(dto.duration_minutes),
+      dto.duration_minutes ? duration(dto.duration_minutes) : 'No time limit',
       `${plural(dto.sections, 'section')} · ${plural(
         dto.questions,
         'question',
@@ -70,8 +77,8 @@ export function toAssessment(dto: QuestAssessmentDto): Assessment {
     ],
     inProgress: dto.in_progress,
     lockedReason: null,
-    skillId: null,
     durationMin: dto.duration_minutes,
+    needsCode: !!dto.needs_code,
     rules: rules(dto),
     diagnostic: dto.purpose === 'diagnostic',
   };
@@ -80,11 +87,29 @@ export function toAssessment(dto: QuestAssessmentDto): Assessment {
 const pct = (score: number | null, max: number | null) =>
   score != null && max ? Math.round((score / max) * 100) : null;
 
-/** Done (or closed) → Completed row. */
+/** true / false once the server decided; null: a score without a decision. */
+function qualifiedOf(state: string | null): boolean | null {
+  if (state === 'pass' || state === 'qualified') return true;
+  if (state === 'fail' || state === 'not_qualified') return false;
+  return null;
+}
+
+/** Done, closed or cancelled → Completed row. */
 export function toCompleted(dto: QuestAssessmentDto): CompletedAssessment {
   const r = dto.result;
   const date = toIst(r?.submitted_at ?? dto.closes_at).format('D MMM');
   const base = { id: String(dto.id), title: dto.title, date };
+  if (dto.window === 'cancelled' && !r?.released) {
+    return {
+      ...base,
+      result: 'Cancelled',
+      note: r
+        ? 'You submitted this one before it was cancelled'
+        : 'You had started this one before it was cancelled',
+      tone: 'neutral',
+      resultId: null,
+    };
+  }
   if (!r && !dto.done) {
     return {
       ...base,
@@ -94,11 +119,20 @@ export function toCompleted(dto: QuestAssessmentDto): CompletedAssessment {
       resultId: null,
     };
   }
-  if (!r?.released) {
+  if (!r?.released || r.result_state === 'pending') {
     return {
       ...base,
       result: 'Result not released yet',
       note: 'Your faculty releases results after checking',
+      tone: 'warning',
+      resultId: null,
+    };
+  }
+  if (r.result_state === 'withheld') {
+    return {
+      ...base,
+      result: 'Result withheld',
+      note: 'Ask your faculty about this result',
       tone: 'warning',
       resultId: null,
     };
@@ -111,23 +145,21 @@ export function toCompleted(dto: QuestAssessmentDto): CompletedAssessment {
   if (dto.purpose === 'diagnostic') {
     return {
       ...base,
-      result: 'Suggested levels ready',
+      result: 'Submitted',
       note: marks,
       tone: 'neutral',
       resultId: null,
-      diagnostic: true,
     };
   }
-  const passed = r.result_state === 'pass';
+  const passed = qualifiedOf(r.result_state);
   const p = pct(r.score, r.max_score);
+  const label =
+    passed == null ? 'Result released' : passed ? 'Qualified' : 'Not yet';
   return {
     ...base,
-    result: `${passed ? 'Qualified' : 'Not yet'}${p != null ? ` · ${p}%` : ''}`,
-    note:
-      r.score != null && r.max_score != null
-        ? `${r.score} of ${r.max_score} marks`
-        : '',
-    tone: passed ? 'success' : 'danger',
+    result: `${label}${p != null ? ` · ${p}%` : ''}`,
+    note: marks,
+    tone: passed == null ? 'neutral' : passed ? 'success' : 'danger',
     resultId: String(dto.id),
   };
 }
@@ -135,8 +167,13 @@ export function toCompleted(dto: QuestAssessmentDto): CompletedAssessment {
 /** A released result, with the pass mark, topic scores and faculty note. */
 export function toResult(dto: QuestAssessmentDto): AssessmentResult | null {
   const r = dto.result;
-  if (!r?.released) return null;
-  const qualified = r.result_state === 'pass';
+  if (
+    !r?.released ||
+    r.result_state === 'pending' ||
+    r.result_state === 'withheld'
+  )
+    return null;
+  const qualified = qualifiedOf(r.result_state);
   return {
     id: String(dto.id),
     title: dto.title,
@@ -148,17 +185,23 @@ export function toResult(dto: QuestAssessmentDto): AssessmentResult | null {
       r.score != null && r.max_score != null
         ? `${r.score} of ${r.max_score} marks`
         : `${dto.questions} questions`,
-    time: `${dto.duration_minutes} min paper`,
+    time: dto.duration_minutes
+      ? `${dto.duration_minutes} min paper`
+      : 'No time limit',
     topics: (r.by_topic ?? [])
       .filter(t => t.max > 0)
       .map(t => ({ name: t.topic, score: pct(t.score, t.max) ?? 0 })),
     facultyNote: r.faculty_note?.trim() ?? '',
-    outcome: qualified
-      ? 'Well done. This counts towards your skill level.'
-      : 'Review the topics and try the next checkpoint.',
-    next: qualified
-      ? { label: 'Back to Learn', target: 'learn' }
-      : { label: 'Practise weak topics', target: 'practice' },
+    outcome:
+      qualified == null
+        ? 'Your faculty has released your score.'
+        : qualified
+        ? 'Well done. This counts towards your skill level.'
+        : 'Review the topics and try the next checkpoint.',
+    next:
+      qualified !== false
+        ? { label: 'Back to Learn', target: 'learn' }
+        : { label: 'Practise weak topics', target: 'practice' },
   };
 }
 

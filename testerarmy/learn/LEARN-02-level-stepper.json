@@ -1,6 +1,6 @@
 {
-  "title": "LEARN-02 Level stepper",
-  "description": "Tapping verified, current and future levels changes the next step card. Runs on mock data.",
+  "title": "LEARN-02 Level path",
+  "description": "Tapping a locked level says what opens it. Runs on mock data.",
   "platform": "mobile",
   "steps": [
     {
@@ -25,31 +25,19 @@
       "type": "act"
     },
     {
-      "title": "A row of 6 level circles shows 'You are here' above level 3 and 'Intermediate' below it",
-      "type": "assert"
-    },
-    {
-      "title": "Tap the first level circle (a check mark)",
+      "title": "Tap 'Data Structures in Python' in the level path",
       "type": "act"
     },
     {
-      "title": "'Your next step' says 'L1 is verified' and a 'Verified' chip is shown",
+      "title": "'Level 2 Data Structures in Python is locked' is shown with 'Complete \"Python Foundations\" first'",
       "type": "assert"
     },
     {
-      "title": "Tap the level circle numbered 5",
+      "title": "Tap 'Python Foundations' in the level path",
       "type": "act"
     },
     {
-      "title": "'Your next step' says 'Finish L3 first' with a 'Go to L3' button",
-      "type": "assert"
-    },
-    {
-      "title": "Tap 'Go to L3'",
-      "type": "act"
-    },
-    {
-      "title": "'Topics in L3 Intermediate' is shown again",
+      "title": "A 'YOUR NEXT STEP' card is shown",
       "type": "assert"
     }
   ]

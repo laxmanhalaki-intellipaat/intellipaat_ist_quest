@@ -1,1 +1,0 @@
-export { SkillSummaryCard } from './SkillSummaryCard';

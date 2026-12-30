@@ -38,7 +38,7 @@ const MARKABLE = ['text', 'pdf', 'video'];
 
 /**
  * One learning-path exercise (/lp/exercise/{id}): reading, PDF and video
- * (content + "Mark as done"), quiz (answer once, then see the result) and
+ * (content + "Mark as done"), quiz (answer, then see the result) and
  * code (solved on the web for now).
  */
 export function ExerciseScreen() {
@@ -123,6 +123,8 @@ export function ExerciseScreen() {
           exerciseId={ex.id}
           pathId={ex.pathId}
           onSubmitted={quiz =>
+            // a quiz with a pass mark is done only once it's passed
+            (quiz.passPercent === 0 || quiz.passed) &&
             update(e => ({
               ...e,
               completed: true,

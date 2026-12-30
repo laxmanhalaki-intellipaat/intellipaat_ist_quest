@@ -21,8 +21,8 @@ export const endpoints = {
     /** GET: user, student record, unread notifications */
     me: '/me',
   },
-  skills: {
-    /** GET: skills, levels, targets (the SSO steps count the goals) */
-    mastery: '/quest/mastery',
+  learn: {
+    /** GET: the student's Learn skills (the SSO steps count them) */
+    paths: '/lp/paths',
   },
 } as const;

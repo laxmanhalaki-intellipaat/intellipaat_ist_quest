@@ -27,11 +27,10 @@ Phone layout = the prototype's "bottom tab bar on phones".
 ```
 Root stack
 ├── (logged out)  SignIn · Sso (deep link istquest://sso?token=…) · AccessBlocked (ineligible | suspended)
-├── (first run)   StartChoice  ("Find my level first" → Diagnostic | "Jump straight in" → Today)
 └── (logged in)   Main tabs + full-screen routes
     Main tabs (AppHeader on each: logo · search · Ask mentor · bell · streak pill · avatar menu)
     ├── Today      Today
-    ├── Learn      Learn (skill roadmap) → Diagnostic · links to Assessments (own screen, not nested in the tab) → AssessmentAttempt
+    ├── Learn      Learn (skills → levels → exercises, /lp/*) → LearnXp · LearnSubject · LearnExercise · links to Assessments (own screen, not nested in the tab) → AssessmentAttempt
     ├── Practice   Practice (For you | All problems | Daily quests | Saved)
     ├── Compete    Compete (Contests | Hackathons | My results) → Hackathon · ContestResults
     └── Progress   Progress (Overview | Badges | Leaderboard | XP history | Appeals) → Passport
@@ -59,9 +58,9 @@ components/ · screens/ · __mocks__/ (fixtures, mockApi, msw handlers) · index
 | # | Module | Prototype views | Screens | Key behaviour |
 |---|---|---|---|---|
 | 0 | `appStatus` (kept) | n/a | AppGate | force update, maintenance |
-| 1 | `auth` (adapted) | `welcome`, `signin`, `inelig`, `suspended` | SignIn, Sso, AccessBlocked, StartChoice | SSO token exchange with 4 animated steps; LMS credential sign-in; Quest access status `active / ineligible / suspended`; logout |
+| 1 | `auth` (adapted) | `welcome`, `signin`, `inelig`, `suspended` | SignIn, Sso, AccessBlocked | SSO token exchange with 4 animated steps; LMS credential sign-in; Quest access status `active / ineligible / suspended`; logout |
 | 2 | `today` | `today` | Today | Plan for today (3 steps, tick, ring), streak card (7-day dots, best), weekly goal ring, continue card, skills grid, coming up, mentor note, first-run tips tour |
-| 3 | `skills` | `learn`, `diagnostic` | Learn, Diagnostic | 4 skills, 6 levels (Foundation → Mastery), semester goal, "You are here" stepper, next step, topics with required counts, 4 gates to verify a level, 10-question diagnostic (suggestion only) + result tiles |
+| 3 | `learnPath` | `learn` | Learn, LearnXp, LearnSubject, LearnExercise | The student's Learn skills, each skill's levels ("You are here", locked, done), next exercise, exercises by difficulty, Learn XP, leaderboard and XP history. Replaced the six-level `skills` module and Find my level on 30 Dec 2026, when the backend retired them |
 | 4 | `practice` | `practice` | Practice | For you (3 recommendations + "pick up where you stopped"), All problems (search, difficulty + skill chips, empty state), Daily quests (XP, progress, required, streak month calendar), Saved (bookmarks) |
 | 5 | `codeLab` | `lab` | CodeLab | Read / Write / Test / Submit flow, statement + examples + limits, language picker (Python, C++, Java, JavaScript, C, SQL), autosaved drafts per problem+language, start over, Input/Output/Error tabs, custom input, test-case list with pass/fail, hints that unlock by rules, editorial after solving, submissions history, contest mode (hints off) |
 | 6 | `assessments` | `assess`, `attempt`, results modal | Assessments, AssessmentAttempt | To do / Completed, timed paper, autosave + resume after disconnect, leave confirmation, result sheet (score ring, pass mark, by-topic bars, faculty note) |
@@ -92,7 +91,7 @@ Packages removed: `react-native-nitro-sound`, `react-native-pdf`, `react-native-
 
 1. Foundation: rename native ids, remove old modules/packages, new navigation shell, AppHeader, mock API wiring. ✅
 2. `auth` (SignIn, Sso, AccessBlocked, StartChoice) + `today`.
-3. `skills` (Learn + Diagnostic).
+3. `learnPath` (Learn; replaced `skills` on 30 Dec).
 4. `practice` + `codeLab`.
 5. `assessments`.
 6. `compete` (+ room, results, hackathon).
@@ -107,7 +106,7 @@ Packages removed: `react-native-nitro-sound`, `react-native-pdf`, `react-native-
 | Smoke | launch → sign-in screen; sign in; 5 tabs load; avatar menu → logout |
 | Auth | empty / invalid sign-in, wrong password, SSO link steps, not-eligible and paused screens, session persists |
 | Today | plan ticks + ring, streak card, continue → Code Lab, skills → Learn, coming up links, mentor note actions |
-| Learn | skill tabs, level stepper selection, locked levels, topics, gates, diagnostic flow + result |
+| Learn | skill tabs, level path selection, locked levels, next exercise, exercises, Learn XP |
 | Practice | tabs, search + filters + clear, bookmarks → Saved, quests progress, open problem |
 | Code Lab | language switch keeps drafts, start over, Test vs Submit, hints unlock rules, contest mode |
 | Assessments | list, start, autosave, leave dialog, result sheet |

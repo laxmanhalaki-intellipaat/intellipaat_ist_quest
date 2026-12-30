@@ -15,6 +15,8 @@ describe('attempt utils', () => {
     expect(formatClock(1805)).toBe('30:05');
     expect(formatClock(59.9)).toBe('00:59');
     expect(formatClock(-4)).toBe('00:00');
+    // a paper with no time limit can be open for days
+    expect(formatClock(2 * 86_400 + 5 * 3600 + 60)).toBe('2d 5h');
   });
 
   it('counts whole seconds left, rounding up', () => {

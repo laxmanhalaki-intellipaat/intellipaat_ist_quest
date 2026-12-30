@@ -1,5 +1,6 @@
 import React from 'react';
 import { fireEvent, screen } from '@testing-library/react-native';
+import { lpApi } from '@services/api/quest';
 import { renderWithProviders } from '@test/renderWithProviders';
 import { toast } from '@ui';
 import { progressApi } from '../../../api/progress.api';
@@ -24,7 +25,7 @@ beforeEach(() => {
 });
 
 describe('ProgressScreen', () => {
-  // Data: the real Quest samples (streak 4, 5 solved, mastery, Weekly Contest #1)
+  // Data: the real Quest samples (streak 4, 5 solved, Weekly Contest #1)
   it('shows stats, activity and verified achievements on Overview', async () => {
     await renderWithProviders(<ProgressScreen />);
     expect(await screen.findByTestId('progress.stat.streak')).toHaveTextContent(
@@ -44,22 +45,24 @@ describe('ProgressScreen', () => {
     ).toBeTruthy();
   });
 
-  it('shows verified skills, contributions and weak topics on the Passport tab', async () => {
+  it('shows Learn skills, contributions and contests on the Passport tab', async () => {
     await renderWithProviders(<ProgressScreen />);
     await fireEvent.press(await screen.findByTestId('progress.tabs.passport'));
-    expect(screen.getByTestId('progress.skill.demo-sql')).toHaveTextContent(
-      /Pass L1 to add it/,
-    );
-    expect(screen.getByTestId('progress.skill.demo-python')).toHaveTextContent(
-      /Practitioner · 5 Dec/,
+    // the real GET /lp/paths sample
+    expect(screen.getByTestId('progress.skill.1')).toHaveTextContent(
+      /Year 1 Programming Path.*In progress.*0 of 3.*levels done/,
     );
     expect(screen.getByText('2nd of 4 · final')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('progress.weak.practise'));
-    expect(mockNavigate).toHaveBeenCalledWith('Main', {
-      screen: 'PracticeTab',
-    });
     await fireEvent.press(screen.getByTestId('progress.passportCard.open'));
     expect(mockNavigate).toHaveBeenCalledWith('Passport');
+  });
+
+  it('still opens when the Learn skills fail', async () => {
+    jest.spyOn(lpApi, 'paths').mockRejectedValue(new Error('offline'));
+    await renderWithProviders(<ProgressScreen />);
+    await fireEvent.press(await screen.findByTestId('progress.tabs.passport'));
+    expect(screen.getByTestId('progress.skills.error')).toBeTruthy();
+    expect(screen.getByTestId('progress.contributions')).toBeTruthy();
   });
 
   it('opens a Passport achievement from Overview and the Passport tab', async () => {

@@ -3,30 +3,11 @@ import type {
   QuestContestAnalysisDto,
   QuestContestDto,
   QuestMetricsDto,
-  QuestSkillDto,
   QuestStreakDto,
   QuestSubmissionDto,
 } from '@services/api/quest';
 import { toIst } from '@services/api/quest';
-import type {
-  Achievement,
-  PassportRow,
-  SkillLevel,
-  WeakTopic,
-} from '../models/progress.types';
-
-const SMALL = new Set(['and', '&', 'of', 'the', 'for', 'in', 'with']);
-
-/** "Data Structures and Algorithms" → "DSA" (same rule as Learn). */
-function shortName(title: string): string {
-  if (title.length <= 16) return title;
-  const letters = title
-    .split(/\s+/)
-    .filter(w => w && !SMALL.has(w.toLowerCase()))
-    .map(w => w[0].toUpperCase())
-    .join('');
-  return letters.length >= 2 ? letters : title;
-}
+import type { Achievement, PassportRow } from '../models/progress.types';
 
 const dayKey = (iso: string) => toIst(iso).format('YYYY-MM-DD');
 
@@ -55,41 +36,6 @@ export function toActivity(
     const key = today.subtract(days - 1 - i, 'day').format('YYYY-MM-DD');
     return level[key] ?? 0;
   });
-}
-
-/** Verified level of each skill (mastery). */
-export function toSkillLevels(skills: QuestSkillDto[]): SkillLevel[] {
-  return skills
-    .filter(s => !s.exempt)
-    .map(s => {
-      const lv = s.levels.find(l => l.level_no === s.current_level);
-      return {
-        id: s.key,
-        name: shortName(s.title),
-        fullName: s.title,
-        level: Math.max(0, s.current_level),
-        levelLabel: lv?.label,
-        verifiedOn: lv?.verified_at
-          ? toIst(lv.verified_at).format('D MMM')
-          : null,
-      };
-    });
-}
-
-/** Topics of the next level with the least solved (under 100%), lowest 3. */
-export function toWeakTopics(skills: QuestSkillDto[]): WeakTopic[] {
-  return skills
-    .flatMap(s =>
-      (s.focus?.topics ?? [])
-        .filter(t => t.problems > 0 && t.solved < t.problems)
-        .map(t => ({
-          name: t.title,
-          skill: shortName(s.title),
-          score: Math.round((t.solved / t.problems) * 100),
-        })),
-    )
-    .sort((a, b) => a.score - b.score)
-    .slice(0, 3);
 }
 
 const ordinal = (n: number) => {

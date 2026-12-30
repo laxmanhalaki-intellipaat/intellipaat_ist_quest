@@ -5,6 +5,7 @@ import { ApiError, errorCode } from '../errors';
 import { configureAuthHandlers } from '../interceptors';
 import { coreApi, pollUntil, questApi } from '../quest';
 import { resetQuestMock } from '../quest/questMock';
+import { refreshSession } from '../refreshSession';
 
 beforeEach(async () => {
   resetQuestMock();
@@ -78,6 +79,78 @@ it('refreshes once on a 401 and retries with the new token', async () => {
   const me = await coreApi.me();
   expect(me.user.id).toBe(16);
   expect(calls).toBe(2);
+});
+
+describe('when the session needs a refresh', () => {
+  const wp = (status: number, code: string) =>
+    HttpResponse.json({ code, message: code, data: { status } }, { status });
+  const onAuthFailure = jest.fn();
+  beforeEach(() => {
+    onAuthFailure.mockClear();
+    configureAuthHandlers({
+      refresh: () => refreshSession([0, 0]),
+      onAuthFailure,
+    });
+    server.use(
+      http.get('*/wp-json/ist/v1/me', ({ request }) =>
+        request.headers.get('Authorization') === 'Bearer a2'
+          ? HttpResponse.json({ user: { id: 16 } })
+          : wp(401, 'istc_token_expired'),
+      ),
+    );
+  });
+  const refreshAnswers = (...answers: (() => Response)[]) => {
+    const sent: unknown[] = [];
+    server.use(
+      http.post('*/wp-json/ist/v1/auth/refresh', async ({ request }) => {
+        sent.push(await request.json());
+        return answers[Math.min(sent.length, answers.length) - 1]();
+      }),
+    );
+    return sent;
+  };
+  const ok = () =>
+    HttpResponse.json({ access_token: 'a2', refresh_token: 'r2' });
+
+  it('waits and tries again on istc_refresh_rotated', async () => {
+    const sent = refreshAnswers(() => wp(409, 'istc_refresh_rotated'), ok);
+    expect((await coreApi.me()).user.id).toBe(16);
+    expect(sent).toEqual([{ refresh_token: 'r1' }, { refresh_token: 'r1' }]);
+    expect(await secureStorage.getTokens()).toMatchObject({
+      accessToken: 'a2',
+      refreshToken: 'r2',
+    });
+    expect(onAuthFailure).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['network', () => HttpResponse.error()],
+    ['server', () => wp(500, 'internal_error')],
+    ['server', () => wp(409, 'istc_refresh_rotated')],
+  ] as const)(
+    'a %s failure keeps the student signed in',
+    async (kind, answer) => {
+      refreshAnswers(answer);
+      const e = await coreApi.me().catch(err => err);
+      expect(e).toBeInstanceOf(ApiError);
+      expect(e.kind).toBe(kind);
+      expect(onAuthFailure).not.toHaveBeenCalled();
+      expect((await secureStorage.getTokens())?.refreshToken).toBe('r1');
+    },
+  );
+
+  it('signs out when the server refuses the refresh token', async () => {
+    refreshAnswers(() => wp(401, 'istc_refresh_invalid'));
+    const e = await coreApi.me().catch(err => err);
+    expect(e.kind).toBe('unauthorized');
+    expect(onAuthFailure).toHaveBeenCalledTimes(1);
+  });
+
+  it('signs out when there is no refresh token', async () => {
+    await secureStorage.setTokens({ accessToken: 'a1', refreshToken: '' });
+    await coreApi.me().catch(() => null);
+    expect(onAuthFailure).toHaveBeenCalledTimes(1);
+  });
 });
 
 it('runs are queued, then polled until done', async () => {

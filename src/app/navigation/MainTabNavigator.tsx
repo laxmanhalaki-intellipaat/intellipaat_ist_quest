@@ -3,7 +3,6 @@ import {
   createBottomTabNavigator,
   type BottomTabNavigationOptions,
 } from '@react-navigation/bottom-tabs';
-import { useNavigation } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
   BookOpen,
@@ -15,16 +14,14 @@ import {
 } from 'lucide-react-native';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { selectStartAt, startConsumed } from '@features/auth';
 import { CompeteScreen } from '@features/compete';
-import { LearnPathScreen, SubjectScreen } from '@features/learnPath';
+import { LearnScreen, LearnXpScreen, SubjectScreen } from '@features/learnPath';
 import { fetchMentor } from '@features/mentor';
 import { fetchNotifications } from '@features/notifications';
 import { PracticeScreen } from '@features/practice';
 import { ProgressScreen } from '@features/progress';
-import { LearnScreen } from '@features/skills';
 import { TodayScreen } from '@features/today';
-import { useAppDispatch, useAppSelector } from '@store';
+import { useAppDispatch } from '@store';
 import { makeStyles, sizes, useTheme } from '@theme';
 import { Badge, Text } from '@ui';
 import { AppHeader } from './AppHeader';
@@ -33,12 +30,12 @@ import type { LearnStackParamList, MainTabParamList } from './types';
 const Tab = createBottomTabNavigator<MainTabParamList>();
 const LearnStack = createNativeStackNavigator<LearnStackParamList>();
 
-/** Learn tab: skill roadmap, and the learning path with its subjects. */
+/** Learn tab: skills and their levels, Learn XP, and one level from a link. */
 function LearnStackNavigator() {
   return (
     <LearnStack.Navigator screenOptions={{ headerShown: false }}>
       <LearnStack.Screen name="Learn" component={LearnScreen} />
-      <LearnStack.Screen name="LearnPath" component={LearnPathScreen} />
+      <LearnStack.Screen name="LearnXp" component={LearnXpScreen} />
       <LearnStack.Screen name="LearnSubject" component={SubjectScreen} />
     </LearnStack.Navigator>
   );
@@ -80,7 +77,6 @@ const tab = (
   tabBarAccessibilityLabel: badge ? `${title}, ${badge} new` : title,
 });
 
-/** After an SSO welcome where the student chose "Find my level first". */
 /** Header dots need mentor threads + notifications before those screens open. */
 function useHeaderBadges() {
   const dispatch = useAppDispatch();
@@ -88,17 +84,6 @@ function useHeaderBadges() {
     dispatch(fetchMentor());
     dispatch(fetchNotifications());
   }, [dispatch]);
-}
-
-function useStartChoice() {
-  const dispatch = useAppDispatch();
-  const navigation = useNavigation();
-  const startAt = useAppSelector(selectStartAt);
-  useEffect(() => {
-    if (!startAt) return;
-    if (startAt === 'diagnostic') navigation.navigate('Diagnostic');
-    dispatch(startConsumed());
-  }, [dispatch, navigation, startAt]);
 }
 
 const renderHeader = () => <AppHeader />;
@@ -110,7 +95,6 @@ export function MainTabNavigator() {
   const { colors, layout } = useTheme();
   const styles = useStyles();
   const insets = useSafeAreaInsets();
-  useStartChoice();
   useHeaderBadges();
 
   return (

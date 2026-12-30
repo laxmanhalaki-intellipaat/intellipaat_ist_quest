@@ -10,6 +10,7 @@ import {
   mapLedger,
   mapQuiz,
   mapSubject,
+  nextExercise,
   youtubeWatchUrl,
 } from '../learnPath.mappers';
 
@@ -53,7 +54,7 @@ describe('learnPath mappers', () => {
 
   it('maps the journey with lock messages', () => {
     const j = mapJourney(sample('lpJourney'));
-    expect(j.path.name).toBe('Year 1 Programming Path');
+    expect(j.path?.name).toBe('Year 1 Programming Path');
     expect(j.subjects.map(s => [s.name, s.locked, s.lockMessage])).toEqual([
       ['Python Foundations', false, null],
       [
@@ -63,6 +64,48 @@ describe('learnPath mappers', () => {
       ],
       ['SQL and Databases', true, 'Complete "Data Structures in Python" first'],
     ]);
+  });
+
+  it('numbers the levels as the server does, gaps included', () => {
+    const d = sample('lpJourney');
+    expect(mapJourney(d).subjects.map(l => l.no)).toEqual([1, 2, 3]);
+    const gaps = mapJourney({
+      ...d,
+      mainFlow: [{ ...d.mainFlow[0], no: 2 }],
+      branches: [d.mainFlow[1]],
+    });
+    expect(gaps.subjects.map(l => [l.no, l.extra])).toEqual([
+      [2, false],
+      [2, true],
+    ]);
+  });
+
+  it('a student without a skill has no path', () => {
+    expect(
+      mapJourney({ path: null, mainFlow: [], branches: [], message: 'None' }),
+    ).toEqual({ path: null, subjects: [] });
+  });
+
+  it('the next exercise is a skipped one only when nothing else is left', () => {
+    const s = mapSubject(sample('lpSubject'));
+    expect(nextExercise(s)?.id).toBe(4);
+    const [first] = s.levels;
+    const only = (statuses: ('done' | 'todo' | 'skipped')[]) => ({
+      ...s,
+      levels: [
+        {
+          ...first,
+          exercises: statuses.map((status, i) => ({
+            ...first.exercises[0],
+            id: i,
+            status,
+          })),
+        },
+      ],
+    });
+    expect(nextExercise(only(['skipped', 'todo']))?.id).toBe(1);
+    expect(nextExercise(only(['done', 'skipped']))?.id).toBe(1);
+    expect(nextExercise(only(['done']))).toBeUndefined();
   });
 
   it('maps a subject: levels, lock reason, exercise status', () => {

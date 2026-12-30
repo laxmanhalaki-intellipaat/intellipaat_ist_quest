@@ -6,6 +6,9 @@ import {
   toCalendar,
   toPracticeOverview,
   toAssignmentDetail,
+  toAssignmentItems,
+  toSubmissionDetail,
+  toSubmissionItem,
   toProblem,
   toQuestDetail,
 } from '../practice.mappers';
@@ -242,5 +245,93 @@ describe('practice mappers (real samples)', () => {
     expect(skillOf(['arrays'])).toBe('DSA');
     const done = { ...sample('miniQuests').items[0], state: 'completed' };
     expect(questDue(done, now)).toBe('Completed');
+  });
+});
+
+describe('toAssignmentItems', () => {
+  const base = sample('assignment');
+  const before = Date.parse('2026-12-14T00:00:00Z');
+  const after = Date.parse('2026-12-20T00:00:00Z');
+  const status = (over: object, progress: object, at: number) =>
+    toAssignmentItems(
+      [{ ...base, ...over, progress: { ...base.progress, ...progress } }],
+      at,
+    )[0].status;
+
+  it("uses the web's status rules", () => {
+    expect(status({}, { status: 'not_started' }, before)).toBe('New');
+    expect(status({}, {}, before)).toBe('In progress');
+    expect(status({}, {}, after)).toBe('Late');
+    expect(status({ late_policy: 'block' }, {}, after)).toBe('Closed');
+    expect(status({ status: 'closed' }, {}, before)).toBe('Closed');
+    expect(status({ status: 'closed' }, { done: true }, after)).toBe(
+      'Completed',
+    );
+    // an extension moves the due date
+    expect(status({}, { extended_due_at: '2026-12-25T00:00:00Z' }, after)).toBe(
+      'In progress',
+    );
+  });
+
+  it('puts finished ones last', () => {
+    const done = { ...base, id: 9, progress: { ...base.progress, done: true } };
+    expect(toAssignmentItems([done, base], before).map(a => a.id)).toEqual([
+      '1',
+      '9',
+    ]);
+  });
+
+  it('one finished late is completed on its own page too', () => {
+    const late = {
+      ...base,
+      progress: { ...base.progress, status: 'late', solved: 3 },
+    };
+    expect(toAssignmentDetail(late, after)).toMatchObject({
+      status: 'completed',
+      note: null,
+    });
+  });
+});
+
+describe('submissions', () => {
+  const s = sample('submission');
+  it('shows one not judged yet', () => {
+    expect(
+      toSubmissionItem({ ...s, verdict: null, status: 'queued' }).verdict,
+    ).toBe('In queue');
+    expect(
+      toSubmissionItem({ ...s, verdict: 'pending', status: 'judging' }).verdict,
+    ).toBe('Judging…');
+  });
+  it('opens the problem where it was submitted', () => {
+    const problem = (context_type: typeof s.context_type, id: number | null) =>
+      toSubmissionDetail({ ...s, context_type, context_id: id }).problem;
+    expect(problem('assignment', 3)).toEqual({
+      problemId: '1',
+      assignmentId: '3',
+    });
+    expect(problem('mini_quest', 4)).toEqual({
+      problemId: '1',
+      mode: 'quest',
+      questId: '4',
+    });
+    expect(problem('contest', 5)).toEqual({
+      problemId: '1',
+      mode: 'contest',
+      contestId: '5',
+    });
+    expect(problem('practice', null)).toEqual({ problemId: '1' });
+  });
+  it('fills the facts, with a dash for what is missing', () => {
+    const value = (d: typeof s, label: string) =>
+      toSubmissionDetail(d).facts.find(f => f.label === label)?.value;
+    expect(value(s, 'Tests')).toBe('4/4');
+    expect(value(s, 'Time / memory')).toBe('35 ms · 8.8 MB');
+    const none = { ...s, tests_total: null, time_ms: null, memory_kb: null };
+    expect(value(none, 'Tests')).toBe('—');
+    expect(value(none, 'Time / memory')).toBe('— · —');
+    expect(value({ ...s, is_late: true }, 'Where')).toBe(
+      'assignment · attempt 1 · late',
+    );
   });
 });

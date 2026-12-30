@@ -5,9 +5,15 @@ import {
   type QuestMiniQuestDto,
   type QuestProblemListItemDto,
   type QuestStreakDto,
+  type QuestSubmissionDto,
+  type QuestTopicDetailDto,
+  type QuestTopicDto,
+  type QuestTopicSetDto,
 } from '@services/api/quest';
 import { skillShortName } from '@utils/string';
+import { verdictLabel } from '@utils/verdict';
 import type {
+  AssignmentItem,
   CalendarDayState,
   Difficulty,
   PracticeOverview,
@@ -18,7 +24,13 @@ import type {
   ProblemSet,
   ProblemSetStatus,
   SkillName,
+  StatusTone,
   StreakCalendar,
+  SubmissionDetail,
+  SubmissionItem,
+  TopicCardData,
+  TopicDetail,
+  TopicSet,
 } from '../models/practice.types';
 
 const DIFFICULTY: Record<string, Difficulty> = {
@@ -160,6 +172,191 @@ export function toQuestDetail(dto: QuestMiniQuestDto): ProblemSet {
   };
 }
 
+/** Every required problem solved, on time or late. Older servers don't send `done`. */
+const isDone = (dto: QuestAssignmentDto) =>
+  dto.progress?.done ??
+  ['completed', 'late'].includes(dto.progress?.status ?? '');
+
+/** The web's assignment badge: Completed, Closed, Late, In progress or New. */
+function assignmentStatus(
+  dto: QuestAssignmentDto,
+  now: number,
+): { status: string; tone: StatusTone } {
+  const due = parseServerDate(dto.progress?.extended_due_at ?? dto.due_at);
+  const late = due !== null && due < now;
+  if (isDone(dto)) return { status: 'Completed', tone: 'success' };
+  if (dto.status === 'closed' || (dto.late_policy === 'block' && late))
+    return { status: 'Closed', tone: 'neutral' };
+  if (late) return { status: 'Late', tone: 'warning' };
+  if (dto.progress?.status === 'in_progress')
+    return { status: 'In progress', tone: 'warning' };
+  return { status: 'New', tone: 'brand' };
+}
+
+/** The Assignments tab: finished ones last, otherwise in server order (web). */
+export function toAssignmentItems(
+  list: QuestAssignmentDto[],
+  now: number,
+): AssignmentItem[] {
+  return [...list]
+    .sort((a, b) => Number(isDone(a)) - Number(isDone(b)))
+    .map(a => {
+      const due = a.progress?.extended_due_at ?? a.due_at;
+      const total = a.progress?.total ?? a.problems.length;
+      return {
+        id: String(a.id),
+        title: a.title,
+        ...assignmentStatus(a, now),
+        meta: `${a.progress?.solved ?? 0} of ${total} solved · ${
+          due ? `due ${dateTime(due)}` : 'no due date'
+        }`,
+        done: isDone(a),
+      };
+    });
+}
+
+const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+const topicCard = (
+  t: {
+    id: number;
+    title: string;
+    description: string | null;
+    solved: number;
+  },
+  total: number,
+  facts: string,
+): TopicCardData => ({
+  id: String(t.id),
+  title: t.title,
+  description: t.description?.trim() || null,
+  facts: `${facts} · ${t.solved} solved`,
+  progress: total ? t.solved / total : 0,
+  progressLabel: `${t.solved} of ${total} solved`,
+});
+
+export const toTopicCard = (t: QuestTopicDto): TopicCardData =>
+  topicCard(
+    t,
+    t.problems_total,
+    `${count(t.sets_total, 'problem set')} · ${count(
+      t.problems_total,
+      'problem',
+    )}`,
+  );
+
+export const toTopicDetail = (t: QuestTopicDetailDto): TopicDetail => ({
+  title: t.title,
+  subtitle: `${count(t.sets_total, 'problem set')} · ${t.solved} of ${count(
+    t.problems_total,
+    'problem',
+  )} solved`,
+  description: t.description?.trim() || null,
+  sets: t.sets.map(s =>
+    topicCard(s, s.problems_total, count(s.problems_total, 'problem')),
+  ),
+});
+
+export function toTopicSet(s: QuestTopicSetDto): TopicSet {
+  const problems = s.problems.map(toProblem);
+  const solved = problems.filter(p => p.status === 'solved').length;
+  return {
+    title: s.title,
+    topicTitle: s.topic.title,
+    subtitle: `${solved} of ${count(problems.length, 'problem')} solved`,
+    description: s.description?.trim() || null,
+    problems,
+  };
+}
+
+/** The web's verdict badge; not judged yet → "Judging…" / "In queue". */
+function submissionVerdict(s: QuestSubmissionDto): {
+  verdict: string;
+  tone: StatusTone;
+} {
+  const v = s.verdict;
+  if (!v || v === 'pending')
+    return {
+      verdict: s.status === 'judging' ? 'Judging…' : 'In queue',
+      tone: 'brand',
+    };
+  return {
+    verdict: verdictLabel(v),
+    tone:
+      v === 'accepted'
+        ? 'success'
+        : v === 'system_error'
+        ? 'neutral'
+        : v === 'partial'
+        ? 'warning'
+        : 'danger',
+  };
+}
+
+/** "mini_quest" → "mini quest" */
+const where = (s: QuestSubmissionDto) => s.context_type.replace(/_/g, ' ');
+
+export const toSubmissionItem = (s: QuestSubmissionDto): SubmissionItem => ({
+  id: String(s.id),
+  title: s.title,
+  ...submissionVerdict(s),
+  meta: `#${s.id} · ${where(s)} · ${s.runtime}`,
+  when: dateTime(s.submitted_at),
+});
+
+/** The problem again, with the context it was submitted in (as the web links it). */
+function submissionProblem(s: QuestSubmissionDto): SubmissionDetail['problem'] {
+  const problemId = String(s.problem_id);
+  const id = s.context_id === null ? null : String(s.context_id);
+  if (id && s.context_type === 'mini_quest')
+    return { problemId, mode: 'quest', questId: id };
+  if (id && s.context_type === 'contest')
+    return { problemId, mode: 'contest', contestId: id };
+  if (id && s.context_type === 'assignment')
+    return { problemId, assignmentId: id };
+  return { problemId };
+}
+
+export function toSubmissionDetail(s: QuestSubmissionDto): SubmissionDetail {
+  const time = s.time_ms === null ? '—' : `${s.time_ms} ms`;
+  const memory =
+    s.memory_kb === null
+      ? '—'
+      : s.memory_kb >= 1024
+      ? `${(s.memory_kb / 1024).toFixed(1)} MB`
+      : `${s.memory_kb} KB`;
+  return {
+    id: String(s.id),
+    title: s.title,
+    ...submissionVerdict(s),
+    facts: [
+      {
+        label: 'Tests',
+        value:
+          s.tests_total === null
+            ? '—'
+            : `${s.tests_passed ?? 0}/${s.tests_total}`,
+      },
+      {
+        label: 'Score',
+        value: s.score === null ? '—' : `${s.score}/${s.max_score}`,
+      },
+      { label: 'Time / memory', value: `${time} · ${memory}` },
+      { label: 'Language', value: s.runtime },
+      {
+        label: 'Where',
+        value: `${where(s)} · attempt ${s.attempt_no}${
+          s.is_late ? ' · late' : ''
+        }`,
+      },
+      { label: 'Submitted', value: dateTime(s.submitted_at) },
+    ],
+    compileOutput: s.compile_output || null,
+    code: s.code ?? null,
+    problem: submissionProblem(s),
+  };
+}
+
 /**
  * The assignment overview (web: a task from your mentor): title, due date
  * (an extension wins), instructions, "x/y solved" with its status, and the
@@ -170,7 +367,10 @@ export function toAssignmentDetail(
   now: number,
 ): ProblemSet {
   const solved = dto.progress?.solved ?? 0;
-  const status = setStatus(dto.progress?.status ?? '', solved);
+  // "late" = finished after the due date: still completed
+  const status = isDone(dto)
+    ? 'completed'
+    : setStatus(dto.progress?.status ?? '', solved);
   const dueIso = dto.progress?.extended_due_at ?? dto.due_at;
   const due = parseServerDate(dueIso);
   const starts = parseServerDate(dto.starts_at);

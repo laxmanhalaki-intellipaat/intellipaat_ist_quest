@@ -45,7 +45,7 @@
       "type": "act"
     },
     {
-      "title": "'Your skills' shows skill cards such as Python, DSA, Java and SQL, each with 'Next:'",
+      "title": "'Your skills' shows the skill 'Year 1 Programming Path' with '0 of 3 levels done' and 'Now: Python Foundations'",
       "type": "assert"
     },
     {

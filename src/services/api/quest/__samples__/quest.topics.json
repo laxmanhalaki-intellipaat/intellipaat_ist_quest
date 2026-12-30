@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Python",
+      "description": "Practise the basics of Python.",
+      "sets_total": 2,
+      "problems_total": 4,
+      "solved": 2
+    },
+    {
+      "id": 2,
+      "title": "Stacks",
+      "description": null,
+      "sets_total": 1,
+      "problems_total": 1,
+      "solved": 0
+    }
+  ]
+}

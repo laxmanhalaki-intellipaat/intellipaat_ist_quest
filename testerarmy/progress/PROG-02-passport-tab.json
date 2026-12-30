@@ -1,6 +1,6 @@
 {
   "title": "PROG-02 Progress passport tab",
-  "description": "Verified skills, contributions, contest results and skills to work on.",
+  "description": "Learn skills, contributions and contest results.",
   "platform": "mobile",
   "steps": [
     {
@@ -41,7 +41,7 @@
       "type": "assert"
     },
     {
-      "title": "Skill cards show Python 'L2' Verified, DSA 'L1', Java 'L3' and SQL 'None' with 'Pass L1 to add it'",
+      "title": "A 'Year 1 Programming Path' card shows 'In progress' and '0 of 3 levels done'",
       "type": "assert"
     },
     {
@@ -50,18 +50,6 @@
     },
     {
       "title": "'Contributions' shows '3 verified'; 'Competition results' shows 'ICPC Drill #13' '7th of 38 · final'",
-      "type": "assert"
-    },
-    {
-      "title": "'Skills to work on' lists Hashing, Error handling and Graphs with bars",
-      "type": "assert"
-    },
-    {
-      "title": "Tap 'Practise these'",
-      "type": "act"
-    },
-    {
-      "title": "The Practice screen opens",
       "type": "assert"
     }
   ]

@@ -1,12 +1,12 @@
 import type { QuestRunDto } from '@services/api/quest';
 import { sample } from '@services/api/quest/__samples__';
+import { verdictLabel } from '@utils/verdict';
 import {
   formatWhen,
   isFailure,
   toProblem,
   toRunResult,
   toSubmitResult,
-  verdictLabel,
 } from '../codeLab.mappers';
 
 const problem = toProblem(sample('problem'), sample('submissions').items);

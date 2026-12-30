@@ -17,10 +17,10 @@ export type Assessment = {
   lockedReason: string | null;
   /** the server has an open attempt (maybe started on another device) */
   inProgress: boolean;
-  /** locked: the skill to work on in Learn */
-  skillId: ID | null;
-  /** timer length once started */
-  durationMin: number;
+  /** timer length once started; null: no time limit */
+  durationMin: number | null;
+  /** starting needs the access code from the faculty */
+  needsCode: boolean;
   /** "Before you start" rules (open papers) */
   rules: string[];
   /** a "Find my level" paper: opens in its own question layout */
@@ -41,8 +41,6 @@ export type CompletedAssessment = {
   tone: ResultTone;
   /** released results open the result sheet */
   resultId: ID | null;
-  /** "Find my level": no pass or fail; the row opens the suggested levels */
-  diagnostic?: boolean;
 };
 
 /** Released result (prototype `RES`). */
@@ -54,7 +52,8 @@ export type AssessmentResult = {
   score: number;
   /** percent; null when the server doesn't send one */
   passMark: number | null;
-  qualified: boolean;
+  /** null: a score without a pass or fail decision */
+  qualified: boolean | null;
   /** "31 of 40 correct" */
   questions: string;
   /** "52 of 60 min" */
@@ -95,7 +94,7 @@ export type PaperQuestion = {
 export type Paper = {
   assessmentId: ID;
   title: string;
-  durationMin: number;
+  durationMin: number | null;
   sections: PaperSection[];
   questions: PaperQuestion[];
   /** the paper's instructions, one line each */

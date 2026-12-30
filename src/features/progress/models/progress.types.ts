@@ -1,3 +1,4 @@
+import type { LpPath } from '@features/learnPath';
 import type { ID } from '../../../types/common';
 
 export type ProgressStats = {
@@ -12,7 +13,7 @@ export type ProgressStats = {
 /** `date` is the web's line: "Intellipaat · verified 19 Nov 2026" */
 export type Achievement = { id: ID; title: string; date: string };
 
-/** A skill's verified level; level 0 = not verified yet. */
+/** A skill's verified level on the Passport. */
 export type SkillLevel = {
   id: ID;
   /** "Python" */
@@ -26,12 +27,6 @@ export type SkillLevel = {
   verifiedOn: string | null;
 };
 
-export type WeakTopic = {
-  name: string;
-  skill: string;
-  /** percent */ score: number;
-};
-
 export type ProgressOverview = {
   stats: ProgressStats;
   /** 140 days (20 weeks × 7), oldest first; 0 / 30 / 60 / 100 = how much was solved */
@@ -40,8 +35,8 @@ export type ProgressOverview = {
   achievements: Achievement[];
   /** false when /passport/me/achievements failed (Passport not switched on) */
   passportOn: boolean;
-  skills: SkillLevel[];
-  weakTopics: WeakTopic[];
+  /** the student's Learn skills; null when they couldn't load */
+  skills: LpPath[] | null;
   /** Passport tab summary (short wording; the full record is on the Passport screen) */
   passport: { contributions: PassportRow[]; contests: PassportRow[] };
 };
@@ -259,7 +254,8 @@ export type AchievementStatus =
   | 'changes_requested'
   | 'verified'
   | 'rejected'
-  | 'revoked';
+  | 'revoked'
+  | 'withdrawn';
 
 export type EvidenceKind = 'record' | 'file' | 'link';
 

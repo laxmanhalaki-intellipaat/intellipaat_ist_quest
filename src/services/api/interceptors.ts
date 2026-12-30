@@ -1,14 +1,16 @@
 import type { ApisauceInstance } from 'apisauce';
-import type { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { secureStorage } from '@services/storage/secureStorage';
 import { logger } from '@utils/logger';
+import { ApiError } from './errors';
+import { isSessionOver } from './refreshSession';
 
 type RetriableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
 type AuthHandlers = {
   /** Calls the refresh endpoint, stores new tokens, returns the new access token. */
   refresh: () => Promise<string>;
-  /** Called when refresh fails, e.g. dispatch(logout()). */
+  /** Called when the server refuses the refresh token, e.g. dispatch(logout()). */
   onAuthFailure: () => void;
 };
 
@@ -31,6 +33,29 @@ function refreshOnce(): Promise<string> {
     });
   }
   return refreshPromise;
+}
+
+/**
+ * The error a call fails with when its token couldn't be refreshed just now
+ * (the student stays signed in): the refresh's own reason, not "session
+ * expired".
+ */
+function refreshUnavailable(
+  refreshError: unknown,
+  original: AxiosError,
+): AxiosError {
+  const kind = refreshError instanceof ApiError ? refreshError.kind : null;
+  if (kind === 'network')
+    return new AxiosError('Network Error', 'ERR_NETWORK', original.config);
+  if (kind === 'timeout')
+    return new AxiosError('Timeout', 'ECONNABORTED', original.config);
+  return new AxiosError(
+    'Token refresh failed',
+    'ERR_BAD_RESPONSE',
+    original.config,
+    undefined,
+    original.response && { ...original.response, status: 503, data: null },
+  );
 }
 
 /** 401s here are answers (wrong password, link used), not an expired session. */
@@ -73,6 +98,8 @@ export function attachInterceptors(api: ApisauceInstance) {
         return api.axiosInstance.request(config);
       } catch (refreshError) {
         logger.warn('[api] token refresh failed', refreshError);
+        if (!isSessionOver(refreshError))
+          throw refreshUnavailable(refreshError, error);
         authHandlers?.onAuthFailure();
         throw error;
       }

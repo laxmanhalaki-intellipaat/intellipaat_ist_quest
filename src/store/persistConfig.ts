@@ -6,7 +6,7 @@ import type { AppReducerState } from './rootReducer';
 
 export const rootPersistConfig: PersistConfig<AppReducerState> = {
   key: PERSIST_KEY,
-  version: 4,
+  version: 5,
   storage: reduxPersistStorage,
   // Only whitelisted slices are persisted (cache for offline first paint).
   // Add 'profile', 'home' as they are created. Never persist live session state.

@@ -1,6 +1,6 @@
 {
   "title": "PRAC-02 Practice: search and filters",
-  "description": "Search, level and skill chips, empty result and 'Clear filters'.",
+  "description": "Search, level chips, sort dropdown, empty result and 'Clear filters'.",
   "platform": "mobile",
   "steps": [
     {
@@ -29,7 +29,7 @@
       "type": "act"
     },
     {
-      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "title": "The Practice screen shows the title 'Practice' and tabs including 'For you', 'All problems', 'Topics' and 'Assignments'",
       "type": "assert"
     },
     {
@@ -37,15 +37,15 @@
       "type": "act"
     },
     {
-      "title": "A search box 'Search problems or topics', chips 'Any level', 'Easy', 'Medium', 'Hard' and 'All skills', 'Python', 'DSA', 'Java', 'SQL' are shown, with 12 problems listed",
+      "title": "A search box 'Search problems or topics', chips 'Any level', 'Easy', 'Medium', 'Hard' and dropdowns 'Skill' ('Any skill') and 'Sort by' ('Newest') are shown above the problems",
       "type": "assert"
     },
     {
-      "title": "Tap the 'SQL' chip",
+      "title": "Tap the 'Sort by' dropdown and choose 'Name A to Z'",
       "type": "act"
     },
     {
-      "title": "Only 'Top Scorers per Batch' and 'Duplicate Roll Numbers' are listed",
+      "title": "The problems are listed in alphabetical order",
       "type": "assert"
     },
     {
@@ -53,7 +53,7 @@
       "type": "act"
     },
     {
-      "title": "Only 'Duplicate Roll Numbers' is listed",
+      "title": "Every problem listed is marked 'Easy'",
       "type": "assert"
     },
     {
@@ -69,7 +69,7 @@
       "type": "act"
     },
     {
-      "title": "The search box is empty, 'Any level' and 'All skills' are selected and 12 problems are listed",
+      "title": "The search box is empty, 'Any level', 'Any skill' and 'Newest' are selected and the problems are listed again",
       "type": "assert"
     }
   ]

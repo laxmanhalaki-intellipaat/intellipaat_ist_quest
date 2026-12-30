@@ -59,18 +59,26 @@ export type LpHome = {
   comeback: { xp: number | null; message: string | null } | null;
 };
 
-/** GET /lp/paths */
+/** GET /lp/paths: one of the student's skills; its subjects are the levels */
 export type LpPath = {
   id: number;
   name: string;
   description: string;
   completedSubjects: number;
   subjectCount: number;
+  /** 0 – 100 */
+  percent: number;
   isAssigned: boolean;
+  hasProgress: boolean;
 };
 
+/** One level of a skill. */
 export type LpSubjectRow = {
   id: number;
+  /** level number shown to the student (can have gaps) */
+  no: number;
+  /** an optional level beside the main ones */
+  extra: boolean;
   name: string;
   description: string;
   completed: number;
@@ -80,9 +88,15 @@ export type LpSubjectRow = {
   lockMessage: string | null;
 };
 
-/** GET /lp/journey */
+/** GET /lp/journey: a skill and its levels */
 export type LpJourney = {
-  path: { id: number; name: string; description: string };
+  /** null when the server has no skill for the student */
+  path: {
+    id: number;
+    name: string;
+    description: string;
+    semester: string | null;
+  } | null;
   subjects: LpSubjectRow[];
 };
 
@@ -115,6 +129,8 @@ export type LpSubject = {
   id: number;
   name: string;
   pathId: number;
+  /** exercises can be done in any order */
+  openAll: boolean;
   levels: LpLevel[];
 };
 
@@ -165,6 +181,14 @@ export type LpQuiz = {
     percent: number;
     xp: number;
   } | null;
+  /** percent needed to pass; 0 = any score, one submission */
+  passPercent: number;
+  /** null before the first submission */
+  passed: boolean | null;
+  /** submitted and not passed, with another try allowed */
+  canRetry: boolean;
+  /** null = until passed */
+  triesLeft: number | null;
 };
 
 export type LpLedgerEntry = {

@@ -1,0 +1,64 @@
+{
+  "title": "COMP-11 Teams tab",
+  "description": "Invitations, my teams, and create a practice team then leave it.",
+  "platform": "mobile",
+  "steps": [
+    {
+      "title": "Launch the app and wait for the first screen to load",
+      "type": "act"
+    },
+    {
+      "title": "If a 'Time for an Update!' or 'Something New is Here!' prompt appears, tap 'Maybe Later'",
+      "type": "act"
+    },
+    {
+      "title": "If intro slides showing 'Practise, compete, level up' appear, tap 'Skip'",
+      "type": "act"
+    },
+    {
+      "title": "If 'Sign in to IST Quest' is showing, enter the saved student username and password and tap 'Sign in'",
+      "type": "login",
+      "credentialId": "5a858904-141a-44d1-84a6-ce62423321d0"
+    },
+    {
+      "title": "The Today screen shows 'Welcome' with the student's full name and a bottom bar with 'Today', 'Learn', 'Practice', 'Compete' and 'Progress'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Compete' in the bottom bar",
+      "type": "act"
+    },
+    {
+      "title": "The 'Compete' heading shows with tabs 'Contests', 'Hackathons', 'My results' and 'Teams'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Teams'",
+      "type": "act"
+    },
+    {
+      "title": "'My teams' shows with 'Create a team', and each team card shows its member count and 'Forming' or 'Locked'",
+      "type": "assert"
+    },
+    {
+      "title": "Tap 'Create a team', type 'TA Practice Team' in 'Team name', tap the 'For' dropdown and choose 'Practice'",
+      "type": "act"
+    },
+    {
+      "title": "Tap 'Create team'",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'Team created. Now invite your teammates' and 'TA Practice Team' shows with 'Forming' and 'Captain'",
+      "type": "assert"
+    },
+    {
+      "title": "On the 'TA Practice Team' card, tap 'Leave team', then tap 'Leave team' in the dialog",
+      "type": "act"
+    },
+    {
+      "title": "A message says 'You left the team' and 'TA Practice Team' is no longer in the list",
+      "type": "assert"
+    }
+  ]
+}

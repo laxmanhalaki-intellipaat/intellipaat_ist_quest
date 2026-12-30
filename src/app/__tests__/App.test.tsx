@@ -38,7 +38,7 @@ it('shows the intro slides first, then signs in with LMS credentials, lands on T
   ).toBeOnTheScreen();
 
   for (const [tab, id] of [
-    ['learn', 'skills.learn.screen'],
+    ['learn', 'learn.screen'],
     ['practice', 'practice.practice.screen'],
     ['compete', 'compete.screen'],
     ['progress', 'progress.screen'],

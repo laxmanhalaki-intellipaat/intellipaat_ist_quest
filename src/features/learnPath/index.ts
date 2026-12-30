@@ -1,5 +1,12 @@
-// Public API of the learning-path feature ("Learn" on the web: /lp/*).
-export { LearnPathScreen } from './screens/LearnPathScreen';
+// Public API of the Learn feature (skills, levels and exercises: /lp/*).
+export { LearnScreen } from './screens/LearnScreen';
+export { LearnXpScreen } from './screens/LearnXpScreen';
 export { SubjectScreen } from './screens/SubjectScreen';
 export { ExerciseScreen } from './screens/ExerciseScreen';
-export { LearnPathCard } from './components/LearnPathCard';
+export {
+  currentFirst,
+  mapPaths,
+  pathDone,
+  plural,
+} from './api/learnPath.mappers';
+export type { LpPath } from './models/learnPath.types';

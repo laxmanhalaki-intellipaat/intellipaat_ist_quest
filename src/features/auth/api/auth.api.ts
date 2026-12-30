@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 import { apiClient, endpoints, handleResponse } from '@services/api';
-import { coreApi, questApi } from '@services/api/quest';
+import { coreApi, questApi, type LpPathsDto } from '@services/api/quest';
 import { secureStorage } from '@services/storage/secureStorage';
 import type { AccessRequestInfo, AccessSummary } from '../models/auth.types';
 import type {
@@ -49,7 +49,7 @@ export const authApi = {
   /**
    * GET /quest/access for a session that isn't saved yet (its token is passed
    * explicitly, the interceptor can't see it), plus the class label from /me
-   * and the number of skill goals for the SSO steps (both best effort).
+   * and the number of Learn skills for the SSO steps (both best effort).
    */
   async access(session: Session): Promise<AccessSummary> {
     const auth = bearer(session.tokens.accessToken);
@@ -62,19 +62,14 @@ export const authApi = {
         .then(handleResponse)
         .catch(() => null),
     ]);
-    let goals = 0;
-    if (access.allowed) {
-      goals = await apiClient
-        .get<{ skills: { source: string }[] }>(
-          endpoints.skills.mastery,
-          {},
-          auth,
-        )
-        .then(handleResponse)
-        .then(r => r.skills.filter(s => s.source === 'target').length)
-        .catch(() => 0);
-    }
-    return toAccess(access, me, goals);
+    const skills = access.allowed
+      ? await apiClient
+          .get<LpPathsDto>(endpoints.learn.paths, {}, auth)
+          .then(handleResponse)
+          .then(r => r.paths.length)
+          .catch(() => 0)
+      : 0;
+    return toAccess(access, me, skills);
   },
   /** GET /quest/access/request: the student's campus-office request, if any. */
   async accessRequest(): Promise<AccessRequestInfo> {

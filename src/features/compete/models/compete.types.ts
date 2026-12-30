@@ -62,6 +62,17 @@ export type CompeteOverview = {
   contests: Contest[];
   hackathons: HackathonSummary[];
   results: MyResultRow[];
+  /** team contests the student can still form a team for */
+  teamContests: TeamContest[];
+  /** names for a team's context: "contest:4" → "ICPC Practice Cup" */
+  contextTitles: Record<string, string>;
+};
+
+export type TeamContest = {
+  id: number;
+  title: string;
+  /** "Teams of 2 to 3" */
+  teamSize: string;
 };
 
 /** A row in My results. */
@@ -201,6 +212,31 @@ export type HackTeam = {
   members: { id: number; name: string; captain: boolean }[];
   pendingInvites: { id: number; name: string }[];
 };
+
+/** What a team can be created for on the Teams tab (hackathon teams start in the hackathon). */
+export type TeamPurpose = 'icpc' | 'contest' | 'general';
+
+/** A team on the Teams tab (GET /quest/teams). */
+export type MyTeam = HackTeam & {
+  /** "contest:4" (a key of CompeteOverview.contextTitles), null without an id */
+  contextKey: string | null;
+  /** "Contest #4" / "ICPC" / "Hackathon" / "Practice" */
+  contextLabel: string;
+  /** still changing: invite, lock and leave are possible */
+  forming: boolean;
+  /** "Forming" / "Locked" */
+  statusLabel: string;
+};
+
+/** An invitation to someone else's team. */
+export type TeamInvite = {
+  id: number;
+  teamName: string;
+  /** "ICPC · from Ishaan ICPC · expires 19 Dec" */
+  detail: string;
+};
+
+export type MyTeams = { teams: MyTeam[]; invites: TeamInvite[] };
 
 export type Hackathon = {
   id: ID;

@@ -1,5 +1,10 @@
 import React from 'react';
-import { fireEvent, screen, within } from '@testing-library/react-native';
+import {
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react-native';
 import { http, HttpResponse } from 'msw';
 import { sample } from '@services/api/quest/__samples__';
 import { resetQuestMock } from '@services/api/quest/questMock';
@@ -68,6 +73,23 @@ describe('ProgramDetailScreen', () => {
       expect(screen.queryByTestId('program.apply')).toBeNull();
       await fireEvent.press(screen.getByTestId('program.back'));
       expect(mockGoBack).toHaveBeenCalled();
+    });
+
+    it('Connect GitHub opens the page the server sends', async () => {
+      server.use(
+        http.get('*/wp-json/ist/v1/me/github', () =>
+          HttpResponse.json({ ...sample('github'), configured: true }),
+        ),
+      );
+      await open('2');
+      await fireEvent.press(
+        await screen.findByTestId('program.github.connect'),
+      );
+      await waitFor(() =>
+        expect(openExternal).toHaveBeenCalledWith(
+          'https://github.com/login/oauth/authorize?client_id=demo',
+        ),
+      );
     });
 
     it('submits a weekly report for the current week', async () => {

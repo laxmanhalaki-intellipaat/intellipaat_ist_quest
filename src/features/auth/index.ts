@@ -3,7 +3,6 @@ export {
   authReducer,
   accessChanged,
   sessionStarted,
-  startConsumed,
   logout,
   loginSucceeded,
   initialAuthState,
@@ -23,7 +22,6 @@ export {
   selectAccessBlocked,
   selectAuth,
   selectIsLoggedIn,
-  selectStartAt,
   selectUser,
 } from './store/auth.selectors';
 export { useFcmTokenSync } from './hooks/useFcmTokenSync';
@@ -33,4 +31,4 @@ export { ForgotPasswordScreen } from './screens/ForgotPasswordScreen';
 export { ChangePasswordScreen } from './screens/ChangePasswordScreen';
 export { SsoScreen } from './screens/SsoScreen';
 export { AccessBlockedScreen } from './screens/AccessBlockedScreen';
-export type { QuestAccess, StartChoice, User } from './models/auth.types';
+export type { QuestAccess, User } from './models/auth.types';

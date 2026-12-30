@@ -8,6 +8,7 @@ import {
   type QuestIcpcDto,
   type QuestScoreboardDto,
   type QuestTeamDto,
+  type QuestTeamInviteDto,
 } from '@services/api/quest';
 import { decodeHtmlEntities, htmlToText } from '@utils/string';
 import type {
@@ -23,9 +24,12 @@ import type {
   HackTeam,
   LiveContest,
   MyResultRow,
+  MyTeam,
+  MyTeams,
   RoomProblem,
   StandingCell,
   StandingRow,
+  TeamInvite,
 } from '../models/compete.types';
 
 const LIVE_PHASES = ['running', 'frozen'];
@@ -195,6 +199,20 @@ export function toOverview(args: {
       .filter(c => isRegistered(c))
       .sort((a, b) => b.starts_at.localeCompare(a.starts_at))
       .map(c => toResultRow(c, args.icpc)),
+    teamContests: all
+      .filter(c => isTeam(c) && !isRegistered(c) && !registrationClosed(c))
+      .map(c => ({
+        id: c.id,
+        title: c.title,
+        teamSize: teamSizeLabel(c.team_min, c.team_max),
+      })),
+    contextTitles: Object.fromEntries([
+      ...all.map(c => [`contest:${c.id}`, c.title]),
+      ...args.hackathons.map(h => [
+        `hackathon:${h.id}`,
+        decodeHtmlEntities(h.title),
+      ]),
+    ]),
   };
 }
 
@@ -485,13 +503,22 @@ type Detail = QuestHackathonDetailDto;
 
 const dueLabel = (iso: string) => `${toIst(iso).format('D MMM, h:mm A')} IST`;
 
-const ROUND_DONE = ['closed', 'judging', 'results_published', 'completed'];
+const ROUND_DONE = [
+  'locked',
+  'closed',
+  'judging',
+  'results_published',
+  'completed',
+];
 
-function toRound(r: Detail['rounds'][number]): HackRound {
+function toRound(r: Detail['rounds'][number], now: number): HackRound {
+  // "locked" = no more entries, unless the round is still to open
+  const toOpen =
+    r.status === 'locked' && (parseServerDate(r.opens_at) ?? 0) > now;
   const state: HackRound['state'] =
     r.status === 'open'
       ? 'now'
-      : ROUND_DONE.includes(r.status)
+      : ROUND_DONE.includes(r.status) && !toOpen
       ? 'done'
       : 'next';
   return {
@@ -540,15 +567,18 @@ function toStatement(s: Detail['statements'][number]): HackStatement {
   };
 }
 
-function toTeam(t: QuestTeamDto, h: Detail): HackTeam {
+function toTeam(
+  t: QuestTeamDto,
+  size: { team_min: number; team_max: number },
+): HackTeam {
   const captain = t.captain_id;
   return {
     id: t.id,
     name: t.name,
     locked: t.status === 'locked',
     isCaptain: !!t.is_captain,
-    min: t.min_size ?? h.team_min,
-    max: t.max_size ?? h.team_max,
+    min: t.min_size ?? size.team_min,
+    max: t.max_size ?? size.team_max,
     members: (t.members ?? [])
       .filter(m => !m.status || m.status === 'active')
       .map(m => ({
@@ -562,6 +592,54 @@ function toTeam(t: QuestTeamDto, h: Detail): HackTeam {
     })),
   };
 }
+
+// ─── Teams tab ──────────────────────────────────────────────────────────────
+
+const CONTEXTS: Record<string, string> = {
+  contest: 'Contest',
+  icpc: 'ICPC',
+  hackathon: 'Hackathon',
+  general: 'Practice',
+};
+const contextName = (type: string) => CONTEXTS[type] ?? capital(type);
+
+export function toMyTeam(t: QuestTeamDto): MyTeam {
+  const status = t.status ?? 'forming';
+  // the server sends context_id 0 or null for ICPC and practice teams
+  const cid = t.context_id || null;
+  return {
+    ...toTeam(t, { team_min: 1, team_max: t.members?.length ?? 1 }),
+    contextKey: cid ? `${t.context_type}:${cid}` : null,
+    contextLabel:
+      t.context_type === 'contest' && cid
+        ? `Contest #${cid}`
+        : contextName(t.context_type),
+    forming: status === 'forming',
+    statusLabel: capital(status.replace(/_/g, ' ')),
+  };
+}
+
+function toTeamInvite(i: QuestTeamInviteDto): TeamInvite {
+  return {
+    id: i.id,
+    teamName: i.team_name ?? 'A team',
+    detail: [
+      i.context_type ? contextName(i.context_type) : '',
+      i.invited_by ? `from ${i.invited_by}` : '',
+      i.expires_at ? `expires ${toIst(i.expires_at).format('D MMM')}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · '),
+  };
+}
+
+export const toMyTeams = (r: {
+  teams: QuestTeamDto[];
+  invites?: QuestTeamInviteDto[];
+}): MyTeams => ({
+  teams: r.teams.map(toMyTeam),
+  invites: (r.invites ?? []).map(toTeamInvite),
+});
 
 /** "mentors, certificate and leaderboard are on", "" when none is. */
 function featuresOn(h: Detail): string {
@@ -599,9 +677,10 @@ function toStages(h: Detail, rounds: HackRound[]): HackStage[] {
 const TEAM_BLOCKERS = ['team_required', 'team_size', 'team_not_locked'];
 
 export function toHackathonDetail(h: Detail): Hackathon {
+  const now = parseServerDate(h.server_time) ?? Date.now();
   const rounds = [...h.rounds]
     .sort((a, b) => a.ordinal - b.ordinal)
-    .map(toRound);
+    .map(r => toRound(r, now));
   const summary = toHackathonSummary(h);
   const blockers = h.register_blockers ?? [];
   return {
@@ -653,7 +732,7 @@ export function toHackathonDetail(h: Detail): Hackathon {
     rounds,
     awards: (h.awards ?? []).map(a => ({
       title: typeof a.title === 'string' && a.title ? a.title : 'Award',
-      detail: a.rank != null ? `${ordinal(Number(a.rank))} place` : '',
+      detail: a.position != null ? `${ordinal(a.position)} place` : '',
     })),
     team: h.my_team ? toTeam(h.my_team, h) : null,
     teamMin: h.team_min,

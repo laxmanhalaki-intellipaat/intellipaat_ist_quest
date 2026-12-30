@@ -18,6 +18,7 @@ import {
 import { makeStyles, useTheme } from '@theme';
 import {
   Button,
+  BackLink,
   ErrorState,
   Skeleton,
   Text,
@@ -89,6 +90,8 @@ export function CodeLabScreen() {
     return (
       <SafeAreaView style={styles.safe} testID="codelab.screen">
         <View style={styles.lpPad}>
+          {/* no swipe back here, so iPhones need a way out */}
+          <BackLink label="Back" onPress={lab.leave} testID="codelab.back" />
           {lab.loading ? (
             <View style={styles.gap} testID="codelab.loading">
               <Skeleton width="70%" height={32} />
@@ -362,7 +365,7 @@ export function CodeLabScreen() {
 const useStyles = makeStyles(t => ({
   safe: { flex: 1, backgroundColor: t.colors.surface },
   scrollContent: { paddingBottom: 72 },
-  lpPad: { padding: 24 },
+  lpPad: { padding: 24, gap: 16 },
   gap: { gap: 16 },
   flex: { flex: 1 },
   rel: { position: 'relative', zIndex: 20 },

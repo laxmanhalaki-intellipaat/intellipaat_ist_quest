@@ -13,7 +13,6 @@ import type {
   ProblemsQuery,
   QuestAccessRequestSentDto,
   QuestAccessRequestStateDto,
-  QuestDiagnosticStateDto,
   QuestAccessDto,
   QuestAssessmentDto,
   AttemptAnswerDto,
@@ -40,9 +39,11 @@ import type {
   QuestRuntimeDto,
   QuestSaveAnswersDto,
   QuestScoreboardDto,
-  QuestSkillDto,
   QuestStreakDto,
   QuestSubmissionDto,
+  QuestTopicDetailDto,
+  QuestTopicDto,
+  QuestTopicSetDto,
   QuestSubmitAttemptDto,
   PassportMeDto,
   QuestAppealDto,
@@ -254,17 +255,19 @@ export const coreApi = {
     ),
   /** POST /passport/me/achievements/{id}/correction { reason } (10+ characters) */
   requestPassportCorrection: (achievementId: number | string, reason: string) =>
-    post<unknown>(
-      `/passport/me/achievements/${id(achievementId)}/correction`,
-      { reason },
-    ),
+    post<unknown>(`/passport/me/achievements/${id(achievementId)}/correction`, {
+      reason,
+    }),
   /** GET /me/github: whether GitHub is set up and connected */
   github: () => get<GithubStatusDto>('/me/github'),
-  /** POST /me/github/connect → { url } to open; GitHub returns to istquest://github */
+  /** POST /me/github/connect → { authorize_url } to open; GitHub returns to istquest://github */
   githubConnect: () =>
-    post<{ url: string }>('/me/github/connect', {
-      return_url: 'istquest://github',
-    }),
+    post<{ authorize_url: string; state_expires_in?: number }>(
+      '/me/github/connect',
+      {
+        return_url: 'istquest://github',
+      },
+    ),
 };
 
 /** Learning paths ("Learn" in the web app; ist-legacy /lp/*). Reads, plus completing an exercise and the MCQ quiz. Code labs stay on the web. */
@@ -355,6 +358,11 @@ export const questApi = {
   submission: (sid: number | string) =>
     get<QuestSubmissionDto>(`/quest/submissions/${id(sid)}`),
   practiceSummary: () => get<QuestMetricsDto>('/quest/practice-summary'),
+  topics: () => get<ItemsDto<QuestTopicDto>>('/quest/topics'),
+  topic: (tid: number | string) =>
+    get<QuestTopicDetailDto>(`/quest/topics/${id(tid)}`),
+  topicSet: (tid: number | string, setId: number | string) =>
+    get<QuestTopicSetDto>(`/quest/topics/${id(tid)}/sets/${id(setId)}`),
   assignments: () => get<ItemsDto<QuestAssignmentDto>>('/quest/assignments'),
   assignment: (aid: number | string) =>
     get<QuestAssignmentDto>(`/quest/assignments/${id(aid)}`),
@@ -412,18 +420,8 @@ export const questApi = {
   miniQuest: (occurrenceId: number | string) =>
     get<QuestMiniQuestDto>(`/quest/mini-quests/${id(occurrenceId)}`),
 
-  // Skill levels, assessments, programs, mentor (read only)
-  mastery: () =>
-    get<{ skills: QuestSkillDto[]; server_time: string }>('/quest/mastery'),
+  // Assessments, programs, mentor (read only)
   assessments: () => get<ItemsDto<QuestAssessmentDto>>('/quest/assessments'),
-  /** "Find my level": the open diagnostic (or null) and my latest suggestions. */
-  diagnostic: () => get<QuestDiagnosticStateDto>('/quest/diagnostic'),
-  /** Same paper as startAttempt (201 new, 200 resumed); then saveAnswers / submitAttempt. 404 qst_no_diagnostic */
-  startDiagnostic: (accessCode?: string) =>
-    post<QuestAttemptPaperDto>(
-      '/quest/diagnostic',
-      accessCode ? { access_code: accessCode } : {},
-    ),
   /** 201 new attempt, 200 + `resumed` for the open one. 403 qst_not_open / qst_closed, 409 qst_no_attempts_left … */
   startAttempt: (assessmentId: number | string, accessCode?: string) =>
     post<QuestAttemptPaperDto>(

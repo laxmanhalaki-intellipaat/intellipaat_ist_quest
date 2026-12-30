@@ -5,7 +5,6 @@ import {
   hasFilters,
   problemMeta,
   rowMeta,
-  skillChips,
 } from '../problems';
 
 describe('filterProblems', () => {
@@ -24,13 +23,19 @@ describe('filterProblems', () => {
     });
     expect(byTopic.map(p => p.id)).toEqual(['6']);
   });
-  it('combines difficulty and skill', () => {
-    const r = filterProblems(PROBLEMS, {
-      query: '',
-      difficulty: 'Easy',
-      skill: 'SQL',
-    });
-    expect(r.map(p => p.id)).toEqual(['12']);
+  it("keeps the server's ids and order, then narrows by level", () => {
+    const ids = ['12', '1', 'gone', '6'];
+    expect(filterProblems(PROBLEMS, EMPTY_FILTERS, ids).map(p => p.id)).toEqual(
+      ['12', '1', '6'],
+    );
+    expect(
+      filterProblems(
+        PROBLEMS,
+        { ...EMPTY_FILTERS, difficulty: 'Easy' },
+        ids,
+      ).every(p => p.difficulty === 'Easy'),
+    ).toBe(true);
+    expect(filterProblems(PROBLEMS, EMPTY_FILTERS, [])).toEqual([]);
   });
   it('can find nothing', () => {
     expect(
@@ -43,7 +48,8 @@ describe('helpers', () => {
   it('detects active filters', () => {
     expect(hasFilters(EMPTY_FILTERS)).toBe(false);
     expect(hasFilters({ ...EMPTY_FILTERS, query: '  ' })).toBe(false);
-    expect(hasFilters({ ...EMPTY_FILTERS, skill: 'Java' })).toBe(true);
+    expect(hasFilters({ ...EMPTY_FILTERS, skillId: '1' })).toBe(true);
+    expect(hasFilters({ ...EMPTY_FILTERS, sort: 'oldest' })).toBe(true);
   });
   it('formats problem meta', () => {
     expect(problemMeta(PROBLEMS[0])).toBe('DSA L2 · Hashing · ~15 min');
@@ -66,11 +72,5 @@ describe('helpers', () => {
         minutes: 0,
       }),
     ).toBe('sql query');
-  });
-  it('builds skill chips from the problems', () => {
-    expect(skillChips(PROBLEMS).map(c => c.key)).toEqual([
-      '',
-      ...new Set(PROBLEMS.map(p => p.skill)),
-    ]);
   });
 });

@@ -5,10 +5,10 @@
  */
 import React, { type ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react-native';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 import { makeStyles, useTheme, type ColorToken } from '@theme';
 import { Text, Touchable } from '@ui';
-import type { Difficulty } from '../../models/practice.types';
+import type { Difficulty, StatusTone } from '../../models/practice.types';
 
 export type TagTone = 'plain' | 'or' | 'pu' | 'gr' | 'rd' | 'am';
 
@@ -21,11 +21,26 @@ const TAG: Record<TagTone, { bg: ColorToken; fg: ColorToken }> = {
   am: { bg: 'warningSoft', fg: 'warningText' },
 };
 
+/** the web's badge tones */
+export const STATUS_TAG: Record<StatusTone, TagTone> = {
+  success: 'gr',
+  warning: 'am',
+  danger: 'rd',
+  brand: 'pu',
+  neutral: 'plain',
+};
+
 export const DIFF_COLOR: Record<Difficulty, ColorToken> = {
   Easy: 'success',
   Medium: 'warningText',
   Hard: 'danger',
 };
+
+/**
+ * Android can measure a label a fraction too narrow and wrap its last word out
+ * of sight ("Wrong answer" showed as "Wrong"): a space gives it the room.
+ */
+const ROOM = Platform.OS === 'android' ? ' ' : '';
 
 /**
  * `.tag` — 22 high pill, 9 side padding, 5 gap, 13 icon, 11.5 / 600
@@ -55,6 +70,7 @@ export function Tag({
       {Icon ? <Icon size={13} color={colors[fg]} /> : null}
       <Text variant="chip" color={fg}>
         {label}
+        {ROOM}
       </Text>
     </View>
   );

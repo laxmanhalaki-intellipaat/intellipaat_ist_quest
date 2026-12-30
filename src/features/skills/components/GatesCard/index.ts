@@ -1,1 +1,0 @@
-export { GatesCard } from './GatesCard';

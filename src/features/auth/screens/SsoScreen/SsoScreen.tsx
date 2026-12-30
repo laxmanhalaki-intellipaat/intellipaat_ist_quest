@@ -6,17 +6,17 @@ import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppDispatch } from '@store/hooks';
 import { makeStyles } from '@theme';
-import { Button, Card, Chip, FadeIn, Text, Touchable } from '@ui';
+import { Button, Card, Chip, FadeIn, Text } from '@ui';
 import type { Session } from '../../api/auth.mappers';
 import { SetupSteps, type SetupStep } from '../../components/SetupSteps';
-import type { AccessSummary, StartChoice } from '../../models/auth.types';
+import type { AccessSummary } from '../../models/auth.types';
 import { exchangeSsoToken, finishSso } from '../../store/auth.thunks';
 
 /** Pause between the setup steps, so each one can be read (prototype: 650 ms). */
 export const STEP_MS = 650;
 
 type AuthStack = {
-  Sso: { token?: string; start?: StartChoice } | undefined;
+  Sso: { token?: string; start?: 'today' } | undefined;
   SignIn: undefined;
 };
 type Props = NativeStackScreenProps<AuthStack, 'Sso'>;
@@ -43,16 +43,18 @@ function stepsFor(access: AccessSummary | null): SetupStep[] {
       done: 'Linked to your LMS account',
     },
     {
-      title: 'Loading your goals',
-      done: `${access?.goalCount ?? 0} skills set by your academic team`,
+      title: 'Loading your skills',
+      done: `${access?.skillCount ?? 0} ${
+        access?.skillCount === 1 ? 'skill' : 'skills'
+      } to learn`,
     },
   ];
 }
 
 /**
  * Opened by the LMS "IST Quest" link (istquest://sso?token=…), prototype
- * `welcome`: signs in without a password, shows each setup step, then asks how
- * to start. A blocked student goes straight to AccessBlocked.
+ * `welcome`: signs in without a password, shows each setup step, then a Start
+ * button. A blocked student goes straight to AccessBlocked.
  */
 export function SsoScreen({ route }: Props) {
   const styles = useStyles();
@@ -95,26 +97,18 @@ export function SsoScreen({ route }: Props) {
     return () => clearTimeout(timer);
   }, [result, blocked, completed, steps.length, dispatch]);
 
-  // Dev builds only: istquest://sso?token=…&start=today picks the start choice
+  // Dev builds only: istquest://sso?token=…&start=today starts
   // without a tap, so screenshot / QA scripts can sign in from the CLI.
   const autoStart = __DEV__ ? route.params?.start : undefined;
   useEffect(() => {
     if (!autoStart || result.kind !== 'ok' || blocked) return;
     if (completed < steps.length) return;
-    dispatch(
-      finishSso({
-        session: result.session,
-        access: result.access,
-        startAt: autoStart,
-      }),
-    );
+    dispatch(finishSso({ session: result.session, access: result.access }));
   }, [autoStart, result, blocked, completed, steps.length, dispatch]);
 
-  const start = (startAt: StartChoice) => {
+  const start = () => {
     if (result.kind !== 'ok') return;
-    dispatch(
-      finishSso({ session: result.session, access: result.access, startAt }),
-    );
+    dispatch(finishSso({ session: result.session, access: result.access }));
   };
 
   const firstName =
@@ -170,25 +164,12 @@ export function SsoScreen({ route }: Props) {
           {result.kind === 'ok' && !blocked && completed >= steps.length ? (
             <FadeIn style={styles.choices}>
               <View style={styles.choicesHead}>
-                <Text variant="headline">How would you like to start?</Text>
+                <Text variant="headline">You're all set</Text>
                 <Text variant="body" color="textSecondary">
-                  You can change this any time.
+                  See today's plan and start practising right away.
                 </Text>
               </View>
-              <Choice
-                title="Find my level first"
-                text="A 10-question check suggests where to begin. It never changes your verified level."
-                tag="About 10 min"
-                onPress={() => start('diagnostic')}
-                testID="sso.findLevel"
-              />
-              <Choice
-                title="Jump straight in"
-                text="See today's plan and start practising right away."
-                tag="Recommended"
-                onPress={() => start('today')}
-                testID="sso.jumpIn"
-              />
+              <Button label="Start" onPress={start} testID="sso.start" />
             </FadeIn>
           ) : null}
 
@@ -207,38 +188,6 @@ export function SsoScreen({ route }: Props) {
         </Card>
       </ScrollView>
     </SafeAreaView>
-  );
-}
-
-type ChoiceProps = {
-  title: string;
-  text: string;
-  tag: string;
-  onPress: () => void;
-  testID: string;
-};
-
-/** Prototype `.choice button`: bordered option, no icon (hidden on the phone). */
-function Choice({ title, text, tag, onPress, testID }: ChoiceProps) {
-  const styles = useStyles();
-  return (
-    <Touchable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${title}. ${text}`}
-      style={styles.choice}
-      testID={testID}
-    >
-      <Text variant="subtitle">{title}</Text>
-      <Text variant="body" color="textSecondary">
-        {text}
-      </Text>
-      <View style={styles.choiceTag}>
-        <Text variant="captionStrong" color="textBody">
-          {tag}
-        </Text>
-      </View>
-    </Touchable>
   );
 }
 
@@ -262,23 +211,5 @@ const useStyles = makeStyles(t => ({
   failed: { gap: t.space.lg, marginTop: t.space.sm },
   choices: { gap: 14, marginTop: 18 },
   choicesHead: { gap: 6 },
-  // .choice button: 2 pt line border, 8 gap; a card-like surface
-  choice: {
-    gap: t.space.sm,
-    paddingVertical: t.layout.cardPaddingY,
-    paddingHorizontal: t.layout.cardPaddingX,
-    borderRadius: t.radii.lg,
-    borderWidth: 2,
-    borderColor: t.colors.border,
-    backgroundColor: t.colors.surface,
-  },
-  // .tag (neutral): full width in the grid, 22 high
-  choiceTag: {
-    height: 22,
-    justifyContent: 'center',
-    paddingHorizontal: 9,
-    borderRadius: 20,
-    backgroundColor: t.colors.surfaceMuted,
-  },
   fallback: { marginTop: t.space.lg },
 }));

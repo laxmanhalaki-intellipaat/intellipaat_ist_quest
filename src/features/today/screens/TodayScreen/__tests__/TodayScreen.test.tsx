@@ -27,7 +27,10 @@ describe('TodayScreen', () => {
       '0 of 3 done',
     );
     expect(screen.getByTestId('today.streak.days')).toHaveTextContent('4 days');
-    expect(screen.getByTestId('today.skill.2')).toBeTruthy();
+    // the real GET /lp/paths and /lp/dashboard samples
+    expect(screen.getByTestId('today.skill.1')).toHaveTextContent(
+      /Year 1 Programming Path.*0 of 3 levels done.*Now: Python Foundations \(3 of 6 exercises\)/,
+    );
     expect(screen.getByText('December Long Challenge')).toBeTruthy();
     expect(screen.getByTestId('today.mentorNote')).toBeTruthy();
   });

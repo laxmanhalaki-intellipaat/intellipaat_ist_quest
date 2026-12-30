@@ -61,7 +61,7 @@ type Route = RouteProp<
   'AssessmentAttempt'
 >;
 
-/** Full-screen timed paper (prototype `attempt`): autosaves every answer and resumes where you left off. "Find my level" (`diagnostic`) has its own question layout. */
+/** Full-screen timed paper (prototype `attempt`): autosaves every answer and resumes where you left off. A level check (`diagnostic`) has its own question layout. */
 export function AssessmentAttemptScreen() {
   const styles = useStyles();
   const p = useProto();
@@ -268,7 +268,7 @@ export function AssessmentAttemptScreen() {
           >
             {total > 0 ? `You answered ${answered} of ${total}. ` : ''}
             {diagnostic
-              ? 'Your suggested starting levels show in Find my level. They never change a verified level.'
+              ? 'This was a level check: there is no pass or fail.'
               : "Your faculty releases the result, and you'll get a notification."}
           </Text>
           {n > 0 && !diagnostic ? (
@@ -296,22 +296,11 @@ export function AssessmentAttemptScreen() {
               }}
               testID="attempt.submitted.today"
             />
-            {diagnostic ? (
-              <PButton
-                label="See my suggested levels"
-                onPress={() => {
-                  leaving.current = true;
-                  navigation.navigate('Diagnostic', undefined, { pop: true });
-                }}
-                testID="attempt.submitted.levels"
-              />
-            ) : (
-              <PButton
-                label="See completed"
-                onPress={() => toAssessments('completed')}
-                testID="attempt.submitted.completed"
-              />
-            )}
+            <PButton
+              label="See completed"
+              onPress={() => toAssessments('completed')}
+              testID="attempt.submitted.completed"
+            />
           </View>
         </Card>
       </Screen>

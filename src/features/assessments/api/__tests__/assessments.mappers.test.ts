@@ -47,6 +47,67 @@ describe('assessments mappers (real /quest/assessments sample)', () => {
     });
   });
 
+  const withState = (result_state: string | null) => ({
+    ...closed,
+    result: { ...closed.result!, result_state },
+  });
+
+  it.each([
+    ['qualified', 'Qualified · 70%', 'success', true],
+    ['not_qualified', 'Not yet · 70%', 'danger', false],
+    ['fail', 'Not yet · 70%', 'danger', false],
+    [null, 'Result released · 70%', 'neutral', null],
+  ])('result_state %s → %s', (state, result, tone, qualified) => {
+    expect(toCompleted(withState(state))).toMatchObject({
+      result,
+      tone,
+      resultId: '3',
+    });
+    expect(toResult(withState(state))?.qualified).toBe(qualified);
+  });
+
+  it.each([
+    ['withheld', 'Result withheld'],
+    ['pending', 'Result not released yet'],
+  ])('result_state %s has no result to open', (state, result) => {
+    expect(toCompleted(withState(state))).toMatchObject({
+      result,
+      tone: 'warning',
+      resultId: null,
+    });
+    expect(toResult(withState(state))).toBeNull();
+  });
+
+  it('a paper with no time limit says so, with its instructions first', () => {
+    const a = toAssessment({
+      ...open,
+      duration_minutes: null,
+      needs_code: true,
+      instructions: 'Bring your ID card.\n\nNo calculators.',
+    });
+    expect(a.meta[0]).toBe('No time limit');
+    expect(a.needsCode).toBe(true);
+    expect(a.rules.slice(0, 3)).toEqual([
+      'Bring your ID card.',
+      'No calculators.',
+      'No time limit. You can work until Wed 16 Dec, 11:00 PM IST.',
+    ]);
+    expect(toAssessment(open).needsCode).toBe(false);
+    expect(toResult({ ...closed, duration_minutes: null })?.time).toBe(
+      'No time limit',
+    );
+  });
+
+  it('a cancelled paper is not to do', () => {
+    const cancelled = { ...open, window: 'cancelled', attempts_used: 0 };
+    expect(isTodo(cancelled)).toBe(false);
+    expect(toCompleted(cancelled)).toMatchObject({
+      result: 'Cancelled',
+      note: 'You had started this one before it was cancelled',
+      resultId: null,
+    });
+  });
+
   it('an unreleased or missed paper has no result', () => {
     const pending = {
       ...closed,
@@ -134,11 +195,10 @@ describe('attempt mappers (real GET /quest/assessments/attempts/1 sample)', () =
       },
     };
     expect(toCompleted(taken)).toMatchObject({
-      result: 'Suggested levels ready',
+      result: 'Submitted',
       note: '0 of 9 marks',
       tone: 'neutral',
       resultId: null,
-      diagnostic: true,
     });
   });
 });

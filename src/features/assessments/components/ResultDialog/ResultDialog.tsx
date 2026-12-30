@@ -33,6 +33,8 @@ export function ResultDialog({
   const p = useProto();
   const { colors } = useTheme();
   const ok = !!r?.qualified;
+  /** released without a pass or fail decision */
+  const undecided = r != null && r.qualified == null;
   return (
     <DialogFrame
       visible={resultId != null}
@@ -69,21 +71,27 @@ export function ResultDialog({
               style={[
                 styles.top,
                 {
-                  backgroundColor: ok ? colors.successSoft : colors.dangerSoft,
+                  backgroundColor: undecided
+                    ? colors.surfaceMuted
+                    : ok
+                    ? colors.successSoft
+                    : colors.dangerSoft,
                 },
               ]}
             >
               <ScoreRing
                 percent={r.score}
-                color={ok ? 'success' : 'danger'}
+                color={undecided ? 'secondary' : ok ? 'success' : 'danger'}
                 testID="assess.result.score"
               />
               <View style={p.sp}>
-                <Tag
-                  label={ok ? 'Qualified' : 'Not yet'}
-                  icon={ok ? Check : undefined}
-                  tone={ok ? 'gr' : 'rd'}
-                />
+                {undecided ? null : (
+                  <Tag
+                    label={ok ? 'Qualified' : 'Not yet'}
+                    icon={ok ? Check : undefined}
+                    tone={ok ? 'gr' : 'rd'}
+                  />
+                )}
                 <Text
                   variant="bodyLarge"
                   color="textBody"

@@ -53,11 +53,11 @@ describe('SubjectScreen', () => {
     });
   });
 
-  it('shows the server message for a locked subject', async () => {
+  it('shows the server message for a locked level', async () => {
     mockParams = { subjectId: '2', pathId: 1 };
     await renderWithProviders(<SubjectScreen />);
     expect(await screen.findByTestId('lpSubject.locked')).toHaveTextContent(
-      /This subject is locked.*Complete "Python Foundations" first/,
+      /This level is locked.*Complete "Python Foundations" first/,
     );
   });
 });

@@ -1,4 +1,4 @@
-import { coreApi, questApi } from '@services/api/quest';
+import { coreApi, lpApi, questApi } from '@services/api/quest';
 import type { TodayDashboard } from '../models/today.types';
 import type { TodaySourcesDto } from './today.dto';
 import { toTodayDashboard } from './today.mappers';
@@ -7,15 +7,16 @@ const orNull = <T>(p: Promise<T>) => p.catch(() => null);
 
 export const todayApi = {
   /**
-   * GET /quest/home (required) + /me, /quest/mastery, /quest/mentor,
+   * GET /quest/home (required) + /me, /lp/paths, /lp/dashboard, /quest/mentor,
    * /quest/assessments and /quest/submissions (best effort).
    */
   async getDashboard(): Promise<TodayDashboard> {
-    const [home, me, mastery, mentor, assessments, submissions] =
+    const [home, me, paths, learn, mentor, assessments, submissions] =
       await Promise.all([
         questApi.home(),
         orNull(coreApi.me()),
-        orNull(questApi.mastery()),
+        orNull(lpApi.paths()),
+        orNull(lpApi.dashboard()),
         orNull(questApi.mentor()),
         orNull(questApi.assessments()),
         orNull(questApi.submissions({ per_page: 20 })),
@@ -23,7 +24,8 @@ export const todayApi = {
     const src: TodaySourcesDto = {
       home,
       me,
-      skills: mastery?.skills ?? [],
+      paths,
+      currentLevel: learn?.currentSubject ?? null,
       mentor,
       assessments: assessments?.items ?? [],
       submissions: submissions?.items ?? [],

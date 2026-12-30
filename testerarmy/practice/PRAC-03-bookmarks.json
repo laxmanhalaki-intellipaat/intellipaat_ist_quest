@@ -29,7 +29,7 @@
       "type": "act"
     },
     {
-      "title": "The Practice screen shows the title 'Practice' and tabs 'For you', 'All problems', 'Daily quests' and 'Saved'",
+      "title": "The Practice screen shows the title 'Practice' and tabs including 'For you', 'All problems', 'Topics' and 'Assignments'",
       "type": "assert"
     },
     {

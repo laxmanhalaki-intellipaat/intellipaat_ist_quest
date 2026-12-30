@@ -103,14 +103,20 @@ describe('AchievementScreen', () => {
     expect(screen.queryByTestId('achievement.edit')).toBeNull();
     expect(screen.queryByTestId('achievement.submit')).toBeNull();
     await fireEvent.press(screen.getByTestId('achievement.correction'));
-    const input = await screen.findByTestId('achievement.correctionSheet.input');
+    const input = await screen.findByTestId(
+      'achievement.correctionSheet.input',
+    );
     await fireEvent.changeText(input, 'Wrong');
-    await fireEvent.press(screen.getByTestId('achievement.correctionSheet.send'));
+    await fireEvent.press(
+      screen.getByTestId('achievement.correctionSheet.send'),
+    );
     expect(
       screen.getByTestId('achievement.correctionSheet.input.error'),
     ).toHaveTextContent('Write at least 10 characters');
     await fireEvent.changeText(input, 'The level should be 3, not 2.');
-    await fireEvent.press(screen.getByTestId('achievement.correctionSheet.send'));
+    await fireEvent.press(
+      screen.getByTestId('achievement.correctionSheet.send'),
+    );
     await waitFor(() =>
       expect(ok).toHaveBeenCalledWith(
         'Correction requested. IST will review it.',
@@ -172,7 +178,9 @@ describe('AchievementScreen', () => {
     expect(row).toBeTruthy();
     const remove = screen.getAllByLabelText('Remove hack.example/old')[0];
     await fireEvent.press(remove);
-    await waitFor(() => expect(screen.queryByText('hack.example/old')).toBeNull());
+    await waitFor(() =>
+      expect(screen.queryByText('hack.example/old')).toBeNull(),
+    );
 
     await fireEvent.press(screen.getByTestId('achievement.edit'));
     const title = await screen.findByTestId('achievementForm.title');
@@ -239,7 +247,7 @@ describe('AchievementScreen', () => {
       evidence: [
         {
           id: 91,
-          kind: 'link',
+          kind: 'url',
           label: 'Results page',
           url: 'https://club.example/results',
           file_name: null,
@@ -251,9 +259,9 @@ describe('AchievementScreen', () => {
       ],
       reviews: [
         {
-          decision: 'approved',
-          note: 'Checked with the club.',
-          created_at: '2026-12-02T10:30:00Z',
+          decision: 'approve',
+          reason: 'Checked with the club.',
+          decided_at: '2026-12-02T10:30:00Z',
         },
       ],
       can_edit: false,

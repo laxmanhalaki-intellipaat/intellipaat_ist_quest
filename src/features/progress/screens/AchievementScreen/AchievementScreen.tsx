@@ -60,6 +60,7 @@ const TONE: Record<AchievementStatus, TagTone> = {
   changes_requested: 'or',
   rejected: 'rd',
   revoked: 'rd',
+  withdrawn: 'plain',
   draft: 'plain',
 };
 
@@ -151,7 +152,8 @@ export function AchievementScreen() {
     ) : null;
 
   const evidenceRow = (e: Evidence, i: number, canRemove: boolean) => {
-    const Icon = e.kind === 'record' ? ShieldCheck : e.kind === 'link' ? Link2 : FileText;
+    const Icon =
+      e.kind === 'record' ? ShieldCheck : e.kind === 'link' ? Link2 : FileText;
     const body = (
       <>
         <Icon size={16} color={colors.textSecondary} />
@@ -224,7 +226,11 @@ export function AchievementScreen() {
           />
           <Tag label={a.category} testID="achievement.category" />
         </View>
-        <Text variant="headline" accessibilityRole="header" style={styles.title}>
+        <Text
+          variant="headline"
+          accessibilityRole="header"
+          style={styles.title}
+        >
           {a.title}
         </Text>
         <Text color="textSecondary" testID="achievement.source">
@@ -318,7 +324,10 @@ export function AchievementScreen() {
         ) : null}
       </Card>
 
-      {a.canEdit || a.canSubmit || a.status === 'draft' || a.canRequestCorrection ? (
+      {a.canEdit ||
+      a.canSubmit ||
+      a.status === 'draft' ||
+      a.canRequestCorrection ? (
         <Card testID="achievement.actions">
           {a.canSubmit ? (
             <Text color="textSecondary" style={styles.note}>

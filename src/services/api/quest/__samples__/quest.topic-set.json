@@ -1,0 +1,43 @@
+{
+  "id": 1,
+  "title": "First steps",
+  "description": "Loops, strings and lists.",
+  "topic": {
+    "id": 1,
+    "title": "Python"
+  },
+  "problems": [
+    {
+      "id": 1,
+      "slug": "two-sum",
+      "title": "Two Sum",
+      "difficulty": "easy",
+      "problem_type": "stdio",
+      "tags": ["arrays", "hashing"],
+      "status": "solved",
+      "bookmarked": false,
+      "skill": {
+        "id": 2,
+        "title": "Data Structures and Algorithms"
+      },
+      "level": 1,
+      "est_minutes": 15
+    },
+    {
+      "id": 3,
+      "slug": "reverse-the-words",
+      "title": "Reverse the Words",
+      "difficulty": "easy",
+      "problem_type": "stdio",
+      "tags": ["strings"],
+      "status": "solved",
+      "bookmarked": false,
+      "skill": {
+        "id": 1,
+        "title": "Python"
+      },
+      "level": 1,
+      "est_minutes": 15
+    }
+  ]
+}

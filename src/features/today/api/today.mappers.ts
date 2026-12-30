@@ -1,3 +1,4 @@
+import { currentFirst, mapPaths, pathDone, plural } from '@features/learnPath';
 import {
   parseServerDate,
   toIst,
@@ -17,19 +18,6 @@ import type {
 } from '../models/today.types';
 import type { TodaySourcesDto } from './today.dto';
 
-/** Skill level names, L1 – L6 (prototype `LV`); the API sends its own labels. */
-export const LEVEL_NAMES = [
-  'Foundation',
-  'Practitioner',
-  'Intermediate',
-  'Advanced',
-  'Expert',
-  'Mastery',
-] as const;
-
-export const levelName = (level: number): string | null =>
-  level >= 1 && level <= LEVEL_NAMES.length ? LEVEL_NAMES[level - 1] : null;
-
 const ms = (iso: string | null | undefined) => parseServerDate(iso) ?? 0;
 
 /** "just now" · "25 min ago" · "2 h ago" · "3 days ago" */
@@ -42,10 +30,6 @@ export function ago(iso: string, now: number): string {
   const d = Math.round(h / 24);
   return `${d} day${d > 1 ? 's' : ''} ago`;
 }
-
-/** "1 day" / "4 days" (web `lt`). */
-const plural = (n: number, word: string) =>
-  `${n} ${n === 1 ? word : `${word}s`}`;
 
 /** Hours from now until `iso` (Infinity when there is no date). */
 const hoursUntil = (iso: string | null | undefined, now: number) =>
@@ -202,35 +186,25 @@ const RUNTIME: Record<string, string> = {
   sql: 'SQL',
 };
 
+/** Web's "Your skills": the current skill first, up to 4. */
 export function toSkills(src: TodaySourcesDto): SkillSummary[] {
-  return src.skills
-    .filter(s => !s.exempt)
-    .map(s => {
-      const label =
-        s.levels.find(l => l.level_no === s.current_level)?.label ??
-        levelName(s.current_level);
-      const goal = s.target_level ?? s.current_level;
-      const f = s.focus;
-      const open = f?.steps.find(st => st.mandatory && !st.met);
-      const next =
-        s.current_level >= goal
-          ? f
-            ? `Goal reached. Try L${f.level_no} ${f.label} when ready`
-            : 'Goal reached'
-          : open
-          ? open.title
-          : f
-          ? `Work towards L${f.level_no} ${f.label}`
-          : '';
-      return {
-        id: String(s.id),
-        name: s.title,
-        level: s.current_level,
-        goal,
-        levelName: s.current_level ? label : null,
-        next,
-      };
-    });
+  const cur = src.currentLevel;
+  const paths = src.paths ? mapPaths(src.paths) : [];
+  return currentFirst(paths, cur?.pathId)
+    .slice(0, 4)
+    .map(p => ({
+      id: String(p.id),
+      name: p.name,
+      levelsDone: p.completedSubjects,
+      levels: p.subjectCount,
+      progress: p.percent / 100,
+      started: p.hasProgress,
+      done: pathDone(p),
+      now:
+        cur?.pathId === p.id
+          ? `${cur.name} (${cur.completed} of ${plural(cur.total, 'exercise')})`
+          : null,
+    }));
 }
 
 function contestItem(c: QuestContestDto, now: number): ComingUpItem | null {
@@ -312,6 +286,7 @@ export function toComingUp(src: TodaySourcesDto, now: number): ComingUpItem[] {
     .forEach(x => {
       const open = x.window === 'open';
       const at = toIst(open ? x.closes_at : x.opens_at);
+      const length = x.duration_minutes ? ` · ${x.duration_minutes} min` : '';
       items.push({
         at: ms(open ? x.closes_at : x.opens_at),
         item: {
@@ -321,10 +296,8 @@ export function toComingUp(src: TodaySourcesDto, now: number): ComingUpItem[] {
           live: false,
           title: x.title,
           subtitle: open
-            ? `Open now · ${x.duration_minutes} min · closes ${at.format(
-                'h:mm A',
-              )}`
-            : `Opens ${at.format('h:mm A')} · ${x.duration_minutes} min`,
+            ? `Open now${length} · closes ${at.format('h:mm A')}`
+            : `Opens ${at.format('h:mm A')}${length}`,
           action: {
             label: open ? 'Start' : 'Details',
             primary: false,

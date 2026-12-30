@@ -1,8 +1,10 @@
 import type { PaperSection } from '../models/assessments.types';
 
-/** 1805 s → "30:05"; never negative. */
+/** 1805 s → "30:05"; a day or more (no time limit) → "2d 5h"; never negative. */
 export function formatClock(totalSeconds: number): string {
   const s = Math.max(0, Math.floor(totalSeconds));
+  if (s >= 86_400)
+    return `${Math.floor(s / 86_400)}d ${Math.floor((s % 86_400) / 3600)}h`;
   const m = Math.floor(s / 60);
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }

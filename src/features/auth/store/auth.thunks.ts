@@ -7,7 +7,7 @@ import type { AppDispatch, RootState } from '@store/types';
 import { logger } from '@utils/logger';
 import { authApi } from '../api/auth.api';
 import type { Session } from '../api/auth.mappers';
-import type { AccessSummary, StartChoice } from '../models/auth.types';
+import type { AccessSummary } from '../models/auth.types';
 import { accessChanged, loginSucceeded, logout } from './auth.slice';
 
 export type LoginArgs = { username: string; password: string };
@@ -52,7 +52,6 @@ async function startSession(
   dispatch: AppDispatch,
   session: Session,
   access: AccessSummary,
-  startAt?: StartChoice,
 ) {
   await secureStorage.setTokens(session.tokens, { persist: true });
   dispatch(
@@ -60,7 +59,6 @@ async function startSession(
       user: session.user,
       access: access.status,
       accessMessage: access.message,
-      startAt,
     }),
   );
 }
@@ -108,11 +106,13 @@ export const resetPassword = createPasswordThunk(
       );
       const access = await authApi.access(session);
       await startSession(dispatch, session, access);
-      if (access.status === 'active')
-        webSession.create(name, args.newPassword);
+      if (access.status === 'active') webSession.create(name, args.newPassword);
       return session.user;
     } catch (e) {
-      return rejectWithValue({ code: errorCode(e), message: getErrorMessage(e) });
+      return rejectWithValue({
+        code: errorCode(e),
+        message: getErrorMessage(e),
+      });
     }
   },
 );
@@ -157,14 +157,11 @@ export const exchangeSsoToken = createLoginThunk(
   },
 );
 
-/** Step 2: the student chose how to start (or access is blocked → no choice). */
+/** Step 2: the student taps Start (or access is blocked → straight away). */
 export const finishSso = createAppAsyncThunk(
   'auth/finishSso',
-  async (
-    args: { session: Session; access: AccessSummary; startAt?: StartChoice },
-    { dispatch },
-  ) => {
-    await startSession(dispatch, args.session, args.access, args.startAt);
+  async (args: { session: Session; access: AccessSummary }, { dispatch }) => {
+    await startSession(dispatch, args.session, args.access);
   },
 );
 

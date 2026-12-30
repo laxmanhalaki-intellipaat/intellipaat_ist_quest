@@ -1,6 +1,6 @@
 # IST Quest
 
-Student app for IST Quest: daily plan, skill levels L1 to L6, coding practice, contests,
+Student app for IST Quest: daily plan, Learn skills and levels, coding practice, contests,
 programs, mentor and Passport.
 
 | | |

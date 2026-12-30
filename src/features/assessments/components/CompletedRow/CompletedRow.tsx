@@ -16,12 +16,10 @@ type Props = {
   item: CompletedAssessment;
   divider: boolean;
   onView: () => void;
-  /** diagnostic rows: open the suggested levels */
-  onLevels?: () => void;
 };
 
 /** Prototype `.lrow` on Completed: title + date, result + note on the right, then "View result" — one row. */
-export function CompletedRow({ item, divider, onView, onLevels }: Props) {
+export function CompletedRow({ item, divider, onView }: Props) {
   const styles = useStyles();
   const p = useProto();
   return (
@@ -43,15 +41,7 @@ export function CompletedRow({ item, divider, onView, onLevels }: Props) {
           {item.note}
         </Text>
       </View>
-      {item.diagnostic && onLevels ? (
-        <PButton
-          label="See levels"
-          small
-          onPress={onLevels}
-          style={styles.view}
-          testID={`assess.completed.${item.id}.levels`}
-        />
-      ) : item.resultId ? (
+      {item.resultId ? (
         <PButton
           label="View result"
           small

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check } from 'lucide-react-native';
 import { ScrollView, View } from 'react-native';
 import { makeStyles, useTheme } from '@theme';
-import { Text, toast } from '@ui';
+import { Text, TextField, toast } from '@ui';
 import { CloseX, DialogFrame } from '../DialogFrame';
 import { PButton, PCheck, useProto } from '../proto';
 
@@ -10,10 +10,12 @@ type Props = {
   visible: boolean;
   title: string;
   rules: string[];
+  /** the paper needs an access code from the faculty */
+  needsCode?: boolean;
   /** the attempt is being started on the server */
   starting?: boolean;
   onClose: () => void;
-  onStart: () => void;
+  onStart: (accessCode?: string) => void;
 };
 
 /** "Before you start" (prototype `astart` / `ago2`). */
@@ -21,6 +23,7 @@ export function StartRulesDialog({
   visible,
   title,
   rules,
+  needsCode = false,
   starting = false,
   onClose,
   onStart,
@@ -29,13 +32,30 @@ export function StartRulesDialog({
   const p = useProto();
   const { colors } = useTheme();
   const [ready, setReady] = useState(false);
+  const [code, setCode] = useState('');
   useEffect(() => {
-    if (visible) setReady(false);
+    if (!visible) return;
+    setReady(false);
+    setCode('');
   }, [visible]);
+
+  const start = () => {
+    const accessCode = code.trim();
+    const missing = !ready
+      ? 'Please tick the box to start'
+      : needsCode && !accessCode
+      ? 'Enter the access code to start'
+      : null;
+    if (missing) toast.warning(missing, { placement: 'bottom' });
+    else onStart(needsCode ? accessCode : undefined);
+  };
 
   return (
     <DialogFrame visible={visible} onClose={onClose} testID="assess.rules">
-      <ScrollView contentContainerStyle={styles.pad}>
+      <ScrollView
+        contentContainerStyle={styles.pad}
+        keyboardShouldPersistTaps="handled"
+      >
         <View style={p.row}>
           <View style={p.sp}>
             <Text variant="caption" color="textSecondary">
@@ -57,6 +77,21 @@ export function StartRulesDialog({
             </View>
           ))}
         </View>
+        {needsCode ? (
+          <View style={styles.code}>
+            <TextField
+              label="Access code"
+              required
+              value={code}
+              onChangeText={setCode}
+              maxLength={40}
+              autoCapitalize="none"
+              autoCorrect={false}
+              placeholder="From your faculty"
+              testID="assess.rules.code"
+            />
+          </View>
+        ) : null}
         <PCheck
           label="I'm ready and understand these rules"
           checked={ready}
@@ -69,13 +104,7 @@ export function StartRulesDialog({
           wide
           loading={starting}
           style={styles.start}
-          onPress={() =>
-            ready
-              ? onStart()
-              : toast.warning('Please tick the box to start', {
-                  placement: 'bottom',
-                })
-          }
+          onPress={start}
           testID="assess.rules.start"
         />
       </ScrollView>
@@ -100,5 +129,6 @@ const useStyles = makeStyles(t => ({
     justifyContent: 'center',
     backgroundColor: t.colors.successSoft,
   },
+  code: { marginBottom: 14 },
   start: { marginTop: 12 },
 }));

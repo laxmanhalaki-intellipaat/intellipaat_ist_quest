@@ -22,9 +22,28 @@ describe('linking: Compete, Programs and Assessments are separate flows', () => 
     expect(tab?.state?.routes.map(r => r.name)).toEqual(['Learn']);
   });
 
-  it('a learning path link keeps Learn behind it', () => {
-    const tab = routeOf('learnpath')?.state?.routes.at(-1);
-    expect(tab?.state?.routes.map(r => r.name)).toEqual(['Learn', 'LearnPath']);
+  it.each(['learnpath', 'diagnostic'])(
+    'the old %s link opens the Learn tab',
+    path => {
+      const tab = routeOf(path)?.state?.routes.at(-1);
+      expect(tab?.state?.routes.map(r => r.name)).toEqual(['Learn']);
+    },
+  );
+
+  it.each([
+    ['learn/xp', 'LearnXp'],
+    ['learnpath/subjects/1', 'LearnSubject'],
+  ])('%s keeps Learn behind it', (path, name) => {
+    const tab = routeOf(path)?.state?.routes.at(-1);
+    expect(tab?.state?.routes.map(r => r.name)).toEqual(['Learn', name]);
+  });
+
+  it('a Learn link can name the skill and level', () => {
+    const tab = routeOf('learn?skillId=2&levelId=5')?.state?.routes.at(-1);
+    expect(tab?.state?.routes[0].params).toEqual({
+      skillId: '2',
+      levelId: '5',
+    });
   });
 
   it('a program and a program task keep their own links', () => {

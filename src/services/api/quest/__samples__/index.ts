@@ -31,14 +31,15 @@ import type {
   QuestProgramDto,
   QuestRuntimeDto,
   QuestScoreboardDto,
-  QuestSkillDto,
   QuestStreakDto,
   QuestSubmissionDto,
+  QuestTopicDetailDto,
+  QuestTopicDto,
+  QuestTopicSetDto,
   QuestTeamDto,
   QuestTeamInviteDto,
   PassportAchievementDto,
   QuestAccessRequestStateDto,
-  QuestDiagnosticStateDto,
   PassportMeDto,
   QuestAppealsDto,
   PassportPortfolioDto,
@@ -87,6 +88,10 @@ export const samples = {
   assignments:
     require('./quest.assignments.json') as ItemsDto<QuestAssignmentDto>,
   assignment: require('./quest.assignment.json') as QuestAssignmentDto,
+  // topics: written from the web app's use of them, not captured
+  topics: require('./quest.topics.json') as ItemsDto<QuestTopicDto>,
+  topic: require('./quest.topic.json') as QuestTopicDetailDto,
+  topicSet: require('./quest.topic-set.json') as QuestTopicSetDto,
   contests: require('./quest.contests.json') as ItemsDto<QuestContestDto>,
   contestsPast:
     require('./quest.contests-past.json') as ItemsDto<QuestContestDto>,
@@ -101,10 +106,6 @@ export const samples = {
   miniQuests:
     require('./quest.mini-quests.json') as ItemsDto<QuestMiniQuestDto>,
   miniQuest: require('./quest.mini-quest.json') as QuestMiniQuestDto,
-  mastery: require('./quest.mastery.json') as {
-    skills: QuestSkillDto[];
-    server_time: string;
-  },
   assessments:
     require('./quest.assessments.json') as ItemsDto<QuestAssessmentDto>,
   /** GET /quest/assessments/attempts/1: an evaluated attempt */
@@ -131,11 +132,7 @@ export const samples = {
   grants: require('./rewards.grants.json') as ItemsDto<RewardGrantDto>,
   passport: require('./passport.me.json') as PassportMeDto,
   portfolio: require('./passport.portfolio.json') as PassportPortfolioDto,
-  // Phase 2 (15 Dec): diagnostic, access request, server Today plan
-  diagnostic: require('./quest.diagnostic.json') as QuestDiagnosticStateDto,
-  /** after the test student's real attempt (15 Dec, 13:01) */
-  diagnosticDone:
-    require('./quest.diagnostic-done.json') as QuestDiagnosticStateDto,
+  // Phase 2 (15 Dec): access request, server Today plan
   accessRequest:
     require('./quest.access-request.json') as QuestAccessRequestStateDto,
   planToday: require('./quest.plan-today.json') as unknown,

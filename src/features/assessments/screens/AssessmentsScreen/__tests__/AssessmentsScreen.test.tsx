@@ -5,8 +5,11 @@ import {
   waitFor,
   within,
 } from '@testing-library/react-native';
+import { http, HttpResponse } from 'msw';
 import { ApiError } from '@services/api';
+import { sample } from '@services/api/quest/__samples__';
 import { resetQuestMock } from '@services/api/quest/questMock';
+import { server } from '@test/msw/server';
 import { renderWithProviders } from '@test/renderWithProviders';
 import { toast } from '@ui';
 import { assessmentsApi } from '../../../api/assessments.api';
@@ -90,6 +93,46 @@ describe('AssessmentsScreen', () => {
     const a = store.getState().assessments.attempts['1'];
     expect(a.attemptId).toBeGreaterThan(0);
     expect(a.endsAt - Date.now()).toBeGreaterThan(19 * 60_000);
+  });
+
+  it('asks for the access code when the paper needs one, and sends it', async () => {
+    const warn = jest.spyOn(toast, 'warning');
+    let body: unknown;
+    const list = sample('assessments');
+    server.use(
+      http.get('*/wp-json/ist/v1/quest/assessments', () =>
+        HttpResponse.json({
+          ...list,
+          items: list.items.map(a =>
+            a.id === 1 ? { ...a, needs_code: true } : a,
+          ),
+        }),
+      ),
+      http.post(
+        '*/wp-json/ist/v1/quest/assessments/1/attempts',
+        async ({ request }) => {
+          body = await request.json();
+          return HttpResponse.json(sample('attempt'), { status: 201 });
+        },
+      ),
+    );
+    await renderWithProviders(<AssessmentsScreen />);
+    await fireEvent.press(await screen.findByTestId('assess.card.1.start'));
+    await fireEvent.press(screen.getByTestId('assess.rules.ready'));
+    await fireEvent.press(screen.getByTestId('assess.rules.start'));
+    expect(warn).toHaveBeenCalledWith(
+      'Enter the access code to start',
+      expect.anything(),
+    );
+    expect(body).toBeUndefined();
+
+    await fireEvent.changeText(
+      screen.getByTestId('assess.rules.code'),
+      ' ROOM-4 ',
+    );
+    await fireEvent.press(screen.getByTestId('assess.rules.start'));
+    await waitFor(() => expect(body).toEqual({ access_code: 'ROOM-4' }));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalled());
   });
 
   it("shows the server's reason when a paper can't be started", async () => {

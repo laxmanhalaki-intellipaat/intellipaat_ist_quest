@@ -8,7 +8,7 @@ import {
   INELIGIBLE_SSO_TOKEN,
   resetAuthFixtures,
 } from '../../__mocks__/auth.fixtures';
-import { selectAccessBlocked, selectStartAt } from '../auth.selectors';
+import { selectAccessBlocked } from '../auth.selectors';
 import {
   exchangeSsoToken,
   finishSso,
@@ -58,22 +58,21 @@ describe('login (ist-core /auth/login)', () => {
 });
 
 describe('LMS link sign-in (SSO)', () => {
-  it('exchanges the token, then signs in with the chosen start', async () => {
+  it('exchanges the token, then signs in on Start', async () => {
     const store = createTestStore();
     const ex = await store.dispatch(exchangeSsoToken(DEMO_SSO_TOKEN));
     expect(exchangeSsoToken.fulfilled.match(ex)).toBe(true);
-    // not signed in until the student chooses how to start
+    // not signed in until the student taps Start
     expect(store.getState().auth.isLoggedIn).toBe(false);
     if (!exchangeSsoToken.fulfilled.match(ex)) return;
-    // class · semester · college from GET /me; 4 skill targets in /quest/mastery
+    // class · semester · college from GET /me; 1 skill in /lp/paths
     expect(ex.payload.access.classLabel).toBe(
       'CSE-A · Year 1 · Test Campus Pune',
     );
-    expect(ex.payload.access.goalCount).toBe(4);
+    expect(ex.payload.access.skillCount).toBe(1);
 
-    await store.dispatch(finishSso({ ...ex.payload, startAt: 'diagnostic' }));
+    await store.dispatch(finishSso(ex.payload));
     expect(store.getState().auth.isLoggedIn).toBe(true);
-    expect(selectStartAt(store.getState())).toBe('diagnostic');
   });
 
   it('a token works only once', async () => {

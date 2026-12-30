@@ -58,7 +58,10 @@ const LINKS: { key: 'github' | 'linkedin' | 'website'; label: string }[] = [
 ];
 
 function portfolioLinks(d: PassportProfileDto['links']): PassportLink[] {
-  const list = (d.portfolio ?? []) as ({ title?: string; url: string } | string)[];
+  const list = (d.portfolio ?? []) as (
+    | { title?: string; url: string }
+    | string
+  )[];
   return list
     .map(p => (typeof p === 'string' ? { url: p } : p))
     .filter(p => nonEmpty(p.url))
@@ -152,7 +155,16 @@ const STATUS: Record<AchievementStatus, string> = {
   verified: 'Verified',
   rejected: 'Rejected',
   revoked: 'Revoked',
+  withdrawn: 'Withdrawn',
 };
+
+/** The server's status → the app's ("under_review" is our "in_review"). */
+const toStatus = (s: string): AchievementStatus =>
+  s === 'under_review'
+    ? 'in_review'
+    : s in STATUS
+    ? (s as AchievementStatus)
+    : 'submitted';
 
 /** outcome_type → label (web: the claim form's Outcome list) */
 export const OUTCOME: Record<string, string> = {
@@ -176,6 +188,7 @@ const CHANGE_SOURCE: Record<string, string> = {
   reviewer: 'IST reviewer',
   staff: 'IST staff',
   admin: 'IST staff',
+  admin_correction: 'IST staff',
 };
 
 const DECISION: Record<string, string> = {
@@ -261,7 +274,8 @@ function toEvidence(e: PassportEvidenceDto, source: string): Evidence | null {
         .filter(Boolean)
         .join(' · '),
     };
-  if (e.kind === 'link' && nonEmpty(e.url))
+  // the server's kind is "url"
+  if ((e.kind === 'url' || e.kind === 'link') && nonEmpty(e.url))
     return {
       id: String(e.id),
       kind: 'link',
@@ -276,12 +290,12 @@ function toEvidence(e: PassportEvidenceDto, source: string): Evidence | null {
 export function toAchievementDetail(
   d: PassportAchievementDetailDto,
 ): AchievementDetail {
-  const status = (d.status in STATUS ? d.status : 'submitted') as AchievementStatus;
+  const status = toStatus(d.status);
   const source = nonEmpty(d.source_label) ?? humanize(d.source_system);
   return {
     id: String(d.id),
     title: d.title,
-    category: d.category.name,
+    category: d.category?.name ?? 'Achievement',
     status,
     statusLabel: STATUS[status],
     source,
@@ -295,18 +309,21 @@ export function toAchievementDetail(
     outcome: d.outcome_type
       ? OUTCOME[d.outcome_type] ?? humanize(d.outcome_type)
       : null,
-    facts: toFacts(d.category.code, d.details ?? {}),
+    facts: toFacts(d.category?.code ?? '', d.details ?? {}),
     evidence: (d.evidence ?? [])
       .map(e => toEvidence(e, source))
       .filter((e): e is Evidence => e !== null),
-    reviews: (d.reviews ?? []).map((r, i) => ({
-      id: String((r as { id?: unknown }).id ?? i),
-      decision: r.decision
-        ? DECISION[r.decision] ?? humanize(r.decision)
-        : 'Reviewed',
-      note: nonEmpty(r.note ?? null),
-      date: istDay(r.created_at ?? null),
-    })),
+    // a pending review has no decision yet: nothing to show
+    reviews: (d.reviews ?? [])
+      .filter(r => r.decision !== 'pending')
+      .map((r, i) => ({
+        id: String(r.id ?? i),
+        decision: r.decision
+          ? DECISION[r.decision] ?? humanize(r.decision)
+          : 'Reviewed',
+        note: nonEmpty(r.reason),
+        date: istDay(r.decided_at ?? null),
+      })),
     history: [...(d.history ?? [])]
       .sort((a, b) => b.revision - a.revision)
       .map(h => ({
@@ -319,7 +336,7 @@ export function toAchievementDetail(
     canRequestCorrection: !!d.can_request_correction,
     version: d.version,
     form: {
-      category: d.category.code,
+      category: d.category?.code ?? '',
       title: d.title,
       issuer: d.issuer ?? '',
       startDate: d.start_date?.slice(0, 10) ?? '',
@@ -473,4 +490,7 @@ export const skillsChanged = (
   current: { name: string }[],
 ): boolean =>
   commaList(text).join('\u0000').toLowerCase() !==
-  current.map(c => c.name).join('\u0000').toLowerCase();
+  current
+    .map(c => c.name)
+    .join('\u0000')
+    .toLowerCase();

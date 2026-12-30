@@ -1,6 +1,6 @@
 {
-  "title": "LEARN-01 Skill tabs switch skill",
-  "description": "Learn shows Python, DSA, Java and SQL tabs and switching updates the level view. Runs on mock data.",
+  "title": "LEARN-01 Learn skills and levels",
+  "description": "Learn shows the student's skills with levels done, and the open skill's level path. Runs on mock data.",
   "platform": "mobile",
   "steps": [
     {
@@ -25,27 +25,11 @@
       "type": "act"
     },
     {
-      "title": "The Learn screen shows tabs for 'Python Programming', 'Data Structures & Algorithms', 'Java Programming' and 'SQL & Databases', each with a level line like 'L2 Practitioner · goal L3'",
+      "title": "A 'Year 1 Programming Path' tab shows 'In progress · 0 of 3 levels done'",
       "type": "assert"
     },
     {
-      "title": "Python is selected and 'Topics in L3 Intermediate' is shown",
-      "type": "assert"
-    },
-    {
-      "title": "Tap the 'Java' tab",
-      "type": "act"
-    },
-    {
-      "title": "A banner says 'You reached your semester goal for Java'",
-      "type": "assert"
-    },
-    {
-      "title": "Tap the 'SQL' tab",
-      "type": "act"
-    },
-    {
-      "title": "'Topics in L1 Foundation' is shown",
+      "title": "'Level path' lists 'Python Foundations' with 'You are here', then 'Data Structures in Python' and 'SQL and Databases' as locked",
       "type": "assert"
     }
   ]

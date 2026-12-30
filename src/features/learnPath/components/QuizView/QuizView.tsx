@@ -32,11 +32,38 @@ type Props = {
   onSubmitted?: (quiz: LpQuiz) => void;
 };
 
+/** "You need 70% to pass. You have 2 tries left." */
+function triesRule({ passPercent, triesLeft }: LpQuiz): string {
+  if (!passPercent) return 'You can submit only once.';
+  // the server decides; an open quiz always has at least this try
+  const left =
+    triesLeft == null
+      ? 'You can try until you pass.'
+      : `You have ${Math.max(1, triesLeft)} ${
+          triesLeft > 1 ? 'tries' : 'try'
+        } left.`;
+  return `You need ${passPercent}% to pass. ${left}`;
+}
+
+/** The line under the score. */
+function resultNote(quiz: LpQuiz): string {
+  const answers = quiz.showAnswers
+    ? 'Your answers are below, with the right ones marked.'
+    : null;
+  if (!quiz.passPercent)
+    return answers ?? 'Quiz submitted. You can submit a quiz only once.';
+  if (quiz.passed) return ['You passed.', answers].filter(Boolean).join(' ');
+  if (quiz.canRetry) return `Not passed yet. ${triesRule(quiz)}`;
+  return `You need ${quiz.passPercent}% to pass and have no tries left. Ask your teacher to reset the quiz.`;
+}
+
 type OptionState = 'right' | 'wrong' | 'picked' | 'plain';
 
 /**
- * A quiz exercise (/lp/mcq/{id}): the answerable form, or after the one
- * allowed submit the score and, when the quiz allows it, the right answers.
+ * A quiz exercise (/lp/mcq/{id}): the answerable form, or after a submit the
+ * score and, when the quiz allows it, the right answers. A quiz with a pass
+ * mark can be tried again after a failed try while tries are left; one
+ * without a pass mark is submitted once.
  */
 export function QuizView({ exerciseId, pathId, onSubmitted }: Props) {
   const styles = useStyles();
@@ -47,6 +74,7 @@ export function QuizView({ exerciseId, pathId, onSubmitted }: Props) {
   );
   const [answers, setAnswers] = useState<Record<number, number[]>>({});
   const [sending, setSending] = useState(false);
+  const [retrying, setRetrying] = useState(false);
 
   if (q.loading)
     return (
@@ -68,7 +96,7 @@ export function QuizView({ exerciseId, pathId, onSubmitted }: Props) {
     );
 
   const quiz = q.data;
-  const done = !!quiz.result;
+  const done = !!quiz.result && !retrying;
   const left = quiz.questions.filter(x => !answers[x.id]?.length).length;
 
   const pick = (question: LpQuestion, index: number) => {
@@ -94,12 +122,18 @@ export function QuizView({ exerciseId, pathId, onSubmitted }: Props) {
       });
       const result = await learnPathApi.submitQuiz(exerciseId, body, pathId);
       q.setData(() => result);
+      setRetrying(false);
       onSubmitted?.(result);
     } catch (e) {
       toast.error(getErrorMessage(e));
     } finally {
       setSending(false);
     }
+  };
+
+  const tryAgain = () => {
+    setAnswers({});
+    setRetrying(true);
   };
 
   const optionState = (question: LpQuestion, index: number): OptionState => {
@@ -121,11 +155,13 @@ export function QuizView({ exerciseId, pathId, onSubmitted }: Props) {
           {quiz.description}
         </Text>
       ) : null}
-      {quiz.result ? (
+      {quiz.result && done ? (
         <Card
           style={[
             styles.result,
-            quiz.result.percent >= 50 ? styles.resultGood : styles.resultLow,
+            (quiz.passPercent > 0 ? quiz.passed : quiz.result.percent >= 50)
+              ? styles.resultGood
+              : styles.resultLow,
           ]}
           testID="lpQuiz.result"
         >
@@ -134,17 +170,20 @@ export function QuizView({ exerciseId, pathId, onSubmitted }: Props) {
             {quiz.result.xp > 0 ? ` · +${quiz.result.xp} XP` : ''}
           </Text>
           <Text variant="body" color="textSecondary">
-            {quiz.showAnswers
-              ? 'Your answers are below, with the right ones marked.'
-              : 'Quiz submitted. You can submit a quiz only once.'}
+            {resultNote(quiz)}
           </Text>
+          {quiz.canRetry ? (
+            <Button
+              label="Try again"
+              onPress={tryAgain}
+              style={styles.retry}
+              testID="lpQuiz.retry"
+            />
+          ) : null}
         </Card>
       ) : (
         <Text variant="caption" color="textSecondary">
-          {`${plural(
-            quiz.questions.length,
-            'question',
-          )}. You can submit only once.`}
+          {`${plural(quiz.questions.length, 'question')}. ${triesRule(quiz)}`}
         </Text>
       )}
       {quiz.questions.map((question, qi) => (
@@ -272,6 +311,7 @@ const useStyles = makeStyles(t => ({
   },
   verdict: { marginTop: t.space.md },
   result: { gap: t.space.xs, borderLeftWidth: 3 },
+  retry: { marginTop: t.space.sm },
   resultGood: { borderLeftColor: t.colors.success },
   resultLow: { borderLeftColor: t.colors.warning },
 }));

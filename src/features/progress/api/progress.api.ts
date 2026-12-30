@@ -1,4 +1,5 @@
-import { coreApi, questApi } from '@services/api/quest';
+import { mapPaths } from '@features/learnPath';
+import { coreApi, lpApi, questApi } from '@services/api/quest';
 import type {
   AchievementCategory,
   AchievementDetail,
@@ -27,8 +28,6 @@ import {
   toAchievements,
   toActivity,
   toContestRows,
-  toSkillLevels,
-  toWeakTopics,
   type ContestResult,
 } from './progress.mappers';
 import {
@@ -57,17 +56,17 @@ async function contestResults(): Promise<ContestResult[]> {
 
 export const progressApi = {
   /**
-   * Streak, problems solved, activity, verified levels, weak topics and contest
-   * results from the Quest API; XP and badges from ist-core /rewards; the
+   * Streak, problems solved, activity and contest results from the Quest API;
+   * skills from Learn (/lp/paths); XP and badges from ist-core /rewards; the
    * Passport summary and verified achievements from ist-core /passport.
    */
   overview: async (): Promise<ProgressOverview> => {
-    const [summary, streak, submissions, mastery, results, rewards, badges] =
+    const [summary, streak, submissions, paths, results, rewards, badges] =
       await Promise.all([
         questApi.practiceSummary(),
         questApi.streak(),
         questApi.submissions({ per_page: 100 }),
-        questApi.mastery(),
+        lpApi.paths().catch(() => null),
         contestResults().catch(() => []),
         coreApi.rewards(),
         coreApi.badges(),
@@ -89,8 +88,7 @@ export const progressApi = {
       activity: toActivity(streak, submissions.items),
       achievements: verified ? toAchievements(verified.items) : [],
       passportOn: verified !== null,
-      skills: toSkillLevels(mastery.skills),
-      weakTopics: toWeakTopics(mastery.skills),
+      skills: paths ? mapPaths(paths) : null,
       passport: {
         contributions: passport ? toAchievementRows(passport) : [],
         contests: toContestRows(results),
@@ -135,8 +133,8 @@ export const progressApi = {
   },
   /** /passport/me with the profile, skills, public link and contest results. */
   passport: async (): Promise<Passport> => {
-    const [pp, portfolio, results, profile, skills, drafts] =
-      await Promise.all([
+    const [pp, portfolio, results, profile, skills, drafts] = await Promise.all(
+      [
         coreApi.passport(),
         coreApi.passportPortfolio().catch(() => null),
         contestResults().catch(() => []),
@@ -146,7 +144,8 @@ export const progressApi = {
           .passportAchievements({ status: 'draft', per_page: 20 })
           .then(d => d.items)
           .catch(() => []),
-      ]);
+      ],
+    );
     return toPassport(
       pp,
       toContestRows(results),
@@ -167,7 +166,8 @@ export const progressApi = {
     form: PassportProfileForm,
     edit: PassportEditState,
   ): Promise<void> => {
-    if (!edit.profile) throw new Error("Your profile couldn't load. Refresh and try again.");
+    if (!edit.profile)
+      throw new Error("Your profile couldn't load. Refresh and try again.");
     await coreApi.updatePassportProfile(
       toProfileBody(form, edit.profile.version, edit.profile.portfolio),
     );

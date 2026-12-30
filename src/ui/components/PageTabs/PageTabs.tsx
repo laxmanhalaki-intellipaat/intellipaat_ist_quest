@@ -1,5 +1,5 @@
-import React from 'react';
-import { ScrollView, View } from 'react-native';
+import React, { useCallback, useEffect, useRef } from 'react';
+import { ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { makeStyles } from '@theme';
 import { Text } from '../../primitives/Text';
 import { Touchable } from '../../primitives/Touchable';
@@ -15,8 +15,11 @@ type Props<K extends string> = {
   tabs: PageTab<K>[];
   active: K;
   onChange: (key: K) => void;
-  /** equal tabs across the full width (2–3 short labels) instead of scrolling */
-  fill?: boolean;
+  /**
+   * across the full width instead of scrolling: `true` = equal tabs (2–3 short
+   * labels), 'content' = each as wide as its label needs (4 labels)
+   */
+  fill?: boolean | 'content';
   testID?: string;
 };
 
@@ -24,7 +27,7 @@ type Props<K extends string> = {
  * Page-level tabs, prototype `.tabs` at phone width (computed): grey #F3F4F6
  * track, 4 padding, r10, 2 gap, as wide as its content (scrolls sideways when
  * longer than the screen); tabs 32 tall, 14 side padding, r8, 13/600 — #364153,
- * selected white with #0A0A0A text.
+ * selected white with #0A0A0A text. The selected tab scrolls into view.
  */
 export function PageTabs<K extends string>({
   tabs,
@@ -34,16 +37,28 @@ export function PageTabs<K extends string>({
   testID = 'tabs',
 }: Props<K>) {
   const styles = useStyles();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const offsets = useRef<Partial<Record<K, number>>>({});
+  const reveal = useCallback((key: K, animated: boolean) => {
+    const x = offsets.current[key];
+    // with a bit of the tab before it, so it's clear there is more to the left
+    if (x !== undefined)
+      scroll.current?.scrollTo?.({ x: Math.max(0, x - 48), animated });
+  }, []);
+  useEffect(() => {
+    if (!fill) reveal(active, true);
+  }, [active, fill, reveal]);
   return (
     <ScrollView
+      ref={scroll}
       horizontal
       showsHorizontalScrollIndicator={false}
       style={styles.scroll}
-      contentContainerStyle={[styles.content, fill && styles.contentFill]}
+      contentContainerStyle={[styles.content, !!fill && styles.contentFill]}
       scrollEnabled={!fill}
     >
       <View
-        style={[styles.track, fill && styles.trackFill]}
+        style={[styles.track, !!fill && styles.trackFill]}
         accessibilityRole="tablist"
         testID={testID}
       >
@@ -53,12 +68,19 @@ export function PageTabs<K extends string>({
             <Touchable
               key={tab.key}
               onPress={() => onChange(tab.key)}
+              onLayout={e => {
+                const first = offsets.current[tab.key] === undefined;
+                offsets.current[tab.key] = e.nativeEvent.layout.x;
+                // opened on a tab further along (a link)
+                if (first && selected && !fill) reveal(tab.key, false);
+              }}
               accessibilityRole="tab"
               accessibilityState={{ selected }}
               feedback="none"
               style={[
                 styles.tab,
-                fill && styles.tabFill,
+                !!fill && styles.tabFill,
+                fill === 'content' && styles.tabByContent,
                 selected && styles.selected,
               ]}
               testID={`${testID}.${tab.key}`}
@@ -90,6 +112,7 @@ const useStyles = makeStyles(t => ({
   contentFill: { flexGrow: 1 },
   trackFill: { flex: 1 },
   tabFill: { flex: 1, justifyContent: 'center', paddingHorizontal: 4 },
+  tabByContent: { flexBasis: 'auto' },
   track: {
     flexDirection: 'row',
     gap: 2,

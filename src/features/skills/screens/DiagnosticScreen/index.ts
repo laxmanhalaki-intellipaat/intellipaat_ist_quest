@@ -1,1 +1,0 @@
-export { DiagnosticScreen } from './DiagnosticScreen';

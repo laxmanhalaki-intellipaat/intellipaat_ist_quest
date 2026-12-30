@@ -1,6 +1,6 @@
 {
   "title": "TODAY-04 Skill card opens Learn",
-  "description": "Tapping a skill card or My goals this semester opens the Learn tab.",
+  "description": "Tapping a skill card or My skills opens the Learn tab.",
   "platform": "mobile",
   "steps": [
     {
@@ -25,7 +25,7 @@
       "type": "assert"
     },
     {
-      "title": "Tap 'My goals this semester'",
+      "title": "Tap 'My skills'",
       "type": "act"
     },
     {
@@ -33,7 +33,7 @@
       "type": "assert"
     },
     {
-      "title": "Tap 'Today' in the bottom bar, scroll to 'Your skills' and tap the Python card",
+      "title": "Tap 'Today' in the bottom bar, scroll to 'Your skills' and tap the first skill card",
       "type": "act"
     },
     {

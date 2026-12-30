@@ -298,7 +298,12 @@ export function toPrivacy(p: RewardPrivacyDto): BoardPrivacy {
 
 // ── Passport ────────────────────────────────────────────────────────────────
 
-const PENDING = new Set(['submitted', 'in_review', 'changes_requested']);
+const PENDING = new Set([
+  'submitted',
+  'under_review',
+  'in_review',
+  'changes_requested',
+]);
 const OUTCOME: Record<string, string> = {
   finalist: 'finalist',
   winner: 'winner',
@@ -329,7 +334,7 @@ export function toAchievementRow(a: PassportAchievementDto): PassportRow {
   return {
     id: `a${a.id}`,
     title: a.title,
-    detail: detail || (OUTCOME[a.outcome_type ?? ''] ?? a.category.name),
+    detail: detail || (OUTCOME[a.outcome_type ?? ''] ?? a.category?.name ?? ''),
     date: achievementDate(a),
     pending: PENDING.has(a.status) || a.status === 'draft',
     achievementId: String(a.id),
@@ -343,7 +348,7 @@ export function toAchievementRow(a: PassportAchievementDto): PassportRow {
 export function toAchievementRows(d: PassportMeDto): PassportRow[] {
   const all = [...d.recent, ...d.pending].filter(
     (a, i, list) =>
-      a.category.code !== 'skill_level' &&
+      a.category?.code !== 'skill_level' &&
       (a.status === 'verified' || PENDING.has(a.status)) &&
       list.findIndex(b => b.id === a.id) === i,
   );
@@ -421,6 +426,7 @@ export function toPassport(
 const APPEAL: Record<string, { status: AppealStatus; label: string }> = {
   open: { status: 'waiting', label: 'Waiting for a reply' },
   in_review: { status: 'review', label: 'Under review' },
+  upheld: { status: 'accepted', label: 'Accepted' },
   accepted: { status: 'accepted', label: 'Accepted' },
   rejected: { status: 'rejected', label: 'Not accepted' },
   withdrawn: { status: 'withdrawn', label: 'Withdrawn' },

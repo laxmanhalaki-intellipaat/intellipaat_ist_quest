@@ -87,7 +87,7 @@ Permission: logged in, and `GET /quest/access` says allowed. `/quest/access` and
 | Method | Path | Client | Params / body | Returns |
 |---|---|---|---|---|
 | GET | `/quest/runtimes` | `runtimes()` | none | `{ items: QuestRuntime[] }`: languages |
-| GET | `/quest/problems` | `problems()` | query `page, per_page, search, difficulty (easy/medium/hard), status (solved/attempted/unsolved), tag, runtime, bookmarked` | Paged `QuestProblemListItem`, each with `skill { id, title }`, `level` and `est_minutes` (from difficulty: easy 15, medium 30, hard 45) |
+| GET | `/quest/problems` | `problems()` | query `page, per_page, search, difficulty (easy/medium/hard), status (solved/attempted/unsolved), tag, runtime, bookmarked, skill (a path id from /lp/paths), sort (oldest/easiest/hardest/title; default newest)` | Paged `QuestProblemListItem`, each with `skill { id, title }`, `level` and `est_minutes` (from difficulty: easy 15, medium 30, hard 45) |
 | GET | `/quest/problems/{ref}` | `problem()` | `ref` = id or slug; query `context_type?, context_id?` | `QuestProblem`: statement, samples, languages with starter code, hints, context, status |
 | POST | `/quest/problems/{id}/bookmark` | `bookmark(id, true)` | none | `{ bookmarked: true }` |
 | DELETE | `/quest/problems/{id}/bookmark` | `bookmark(id, false)` | none | `{ bookmarked: false }` |
@@ -99,6 +99,9 @@ Permission: logged in, and `GET /quest/access` says allowed. `/quest/access` and
 | GET | `/quest/submissions` | `submissions()` | query `problem_id?, context_type?, context_id?, verdict?, page, per_page` | Paged `QuestSubmission` (own only) |
 | GET | `/quest/submissions/{id}` | `submission()` | none | `QuestSubmission` with `code`: poll until `judged` (own or own team's) |
 | GET | `/quest/practice-summary` | `practiceSummary()` | none | `QuestMetrics { unique_solved, attempted, submissions, first_attempt_accuracy, by_difficulty, active_days_30, … }` |
+| GET | `/quest/topics` | `topics()` | none | `{ items: QuestTopic[] }`: `sets_total`, `problems_total`, `solved` |
+| GET | `/quest/topics/{id}` | `topic()` | none | `QuestTopic` with `sets[]` |
+| GET | `/quest/topics/{id}/sets/{setId}` | `topicSet()` | none | The set with its `topic` and `problems[]` (`QuestProblemListItem`) |
 | GET | `/quest/assignments` | `assignments()` | none | `{ items: QuestAssignment[] }`: problems set by faculty, with progress |
 | GET | `/quest/assignments/{id}` | `assignment()` | none | `QuestAssignment` with `problems[]` and `progress` |
 
@@ -162,6 +165,8 @@ Permission: logged in, and `GET /quest/access` says allowed. `/quest/access` and
 | GET | `/quest/mini-quests/{id}` | `miniQuest()` | `id` = occurrence id | `QuestMiniQuest` with `problems[]` |
 
 ### Skill levels and the diagnostic quiz
+
+> **Retired (30 Dec 2026).** The two GET routes only answer empty and the POST is gone. The app uses Learn (`/lp/*`) instead.
 
 | Method | Path | Client | Params / body | Returns |
 |---|---|---|---|---|

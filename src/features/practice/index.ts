@@ -2,6 +2,9 @@
 export { PracticeScreen } from './screens/PracticeScreen';
 export { AssignmentScreen } from './screens/AssignmentScreen';
 export { QuestScreen } from './screens/QuestScreen';
+export { SubmissionScreen } from './screens/SubmissionScreen';
+export { TopicScreen } from './screens/TopicScreen';
+export { TopicSetScreen } from './screens/TopicSetScreen';
 export {
   practiceReducer,
   problemSolved,

@@ -7,25 +7,34 @@ import type {
 export const EMPTY_FILTERS: ProblemFilters = {
   query: '',
   difficulty: '',
-  skill: '',
+  skillId: '',
+  sort: '',
 };
 
-/** Search matches the title or topic (case-insensitive); chips narrow by level and skill. */
+/**
+ * Search matches the title or topic (case-insensitive); the chips narrow by level.
+ * `ids`: the server's answer for the chosen skill and sort order; null = as loaded.
+ */
 export function filterProblems(
   problems: Problem[],
   f: ProblemFilters,
+  ids: string[] | null = null,
 ): Problem[] {
   const q = f.query.trim().toLowerCase();
-  return problems.filter(
+  const byId = ids && new Map(problems.map(p => [p.id, p]));
+  const ordered =
+    ids && byId
+      ? ids.map(id => byId.get(id)).filter(p => p !== undefined)
+      : problems;
+  return ordered.filter(
     p =>
       (!q || `${p.title} ${p.topic}`.toLowerCase().includes(q)) &&
-      (!f.difficulty || p.difficulty === f.difficulty) &&
-      (!f.skill || p.skill === f.skill),
+      (!f.difficulty || p.difficulty === f.difficulty),
   );
 }
 
 export const hasFilters = (f: ProblemFilters) =>
-  Boolean(f.query.trim() || f.difficulty || f.skill);
+  Boolean(f.query.trim() || f.difficulty || f.skillId || f.sort);
 
 export const STATUS_LABEL: Record<ProblemStatus, string> = {
   solved: 'Solved',
@@ -56,12 +65,3 @@ export const rowMeta = (p: Problem) =>
   ]
     .filter(Boolean)
     .join(' · ');
-
-/** Skill chips from the problems' own skills, in first-seen order. */
-export const skillChips = (problems: Problem[]) => [
-  { key: '', label: 'All skills' },
-  ...[...new Set(problems.map(p => p.skill).filter(Boolean))].map(s => ({
-    key: s,
-    label: s,
-  })),
-];

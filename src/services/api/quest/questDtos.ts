@@ -276,6 +276,10 @@ export type ProblemsQuery = {
   tag?: string;
   runtime?: RuntimeCode;
   bookmarked?: boolean;
+  /** a learning path's id (GET /lp/paths): the web's "Skill" filter */
+  skill?: number | string;
+  /** default: newest first */
+  sort?: 'oldest' | 'easiest' | 'hardest' | 'title';
 };
 
 export type ContextType =
@@ -455,6 +459,38 @@ export type SubmissionsQuery = Partial<QuestContext> & {
   verdict?: string;
   page?: number;
   per_page?: number;
+};
+
+// ─── Topics ─────────────────────────────────────────────────────────────────
+
+/** GET /quest/topics → { items }: problem sets grouped by topic */
+export type QuestTopicDto = {
+  id: number;
+  title: string;
+  description: string | null;
+  sets_total: number;
+  problems_total: number;
+  solved: number;
+};
+
+/** GET /quest/topics/{id} */
+export type QuestTopicDetailDto = QuestTopicDto & {
+  sets: {
+    id: number;
+    title: string;
+    description: string | null;
+    problems_total: number;
+    solved: number;
+  }[];
+};
+
+/** GET /quest/topics/{id}/sets/{setId} */
+export type QuestTopicSetDto = {
+  id: number;
+  title: string;
+  description: string | null;
+  topic: { id: number; title: string };
+  problems: QuestProblemListItemDto[];
 };
 
 // ─── Assignments, mini quests ───────────────────────────────────────────────
@@ -770,63 +806,7 @@ export type QuestIcpcDto = {
   }[];
 };
 
-// ─── Mastery, assessments, programs, hackathons, mentor ─────────────────────
-
-/** GET /quest/mastery → { skills, server_time } */
-export type QuestSkillDto = {
-  id: number;
-  key: string;
-  title: string;
-  description: string | null;
-  /** "SEQUENTIAL" | "HYBRID" … */
-  model: string;
-  /** "target" (set by faculty) | "self" … */
-  source: string;
-  current_level: number;
-  /** from the latest diagnostic ("Find my level"); null if none */
-  suggested_level?: number | null;
-  target_level: number | null;
-  target_due_at: IsoDate | null;
-  exempt: boolean;
-  /** "met" | "on_track" | "at_risk" | "missed" */
-  target_state: string | null;
-  next_level_pct: number;
-  levels: {
-    level_no: number;
-    label: string;
-    verified: boolean;
-    verified_at: IsoDate | null;
-  }[];
-  /** the next level to work on; null at the top level */
-  focus: {
-    level_no: number;
-    label: string;
-    outcomes: string | null;
-    pct: number;
-    topics: {
-      id: number;
-      title: string;
-      problems: number;
-      solved: number;
-      links: { title?: string; url: string }[];
-      /** an unsolved problem for "Practise this topic", or null */
-      practice_problem_id?: number | null;
-      /** up to 5 */
-      problem_ids?: number[];
-    }[];
-    steps: {
-      id: number;
-      /** "problem_count" | "manual" | "viva" | "project" | "practical" … */
-      type: string;
-      title: string;
-      mandatory: boolean;
-      met: boolean;
-      value: number | null;
-      need: number | null;
-      max_attempts: number | null;
-    }[];
-  } | null;
-};
+// ─── Assessments, programs, hackathons, mentor ─────────────────────
 
 /** GET /quest/assessments → { items, server_time } */
 export type QuestAssessmentDto = {
@@ -837,13 +817,20 @@ export type QuestAssessmentDto = {
   purpose: string;
   opens_at: IsoDate;
   closes_at: IsoDate;
-  window: 'upcoming' | 'open' | 'closed' | string;
-  duration_minutes: number;
+  /** "cancelled" is only sent to students who had started it */
+  window: 'upcoming' | 'open' | 'closed' | 'cancelled' | string;
+  /** null: no time limit, open until closes_at */
+  duration_minutes: number | null;
   sections: number;
   questions: number;
   max_attempts: number;
   attempts_used: number;
   in_progress: boolean;
+  attempt_id?: number | null;
+  /** shown before starting */
+  instructions?: string | null;
+  /** starting needs an access code */
+  needs_code?: boolean;
   done: boolean;
   result: QuestAttemptResultDto | null;
 };
@@ -854,7 +841,7 @@ export type QuestAttemptResultDto = {
   state: string;
   submitted_at: IsoDate | null;
   released: boolean;
-  /** "pass" | "fail" | "pending" … */
+  /** "pending" | "pass" | "fail" | "qualified" | "not_qualified" | "withheld" */
   result_state: string | null;
   score: number | null;
   max_score: number | null;
@@ -899,7 +886,8 @@ export type QuestAttemptPaperDto = {
   ends_at: IsoDate;
   submitted_at: IsoDate | null;
   server_time: IsoDate;
-  duration_minutes: number;
+  /** null: no time limit (ends_at is when the paper closes) */
+  duration_minutes: number | null;
   /** "free" | "linear" */
   navigation: string;
   integrity: Record<string, unknown>;
@@ -933,12 +921,6 @@ export type QuestSubmitAttemptDto = {
   submitted_at: IsoDate;
   released: boolean;
   result: QuestAttemptResultDto | null;
-  /** diagnostic papers only: suggested starting level per skill */
-  diagnostic?: {
-    released: boolean;
-    partial: boolean;
-    suggestions: QuestDiagnosticSuggestionDto[];
-  };
   server_time: IsoDate;
 };
 
@@ -1038,7 +1020,7 @@ export type QuestHackathonDetailDto = QuestHackathonDto & {
     title: string;
     opens_at: IsoDate | null;
     deadline_at: IsoDate | null;
-    /** "draft" | "open" | "closed" … */
+    /** "open" | "locked" | "judging" | "results_published" (the sample also has "draft") */
     status: string;
     accepting_submissions: boolean;
     submission_schema: {
@@ -1051,7 +1033,7 @@ export type QuestHackathonDetailDto = QuestHackathonDto & {
     my_result: Record<string, unknown> | null;
   }[];
   my_team: QuestTeamDto | null;
-  awards: { title?: string; rank?: number | null; [k: string]: unknown }[];
+  awards: { title?: string; position?: number | null; [k: string]: unknown }[];
   can_register: boolean;
   register_blockers: { code: string; message: string }[];
   can_withdraw: boolean;
@@ -1479,7 +1461,7 @@ export type RewardGrantDto = {
 
 export type PassportAchievementDto = {
   id: number;
-  category: { id: number; code: string; name: string; group: string };
+  category: { id: number; code: string; name: string; group: string } | null;
   achievement_type: string;
   source_system: string;
   source_label: string;
@@ -1492,11 +1474,12 @@ export type PassportAchievementDto = {
   status:
     | 'draft'
     | 'submitted'
-    | 'in_review'
+    | 'under_review'
     | 'changes_requested'
     | 'verified'
     | 'rejected'
     | 'revoked'
+    | 'withdrawn'
     | string;
   submitted_at: IsoDate | null;
   verified_at: IsoDate | null;
@@ -1609,9 +1592,9 @@ export type QuestAppealDto = {
   object_id: number;
   /** "Contest: November Warm-up" */
   subject: string;
-  about: string;
+  about: string | null;
   text: string;
-  status: 'open' | 'in_review' | 'accepted' | 'rejected' | 'withdrawn' | string;
+  status: 'open' | 'in_review' | 'upheld' | 'rejected' | 'withdrawn' | string;
   decision_note: string | null;
   decided_at: IsoDate | null;
   created_at: IsoDate;
@@ -1622,62 +1605,6 @@ export type QuestAppealsDto = {
   items: QuestAppealDto[];
   about_options: { key: string; label: string }[];
   server_time?: IsoDate;
-};
-
-// ─── Diagnostic ("Find my level") ───────────────────────────────────────────
-
-export type QuestDiagnosticDto = {
-  instance_id: number;
-  assessment_id: number;
-  title: string;
-  instructions: string | null;
-  opens_at: IsoDate;
-  closes_at: IsoDate;
-  window: 'upcoming' | 'open' | 'closed' | string;
-  duration_minutes: number;
-  questions: number;
-  max_attempts: number;
-  attempts_used: number;
-  access_code_required: boolean;
-  skills: { id: number; name: string; levels: number[] }[];
-  /** my attempt, when started */
-  attempt: {
-    id: number;
-    attempt_no?: number;
-    /** "in_progress" | "submitted" | "evaluated" */
-    state: string;
-    started_at: IsoDate;
-    ends_at?: IsoDate;
-    submitted_at: IsoDate | null;
-  } | null;
-  /** "no_attempts_left" … */
-  can_start: boolean;
-  blocked_reason: string | null;
-};
-
-/** One skill's suggestion (submit response `diagnostic.suggestions[]`, GET `results[]`). */
-export type QuestDiagnosticSuggestionDto = {
-  skill_id: number;
-  /** "Python" */
-  skill: string;
-  suggested_level: number;
-  /** "Beginner" */
-  level_label: string | null;
-  score: number;
-  /** "high" | "medium" | "low" */
-  confidence: string;
-  /** not every level had questions */
-  partial: boolean;
-  levels: { level: number; score: number; max: number; passed: boolean }[];
-  taken_at: IsoDate;
-  attempt_id: number;
-};
-
-/** GET /quest/diagnostic */
-export type QuestDiagnosticStateDto = {
-  diagnostic: QuestDiagnosticDto | null;
-  results: QuestDiagnosticSuggestionDto[];
-  server_time: IsoDate;
 };
 
 // ── Passport profile (ist-core /passport/me/*) ─────────────────────────────
@@ -1745,7 +1672,7 @@ export type PassportCategoryDto = {
 
 export type PassportEvidenceDto = {
   id: number;
-  /** "source_event" | "file" | "link" */
+  /** "source_event" | "file" | "url" */
   kind: string;
   label: string | null;
   url: string | null;
@@ -1778,9 +1705,11 @@ export type PassportAchievementDetailDto = PassportAchievementDto & {
     snapshot: Record<string, unknown>;
   }[];
   reviews: {
+    id?: number;
+    /** "pending" | "approve" | "reject" | "request_changes" */
     decision?: string;
-    note?: string | null;
-    created_at?: IsoDate;
+    reason?: string | null;
+    decided_at?: IsoDate | null;
     [k: string]: unknown;
   }[];
   corrections: unknown[];
@@ -1911,18 +1840,22 @@ export type LpPathsDto = {
 
 /** GET /lp/journey?path_id= */
 export type LpJourneyDto = {
+  /** null (with `message`) when the student has no skill */
   path: {
     id: number;
     name: string;
     description: string;
     semester: { id: number; name: string } | null;
-  };
+  } | null;
+  message?: string;
   mainFlow: LpSubjectSummaryDto[];
   branches: LpSubjectSummaryDto[];
 };
 
 export type LpSubjectSummaryDto = {
   id: number;
+  /** level number; empty levels are not sent but keep theirs, so it can have gaps */
+  no?: number;
   name: string;
   description: string;
   prerequisiteIds: number[];
@@ -2028,9 +1961,18 @@ export type LpQuizDto = {
     xp: number;
     submittedAt: string;
   } | null;
+  /** score needed for the quiz to count as done; 0 = any score, one submission */
+  passPercent?: number;
+  /** null before the first submission */
+  passed?: boolean | null;
+  attempts?: number;
+  /** 0 = until passed */
+  maxAttempts?: number;
+  /** before the first submission, and after a failed try while another is allowed */
+  canSubmit?: boolean;
 };
 
-/** POST /lp/mcq/{exerciseId} { answers: { [questionId]: number[] }, path_id } (shape not captured) */
+/** POST /lp/mcq/{exerciseId} { answers: { [questionId]: number[] }, path_id } → the same quiz with the submission */
 export type LpQuizResultDto = LpQuizDto & { [k: string]: unknown };
 
 /** GET /lp/xp-ledger */

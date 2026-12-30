@@ -3,18 +3,31 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 /** Learn tab stack (keeps the tab bar). */
 export type LearnStackParamList = {
-  /** skill roadmap; `skillId` selects that skill's tab */
-  Learn: { skillId?: string } | undefined;
-  /** learning path (/lp): Learn XP, subjects in order, XP ledger, leaderboard */
-  LearnPath: { pathId?: number } | undefined;
-  /** one subject of a path: its levels and exercises */
+  /** skill roadmap: `skillId` (Learn path id) opens that skill, `levelId` one of its levels */
+  Learn: { skillId?: string; levelId?: string } | undefined;
+  /** Learn XP: rank, leaderboard, XP history, badges */
+  LearnXp: { tab?: 'board' | 'xp' } | undefined;
+  /** one level of a skill (from a link): its exercises */
   LearnSubject: { subjectId: string; pathId?: number };
 };
 
 export type MainTabParamList = {
   TodayTab: undefined;
   LearnTab: NavigatorScreenParams<LearnStackParamList> | undefined;
-  PracticeTab: { tab?: 'for' | 'all' | 'quests' | 'saved' } | undefined;
+  PracticeTab:
+    | {
+        tab?:
+          | 'for'
+          | 'all'
+          | 'topics'
+          | 'assignments'
+          | 'quests'
+          | 'saved'
+          | 'submissions';
+        /** filters All problems by this Learn skill */
+        skillId?: string;
+      }
+    | undefined;
   CompeteTab: undefined;
   ProgressTab:
     | {
@@ -36,12 +49,10 @@ export type RootStackParamList = {
   /** Logged out: Sign in → "Forgot your password?" (emailed code + new password) */
   ForgotPassword: { login?: string } | undefined;
   /** Logged out: opened by the LMS link istquest://sso?token=… */
-  Sso: { token?: string; start?: 'diagnostic' | 'today' } | undefined;
+  Sso: { token?: string; start?: 'today' } | undefined;
   /** Signed in but Quest isn't open for this student (not eligible / paused) */
   AccessBlocked: undefined;
   Main: NavigatorScreenParams<MainTabParamList> | undefined;
-  /** 10-question level check (suggestion only) */
-  Diagnostic: undefined;
   /** full-screen editor for one problem */
   /**
    * problemId = numeric id or slug. Context (sent on problem, draft, run and
@@ -60,6 +71,12 @@ export type RootStackParamList = {
   /** one assignment (task from the mentor): due date, instructions, "x/y solved", its problems (each opens Code Lab with the assignment) */
   /** `backLabel`: where it was opened from (default "Practice") */
   Assignment: { assignmentId: string; backLabel?: string };
+  /** one topic: its problem sets */
+  Topic: { topicId: string };
+  /** one problem set of a topic: its problems */
+  TopicSet: { topicId: string; setId: string };
+  /** one of the student's submissions: verdict, tests, time, code */
+  Submission: { submissionId: string };
   /** live contest room */
   ContestRoom: { contestId: string };
   /** a finished contest: rank, per-problem results, "not final yet" */

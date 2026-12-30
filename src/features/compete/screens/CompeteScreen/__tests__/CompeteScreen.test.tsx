@@ -1,9 +1,14 @@
 import React from 'react';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import { http, HttpResponse } from 'msw';
+import { sample } from '@services/api/quest/__samples__';
 import { server } from '@test/msw/server';
 import { renderWithProviders } from '@test/renderWithProviders';
 import { toast } from '@ui';
-import { competeHandlers } from '../../../__mocks__/compete.samples';
+import {
+  competeHandlers,
+  contestVariants,
+} from '../../../__mocks__/compete.samples';
 import { CompeteScreen } from '../CompeteScreen';
 
 const mockNavigate = jest.fn();
@@ -159,5 +164,166 @@ describe('CompeteScreen', () => {
       contestId: '1',
     });
     expect(screen.queryByText('Programs')).toBeNull();
+  });
+
+  describe('teams tab', () => {
+    const calls: { path: string; body: unknown }[] = [];
+    const record = (path: string, reply: object, status = 200) =>
+      http.post(`*${path}`, async ({ request }) => {
+        const text = await request.text();
+        calls.push({ path, body: text ? JSON.parse(text) : null });
+        return HttpResponse.json(reply, { status });
+      });
+    const openTeams = async () => {
+      await renderWithProviders(<CompeteScreen />);
+      await screen.findByTestId('compete.live');
+      await fireEvent.press(screen.getByText('Teams'));
+      await screen.findByTestId('compete.teams');
+    };
+    beforeEach(() => {
+      calls.length = 0;
+      server.use(
+        http.get('*/quest/teams', () => HttpResponse.json(sample('teams'))),
+      );
+    });
+
+    it('lists my teams and answers an invitation', async () => {
+      server.use(
+        record('/quest/team-invites/3/accept', { status: 'accepted' }),
+      );
+      await openTeams();
+      expect(screen.getByTestId('compete.team.1.meta')).toHaveTextContent(
+        'Contest #4 · 2/3 members (min 2)',
+      );
+      expect(screen.getByTestId('compete.team.1.status')).toHaveTextContent(
+        'Forming',
+      );
+      expect(screen.getByTestId('compete.team.1.invite.2')).toHaveTextContent(
+        'Ravi Pune',
+        { exact: false },
+      );
+      expect(screen.getByTestId('compete.invite.3')).toHaveTextContent(
+        'ICPC · from Ishaan ICPC · expires 19 Dec',
+        { exact: false },
+      );
+      await fireEvent.press(screen.getByTestId('compete.invite.3.accept'));
+      await waitFor(() =>
+        expect(toast.success).toHaveBeenCalledWith(
+          'You joined the team',
+          expect.anything(),
+        ),
+      );
+      expect(calls).toHaveLength(1);
+    });
+
+    it('locks after asking, and keeps the server message when leaving fails', async () => {
+      server.use(
+        record('/quest/teams/1/lock', sample('teams').teams[0]),
+        record(
+          '/quest/teams/1/leave',
+          { code: 'qst_conflict', message: 'The team changed. Reload.' },
+          409,
+        ),
+      );
+      await openTeams();
+      await fireEvent.press(screen.getByTestId('compete.team.1.lock'));
+      expect(calls).toHaveLength(0);
+      await fireEvent.press(
+        screen.getByTestId('compete.team.1.confirm.confirm'),
+      );
+      await waitFor(() =>
+        expect(toast.success).toHaveBeenCalledWith(
+          'Team locked',
+          expect.anything(),
+        ),
+      );
+      await waitFor(() =>
+        expect(screen.getByTestId('compete.team.1.leave')).toBeEnabled(),
+      );
+      await fireEvent.press(screen.getByTestId('compete.team.1.leave'));
+      await fireEvent.press(
+        screen.getByTestId('compete.team.1.confirm.confirm'),
+      );
+      expect(
+        await screen.findByTestId('compete.team.1.error'),
+      ).toHaveTextContent('The team changed. Reload.');
+    });
+
+    it('locked and too-small teams limit what the student can do', async () => {
+      const [team] = sample('teams').teams;
+      server.use(
+        http.get('*/quest/teams', () =>
+          HttpResponse.json({
+            invites: [],
+            teams: [
+              { ...team, id: 5, status: 'locked' },
+              { ...team, id: 6, min_size: 3 },
+              { ...team, id: 7, is_captain: false },
+            ],
+          }),
+        ),
+      );
+      await openTeams();
+      expect(screen.queryByTestId('compete.team.5.leave')).toBeNull();
+      expect(screen.queryByTestId('compete.team.5.lock')).toBeNull();
+      expect(screen.getByTestId('compete.team.6.lock')).toBeDisabled();
+      expect(screen.queryByTestId('compete.team.7.lock')).toBeNull();
+      expect(screen.getByTestId('compete.team.7.leave')).toBeEnabled();
+    });
+
+    it('creates practice and contest teams', async () => {
+      const [first] = contestVariants().slice(-1);
+      server.use(
+        http.get('*/quest/contests', () =>
+          HttpResponse.json({
+            items: [
+              {
+                ...first,
+                id: 30,
+                title: 'Team Cup',
+                participation: 'team',
+                phase: 'registration_open',
+                registration_closes_at: null,
+                registration: null,
+              },
+            ],
+            server_time: sample('contests').server_time,
+          }),
+        ),
+        record('/quest/teams', sample('teams').teams[0], 201),
+      );
+      await renderWithProviders(<CompeteScreen />);
+      await screen.findByTestId('compete.contest.30');
+      await fireEvent.press(screen.getByText('Teams'));
+
+      const create = async (purpose: string) => {
+        await fireEvent.press(await screen.findByTestId('compete.team.new'));
+        expect(screen.getByTestId('compete.team.submit')).toBeDisabled();
+        await fireEvent.changeText(
+          screen.getByTestId('compete.team.name'),
+          ' Null Pointers ',
+        );
+        // closed until pressed; shows the default choice
+        expect(screen.getByTestId('compete.team.for')).toHaveTextContent(
+          'ICPC season (3 members)',
+        );
+        expect(screen.queryByTestId('compete.team.for.menu')).toBeNull();
+        await fireEvent.press(screen.getByTestId('compete.team.for'));
+        await fireEvent.press(
+          screen.getByTestId(`compete.team.for.${purpose}`),
+        );
+        expect(screen.queryByTestId('compete.team.for.menu')).toBeNull();
+        await fireEvent.press(screen.getByTestId('compete.team.submit'));
+        await waitFor(() =>
+          expect(screen.queryByTestId('compete.team.submit')).toBeNull(),
+        );
+      };
+      await create('general');
+      await create('contest');
+      expect(calls.map(c => c.body)).toEqual([
+        { name: 'Null Pointers', context_type: 'general' },
+        { name: 'Null Pointers', context_type: 'contest', context_id: 30 },
+      ]);
+    });
   });
 });

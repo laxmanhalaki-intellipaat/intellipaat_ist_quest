@@ -138,10 +138,106 @@ export type PracticeOverview = {
   bookmarks: ID[];
 };
 
-export type PracticeTabKey = 'for' | 'all' | 'quests' | 'saved';
+export type PracticeTabKey =
+  | 'for'
+  | 'all'
+  | 'topics'
+  | 'assignments'
+  | 'quests'
+  | 'saved'
+  | 'submissions';
+
+/** A card with a progress bar: a topic, or a problem set inside one. */
+export type TopicCardData = {
+  id: ID;
+  title: string;
+  description: string | null;
+  /** "5 problem sets · 7 problems · 7 solved" */
+  facts: string;
+  /** 0 – 1 */
+  progress: number;
+  /** "7 of 7 solved" (screen readers) */
+  progressLabel: string;
+};
+
+export type TopicDetail = {
+  title: string;
+  /** "5 problem sets · 7 of 7 problems solved" */
+  subtitle: string;
+  description: string | null;
+  sets: TopicCardData[];
+};
+
+/** One problem set of a topic: its problems, in any order. */
+export type TopicSet = {
+  title: string;
+  /** "Python": the back link */
+  topicTitle: string;
+  /** "1 of 2 problems solved" */
+  subtitle: string;
+  description: string | null;
+  problems: Problem[];
+};
+
+export type StatusTone = 'success' | 'warning' | 'danger' | 'brand' | 'neutral';
+
+/** A card of the Assignments tab. */
+export type AssignmentItem = {
+  id: ID;
+  title: string;
+  /** "Completed" · "Closed" · "Late" · "In progress" · "New" */
+  status: string;
+  tone: StatusTone;
+  /** "3 of 3 solved · due 18 Dec 2026, 11:59 pm" */
+  meta: string;
+  done: boolean;
+};
+
+/** A row of the My submissions tab. */
+export type SubmissionItem = {
+  id: ID;
+  title: string;
+  /** "Accepted" · "Wrong answer" · "In queue" */
+  verdict: string;
+  tone: StatusTone;
+  /** "#255 · mini quest · python" */
+  meta: string;
+  /** "30 Dec 2026, 3:59 pm" */
+  when: string;
+};
+
+export type SubmissionPage = { items: SubmissionItem[]; total: number };
+
+/** One submission on its own page. */
+export type SubmissionDetail = {
+  id: ID;
+  title: string;
+  verdict: string;
+  tone: StatusTone;
+  /** Tests, Score, Time / memory, Language, Where, Submitted */
+  facts: { label: string; value: string }[];
+  compileOutput: string | null;
+  code: string | null;
+  /** Code Lab params for "Back to problem": the problem with where it was solved */
+  problem: {
+    problemId: ID;
+    mode?: 'quest' | 'contest';
+    questId?: ID;
+    contestId?: ID;
+    assignmentId?: ID;
+  };
+};
 
 export type ProblemFilters = {
   query: string;
   difficulty: Difficulty | '';
-  skill: SkillName | '';
+  /** a learning path's id, '' = any skill */
+  skillId: string;
+  sort: ProblemSort;
 };
+
+/** '' = newest first (the server's default) */
+export type ProblemSort = '' | 'oldest' | 'easiest' | 'hardest' | 'title';
+
+/** An option of the Skill filter: one of the student's learning paths, as on the web. */
+export type SkillOption = { id: string; name: string };

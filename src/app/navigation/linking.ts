@@ -35,12 +35,13 @@ export const linking: LinkingOptions<RootStackParamList> = {
         screens: {
           TodayTab: 'today',
           LearnTab: {
-            // a link to a path or subject still has Learn behind it
+            // a link to a level or Learn XP still has Learn behind it
             // (React Navigation can't infer this nested stack's names)
             initialRouteName: 'Learn' as never,
             screens: {
-              Learn: 'learn',
-              LearnPath: 'learnpath',
+              // the old path and "Find my level" links open Learn
+              Learn: { path: 'learn', alias: ['learnpath', 'diagnostic'] },
+              LearnXp: 'learn/xp',
               LearnSubject: 'learnpath/subjects/:subjectId',
             },
           },
@@ -49,10 +50,12 @@ export const linking: LinkingOptions<RootStackParamList> = {
           ProgressTab: 'progress',
         },
       },
-      Diagnostic: 'diagnostic',
       CodeLab: 'lab/:problemId',
       Quest: 'quests/:questId',
       Assignment: 'assignments/:assignmentId',
+      Topic: 'topics/:topicId',
+      TopicSet: 'topics/:topicId/sets/:setId',
+      Submission: 'submissions/:submissionId',
       ContestRoom: 'contests/:contestId/room',
       ContestResults: 'contests/:contestId/results',
       Hackathon: 'hackathons/:hackathonId',

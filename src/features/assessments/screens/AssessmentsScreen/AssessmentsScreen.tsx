@@ -100,11 +100,11 @@ export function AssessmentsScreen() {
    * Starts the attempt on the server (or resumes the open one, e.g. started
    * on another device), then opens the paper.
    */
-  const begin = async (a: Assessment) => {
+  const begin = async (a: Assessment, accessCode?: string) => {
     if (beginning) return;
     setBeginning(a.id);
     try {
-      const s = await assessmentsApi.start(a.id);
+      const s = await assessmentsApi.start(a.id, accessCode);
       dispatch(
         attemptLoaded({
           id: a.id,
@@ -170,10 +170,7 @@ export function AssessmentsScreen() {
                   'Main',
                   {
                     screen: 'LearnTab',
-                    params: {
-                      screen: 'Learn',
-                      params: { skillId: a.skillId ?? undefined },
-                    },
+                    params: { screen: 'Learn' },
                   },
                   { pop: true },
                 )
@@ -199,7 +196,6 @@ export function AssessmentsScreen() {
             item={c}
             divider={i > 0}
             onView={() => setResultId(c.resultId)}
-            onLevels={() => navigation.navigate('Diagnostic')}
           />
         ))}
       </Card>
@@ -257,9 +253,10 @@ export function AssessmentsScreen() {
         title={starting?.title ?? ''}
         rules={starting?.rules ?? []}
         onClose={() => setStarting(null)}
+        needsCode={starting?.needsCode}
         starting={beginning != null}
-        onStart={() => {
-          if (starting) begin(starting);
+        onStart={code => {
+          if (starting) begin(starting, code);
         }}
       />
       <ResultDialog
@@ -276,7 +273,7 @@ export function AssessmentsScreen() {
               'Main',
               {
                 screen: 'LearnTab',
-                params: { screen: 'Learn', params: { skillId: 'python' } },
+                params: { screen: 'Learn' },
               },
               { pop: true },
             );

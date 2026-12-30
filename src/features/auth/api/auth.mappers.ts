@@ -63,13 +63,13 @@ export function toClassLabel(me: MeDto | null): string | null {
 export function toAccess(
   dto: AccessDto,
   me: MeDto | null = null,
-  goalCount = 0,
+  skillCount = 0,
 ): AccessSummary {
   return {
     status: toAccessStatus(dto),
     message: dto.allowed ? null : dto.message?.trim() || null,
     classLabel: toClassLabel(me),
-    goalCount,
+    skillCount,
   };
 }
 

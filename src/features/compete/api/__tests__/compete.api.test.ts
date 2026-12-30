@@ -197,6 +197,25 @@ describe('hackathon mappers (real samples)', () => {
     });
   });
 
+  it('detail: award places, and a locked round is closed once it has opened', () => {
+    const base = sample('hackathon');
+    const h = toHackathonDetail({
+      ...base,
+      server_time: '2026-12-27T06:00:00+00:00',
+      rounds: base.rounds.map(r => ({ ...r, status: 'locked' })),
+      awards: [
+        { id: 1, title: 'Best design', position: 2 },
+        { id: 2, title: 'Participation', position: null },
+      ],
+    });
+    expect(h.awards).toEqual([
+      { title: 'Best design', detail: '2nd place' },
+      { title: 'Participation', detail: '' },
+    ]);
+    // round 2 opens on 28 Dec
+    expect(h.rounds.map(r => r.statusLabel)).toEqual(['Closed', 'Coming up']);
+  });
+
   it('register sends accept_rules with the team and statement', async () => {
     const { state, handlers } = hackathonServer();
     server.use(...handlers);

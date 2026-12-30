@@ -6,10 +6,13 @@ import type {
   ContestResult,
   ContestRoom,
   Hackathon,
+  MyTeams,
+  TeamPurpose,
 } from '../models/compete.types';
 import {
   pickLive,
   toHackathonDetail,
+  toMyTeams,
   toOverview,
   toResult,
   toRoom,
@@ -87,6 +90,30 @@ export const competeApi = {
   /** POST /quest/teams/{id}/lock (captain): needed before registering. */
   async lockTeam(teamId: number): Promise<void> {
     await questApi.lockTeam(teamId);
+  },
+  /** GET /quest/teams: my teams (contest, ICPC, hackathon, practice) and invitations. */
+  async getTeams(): Promise<MyTeams> {
+    return toMyTeams(await questApi.teams());
+  },
+  /** POST /quest/teams: the student becomes captain. `contestId` only for a contest team. */
+  async createTeam(
+    name: string,
+    purpose: TeamPurpose,
+    contestId?: number,
+  ): Promise<void> {
+    await questApi.createTeam({
+      name: name.trim(),
+      context_type: purpose,
+      ...(purpose === 'contest' ? { context_id: contestId } : {}),
+    });
+  },
+  /** POST /quest/teams/{id}/leave (only while the team is forming). */
+  async leaveTeam(teamId: number): Promise<void> {
+    await questApi.leaveTeam(teamId);
+  },
+  /** POST /quest/team-invites/{id}/accept or /decline */
+  async respondInvite(inviteId: number, accept: boolean): Promise<void> {
+    await questApi.respondInvite(inviteId, accept);
   },
   /** POST /quest/hackathons/{id}/register { accept_rules, team_id?, statement_id? } */
   async registerHackathon(

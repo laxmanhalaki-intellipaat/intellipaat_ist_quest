@@ -166,7 +166,7 @@ describe('passport mappers', () => {
         },
         {
           id: 91,
-          kind: 'link',
+          kind: 'url',
           label: null,
           url: 'https://club.example/team',
           file_name: null,
@@ -178,10 +178,13 @@ describe('passport mappers', () => {
       ],
       reviews: [
         {
+          id: 7,
           decision: 'request_changes',
-          note: 'Add the letter.',
-          created_at: '2026-12-13T06:00:00Z',
+          reason: 'Add the letter.',
+          decided_at: '2026-12-13T06:00:00Z',
         },
+        // assigned, not decided yet: not shown
+        { id: 8, decision: 'pending', reason: null, decided_at: null },
       ],
       can_edit: true,
       can_request_correction: false,
@@ -222,12 +225,37 @@ describe('passport mappers', () => {
     ]);
     expect(a.reviews).toEqual([
       {
-        id: '0',
+        id: '7',
         decision: 'Changes requested',
         note: 'Add the letter.',
         date: '13 Dec 2026',
       },
     ]);
+  });
+
+  it('knows under_review and withdrawn, and a missing category', () => {
+    const base = sample('passportAchievement');
+    const label = (status: string) =>
+      toAchievementDetail({ ...base, status }).statusLabel;
+    expect(label('under_review')).toBe('In review');
+    expect(label('withdrawn')).toBe('Withdrawn');
+    expect(toAchievementDetail({ ...base, category: null })).toMatchObject({
+      category: 'Achievement',
+      form: { category: '' },
+    });
+  });
+
+  it('keeps a claim under review in the Passport list as pending', () => {
+    const me = sample('passport');
+    const rows = toAchievementRows({
+      ...me,
+      pending: me.pending.map(a => ({ ...a, status: 'under_review' })),
+    });
+    expect(rows.find(r => r.achievementId === '4')).toMatchObject({
+      pending: true,
+      date: 'Pending',
+      detail: expect.stringContaining('waiting for IST to check'),
+    });
   });
 
   it('formats date ranges', () => {
@@ -261,7 +289,11 @@ describe('passport mappers', () => {
   it('helpers', () => {
     expect(humanize('changes_requested')).toBe('Changes requested');
     expect(
-      evidenceDataUri({ data_base64: 'QUJD', mime: 'image/png', file_name: 'a' }),
+      evidenceDataUri({
+        data_base64: 'QUJD',
+        mime: 'image/png',
+        file_name: 'a',
+      }),
     ).toBe('data:image/png;base64,QUJD');
   });
 });

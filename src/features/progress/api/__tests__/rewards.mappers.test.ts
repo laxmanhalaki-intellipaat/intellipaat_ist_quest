@@ -167,6 +167,17 @@ describe('rewards mappers (real ist-core samples)', () => {
       status: 'rejected',
       statusLabel: 'Not accepted',
     });
+    // the server's word for an accepted appeal
+    expect(
+      toAppeal(
+        { ...d.items[0], status: 'upheld', about: null },
+        d.about_options,
+      ),
+    ).toMatchObject({
+      title: 'Contest: November Warm-up',
+      status: 'accepted',
+      statusLabel: 'Accepted',
+    });
   });
 
   it('helpers', () => {

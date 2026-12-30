@@ -7,5 +7,4 @@ export {
   selectStreakDays,
 } from './store/today.selectors';
 export { STREAK_RULE } from './components/StreakCard';
-export { LEVEL_NAMES, levelName } from './api/today.mappers';
 export { TodayScreen } from './screens/TodayScreen';

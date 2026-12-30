@@ -1,17 +1,15 @@
 import React from 'react';
 import { Check, ChevronRight, Clock, ShieldCheck } from 'lucide-react-native';
 import { View } from 'react-native';
-import { levelName } from '@features/today';
+import { pathDone } from '@features/learnPath';
 import { makeStyles, useTheme } from '@theme';
-import { Button, Card, Text, Touchable } from '@ui';
+import { Button, Card, ProgressBar, Text, Touchable } from '@ui';
 import type { ProgressOverview } from '../../models/progress.types';
-import { LvDots } from '../LvDots';
 import { Tag, useProto } from '../proto';
 
 type Props = {
   data: ProgressOverview;
   onOpenPassport: () => void;
-  onPractise: () => void;
   /** opens a Passport achievement (contribution rows) */
   onOpenAchievement?: (achievementId: string) => void;
 };
@@ -20,7 +18,6 @@ type Props = {
 export function PassportPanel({
   data,
   onOpenPassport,
-  onPractise,
   onOpenAchievement,
 }: Props) {
   const styles = useStyles();
@@ -32,33 +29,44 @@ export function PassportPanel({
       <View style={[p.help, p.helpGr]}>
         <Text style={p.sp}>
           Only <Text style={styles.bold}>verified</Text> results go to your IST
-          Passport: levels you passed, merged contributions your mentor checked,
-          and final contest results. Practice, XP and badges stay in Quest.
+          Passport: levels you finished in Learn, merged contributions your
+          mentor checked, and final contest results. Practice, XP and badges
+          stay in Quest.
         </Text>
       </View>
 
-      {data.skills.map(s => (
+      {data.skills === null ? (
+        <Card testID="progress.skills.error">
+          <Text color="textSecondary">
+            Your skills didn't load. Pull down to try again.
+          </Text>
+        </Card>
+      ) : null}
+      {(data.skills ?? []).map(s => (
         <Card key={s.id} testID={`progress.skill.${s.id}`}>
           <View style={p.row}>
             <Text variant="cardTitle" style={p.sp}>
               {s.name}
             </Text>
-            {s.level > 0 ? (
-              <Tag label="Verified" icon={ShieldCheck} tone="gr" />
+            {pathDone(s) ? (
+              <Tag label="Done" icon={Check} tone="gr" />
             ) : (
-              <Tag label="Not yet" />
+              <Tag label={s.hasProgress ? 'In progress' : 'Not started'} />
             )}
           </View>
           <Text variant="stat" style={styles.level}>
-            {s.level > 0 ? `L${s.level}` : 'None'}
+            {`${s.completedSubjects} of ${s.subjectCount}`}
           </Text>
           <Text variant="caption" color="textSecondary">
-            {s.level > 0
-              ? `${s.levelLabel ?? levelName(s.level)} · ${s.verifiedOn ?? ''}`
-              : 'Pass L1 to add it'}
+            {s.subjectCount === 1 ? 'level done' : 'levels done'}
           </Text>
           <View style={styles.mt12}>
-            <LvDots level={s.level} />
+            <ProgressBar
+              value={s.percent / 100}
+              width="100%"
+              tone="secondary"
+              accessibilityLabel={`${s.name}: ${s.percent}% done`}
+            />
           </View>
         </Card>
       ))}
@@ -137,44 +145,6 @@ export function PassportPanel({
         ))}
       </Card>
 
-      <Card testID="progress.weak">
-        <View style={p.sec}>
-          <Text variant="title" style={p.sp}>
-            Skills to work on
-          </Text>
-        </View>
-        {data.weakTopics.map(w => (
-          <View key={w.name} style={styles.weak}>
-            <View style={p.row}>
-              <Text variant="cardTitle" style={p.sp}>
-                {w.name}
-              </Text>
-              <Text variant="caption" color="textSecondary">
-                {w.skill}
-              </Text>
-            </View>
-            <View
-              style={styles.bar}
-              accessibilityRole="progressbar"
-              accessibilityLabel={`${w.name}: ${w.score} percent`}
-            >
-              <View style={[styles.fill, { width: `${w.score}%` }]} />
-            </View>
-          </View>
-        ))}
-        <Touchable
-          onPress={onPractise}
-          accessibilityRole="link"
-          style={styles.link}
-          testID="progress.weak.practise"
-        >
-          <Text variant="bodyStrong" color="secondary">
-            Practise these
-          </Text>
-          <ChevronRight size={14} color={colors.secondary} />
-        </Touchable>
-      </Card>
-
       <Card style={styles.passport}>
         <View style={styles.ico}>
           <ShieldCheck size={20} color={colors.secondary} />
@@ -207,21 +177,6 @@ const useStyles = makeStyles(t => ({
     alignItems: 'center',
     gap: 14,
     paddingVertical: 9,
-  },
-  weak: { marginBottom: 12 },
-  bar: {
-    height: 8,
-    borderRadius: 10,
-    backgroundColor: t.colors.surfaceMuted,
-    overflow: 'hidden',
-    marginTop: 6,
-  },
-  fill: { height: '100%', borderRadius: 10, backgroundColor: t.colors.primary },
-  link: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    alignSelf: 'flex-start',
   },
   passport: {
     flexDirection: 'row',

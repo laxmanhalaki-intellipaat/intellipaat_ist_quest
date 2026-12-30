@@ -8,12 +8,13 @@ import type {
   PassportSkillsDto,
   QuestAccessRequestDto,
   QuestAttemptPaperDto,
-  QuestDiagnosticSuggestionDto,
   QuestMentorMessageDto,
   QuestMentorTaskDetailDto,
   QuestMentorThreadDto,
   QuestHackathonDetailDto,
   QuestProgramDetailDto,
+  QuestTeamDto,
+  QuestTeamInviteDto,
   QuestRunDto,
   QuestSubmissionDto,
   RewardPrivacyDto,
@@ -102,6 +103,7 @@ export function resetQuestMock() {
   accessRequest = null;
   programs = {};
   hackathon = null;
+  myTeams = null;
   lpDone = new Set();
 }
 
@@ -163,95 +165,23 @@ function hackathonDetail(): QuestHackathonDetailDto {
   return hackathon;
 }
 
+/** GET /quest/teams, changed by create, invite, lock, leave and invite answers. */
+let myTeams: { teams: QuestTeamDto[]; invites: QuestTeamInviteDto[] } | null =
+  null;
+function teamsState() {
+  if (!myTeams) myTeams = cloneJson(sample('teams'));
+  return myTeams;
+}
+const cloneJson = <T>(v: T): T => JSON.parse(JSON.stringify(v));
+const findTeam = (id: string) =>
+  teamsState().teams.find(t => String(t.id) === id);
+const TEAM_SIZES: Record<string, [number, number]> = {
+  icpc: [3, 3],
+  contest: [2, 3],
+  general: [1, 3],
+};
+
 const iso = (ms: number) => new Date(ms).toISOString();
-
-/** Diagnostic papers are tagged with this instance id (the real one is 4). */
-const DIAGNOSTIC_INSTANCE = sample('diagnostic').diagnostic?.instance_id ?? 4;
-
-/** POST /quest/diagnostic: the sample paper with skill and level on each question. */
-function startDiagnostic(): MockReply {
-  const d = sample('diagnostic').diagnostic;
-  if (!d) return wpError(404, 'qst_no_diagnostic', 'No diagnostic is open.');
-  const open = Object.values(attempts).find(
-    a => a.instance_id === d.instance_id && !a.submitted_at,
-  );
-  if (open) return [200, { ...open, resumed: true }];
-  if (Object.values(attempts).some(a => a.instance_id === d.instance_id))
-    return wpError(409, 'qst_no_attempts_left', 'You have no attempts left.');
-  const now = Date.now();
-  const base = sample('attempt');
-  const skills = d.skills;
-  let n = 0;
-  const paper: QuestAttemptPaperDto = {
-    ...base,
-    attempt_id: nextId++,
-    instance_id: d.instance_id,
-    title: d.title,
-    instructions: d.instructions,
-    duration_minutes: d.duration_minutes,
-    state: 'in_progress',
-    started_at: iso(now),
-    ends_at: iso(now + d.duration_minutes * 60_000),
-    submitted_at: null,
-    server_time: iso(now),
-    answers: {},
-    result: null,
-    sections: base.sections.map(sec => ({
-      ...sec,
-      questions: sec.questions.map(q => {
-        const skill = skills[n % skills.length];
-        const level = skill.levels[Math.floor(n / skills.length) % 3] ?? 1;
-        n += 1;
-        return { ...q, skill_id: skill.id, level };
-      }),
-    })),
-  };
-  attempts[paper.attempt_id] = paper;
-  return [201, paper];
-}
-
-/** Diagnostic submit: level passed at 60% of its marks; the suggestion is the highest level with every level below passed (min 1). Mock: an answered question counts as right. */
-function diagnosticSuggestions(
-  paper: QuestAttemptPaperDto,
-): QuestDiagnosticSuggestionDto[] {
-  const skills = sample('diagnostic').diagnostic?.skills ?? [];
-  const answered = paper.answers ?? {};
-  return skills.map(sk => {
-    const levels = sk.levels.map(lv => {
-      const qs = paper.sections
-        .flatMap(sec => sec.questions)
-        .filter(q => q.skill_id === sk.id && q.level === lv);
-      const score = qs.filter(q => {
-        const a = answered[String(q.id)];
-        return a !== null && a !== undefined && a !== '';
-      }).length;
-      return {
-        level: lv,
-        score,
-        max: qs.length,
-        passed: qs.length > 0 && score / qs.length >= 0.6,
-      };
-    });
-    let level = 1;
-    for (const l of levels) {
-      if (l.passed) level = l.level;
-      else break;
-    }
-    const labels = ['Beginner', 'Practitioner', 'Competent'];
-    return {
-      skill_id: sk.id,
-      skill: sk.name,
-      suggested_level: level,
-      level_label: labels[level - 1] ?? null,
-      score: levels.reduce((n, l) => n + l.score, 0),
-      confidence: 'high',
-      partial: levels.some(l => l.max === 0),
-      levels,
-      taken_at: iso(Date.now()),
-      attempt_id: paper.attempt_id,
-    };
-  });
-}
 
 /** POST /quest/assessments/{id}/attempts: the sample paper, started now. */
 function startAttempt(assessmentId: string): MockReply {
@@ -278,7 +208,9 @@ function startAttempt(assessmentId: string): MockReply {
     duration_minutes: item.duration_minutes,
     state: 'in_progress',
     started_at: iso(now),
-    ends_at: iso(now + item.duration_minutes * 60_000),
+    ends_at: item.duration_minutes
+      ? iso(now + item.duration_minutes * 60_000)
+      : item.closes_at,
     submitted_at: null,
     server_time: iso(now),
     answers: {},
@@ -419,10 +351,14 @@ const ppConflict = () =>
     'This was changed somewhere else. Pull down to refresh, then try again.',
   );
 
-function linkEvidence(eid: number, url: string, at: string): PassportEvidenceDto {
+function linkEvidence(
+  eid: number,
+  url: string,
+  at: string,
+): PassportEvidenceDto {
   return {
     id: eid,
-    kind: 'link',
+    kind: 'url',
     label: null,
     url,
     file_name: null,
@@ -461,7 +397,11 @@ function claimProblem(b: Record<string, unknown>): MockReply | null {
   if ((start && !date.test(start)) || (end && !date.test(end)))
     return wpError(422, 'istc_invalid_date', 'Use dates like 2026-12-16.');
   if (start && end && end < start)
-    return wpError(422, 'istc_invalid_date', 'The end date is before the start date.');
+    return wpError(
+      422,
+      'istc_invalid_date',
+      'The end date is before the start date.',
+    );
   const links = Array.isArray(b.links) ? (b.links as unknown[]) : [];
   if (links.some(u => !/^https:\/\/\S+$/.test(String(u))))
     return wpError(422, 'istc_invalid_url', 'Links must start with https://');
@@ -550,7 +490,11 @@ const routes: [string, RegExp, Handler][] = [
     /^\/auth\/forgot-password$/,
     (_m, { body }) => {
       if (!String(body.login ?? '').trim())
-        return wpError(400, 'istc_missing_fields', 'Enter your username or email.');
+        return wpError(
+          400,
+          'istc_missing_fields',
+          'Enter your username or email.',
+        );
       return [
         200,
         {
@@ -704,7 +648,9 @@ const routes: [string, RegExp, Handler][] = [
         String(links[k] ?? '').trim(),
       );
       const portfolio = Array.isArray(links.portfolio)
-        ? (links.portfolio as unknown[]).map(u => String(u).trim()).filter(Boolean)
+        ? (links.portfolio as unknown[])
+            .map(u => String(u).trim())
+            .filter(Boolean)
         : [];
       if ([...urls, ...portfolio].some(u => u && !/^https:\/\/\S+$/.test(u)))
         return wpError(
@@ -715,9 +661,15 @@ const routes: [string, RegExp, Handler][] = [
       const headline = String(body.headline ?? '').trim();
       const bio = String(body.bio ?? '').trim();
       if (headline.length > 140)
-        return wpError(422, 'istc_too_long', 'Keep the headline under 140 characters.');
+        return wpError(
+          422,
+          'istc_too_long',
+          'Keep the headline under 140 characters.',
+        );
       const interests = Array.isArray(body.interests)
-        ? (body.interests as unknown[]).map(x => String(x).trim()).filter(Boolean)
+        ? (body.interests as unknown[])
+            .map(x => String(x).trim())
+            .filter(Boolean)
         : [];
       ppProfile = {
         ...cur,
@@ -820,7 +772,12 @@ const routes: [string, RegExp, Handler][] = [
       const claim: PassportAchievementDetailDto = {
         ...sample('passportAchievement'),
         id: newId,
-        category: { id: cat.id, code: cat.code, name: cat.name, group: cat.group },
+        category: {
+          id: cat.id,
+          code: cat.code,
+          name: cat.name,
+          group: cat.group,
+        },
         achievement_type: 'self_reported',
         source_system: 'student',
         source_label: 'You',
@@ -834,7 +791,14 @@ const routes: [string, RegExp, Handler][] = [
         version: 1,
         details: {},
         evidence: links.map((u, i) => linkEvidence(newId * 10 + i, u, now)),
-        history: [{ revision: 1, change_source: 'student', created_at: now, snapshot: {} }],
+        history: [
+          {
+            revision: 1,
+            change_source: 'student',
+            created_at: now,
+            snapshot: {},
+          },
+        ],
         reviews: [],
         corrections: [],
         can_edit: true,
@@ -854,7 +818,11 @@ const routes: [string, RegExp, Handler][] = [
       const a = claimDetail(m[1]);
       if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
       if (!a.can_edit)
-        return wpError(409, 'istc_not_editable', 'This achievement can no longer be changed.');
+        return wpError(
+          409,
+          'istc_not_editable',
+          'This achievement can no longer be changed.',
+        );
       if (body.expected_version !== a.version) return ppConflict();
       const bad = claimProblem(body);
       if (bad) return bad;
@@ -889,13 +857,21 @@ const routes: [string, RegExp, Handler][] = [
       const a = claimDetail(m[1]);
       if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
       if (!a.can_edit)
-        return wpError(409, 'istc_not_editable', 'This achievement can no longer be changed.');
+        return wpError(
+          409,
+          'istc_not_editable',
+          'This achievement can no longer be changed.',
+        );
       const now = new Date().toISOString();
       let ev: PassportEvidenceDto;
       if (body.kind === 'url') {
         const url = String(body.url ?? '').trim();
         if (!/^https:\/\/\S+$/.test(url))
-          return wpError(422, 'istc_invalid_url', 'Links must start with https://');
+          return wpError(
+            422,
+            'istc_invalid_url',
+            'Links must start with https://',
+          );
         ev = linkEvidence(nextId++, url, now);
       } else if (body.kind === 'file') {
         ev = {
@@ -905,11 +881,14 @@ const routes: [string, RegExp, Handler][] = [
           url: null,
           file_name: String(body.file_name ?? 'file'),
           mime: 'application/pdf',
-          size_bytes: Math.round((String(body.data_base64 ?? '').length * 3) / 4),
+          size_bytes: Math.round(
+            (String(body.data_base64 ?? '').length * 3) / 4,
+          ),
           scan_status: 'pending',
           created_at: now,
         };
-      } else return wpError(422, 'istc_invalid_evidence', 'Add a link or a file.');
+      } else
+        return wpError(422, 'istc_invalid_evidence', 'Add a link or a file.');
       const next = { ...a, evidence: [...a.evidence, ev] };
       ppClaims[m[1]] = next;
       return [201, next];
@@ -922,7 +901,11 @@ const routes: [string, RegExp, Handler][] = [
       const a = claimDetail(m[1]);
       if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
       if (!a.can_edit)
-        return wpError(409, 'istc_not_editable', 'This achievement can no longer be changed.');
+        return wpError(
+          409,
+          'istc_not_editable',
+          'This achievement can no longer be changed.',
+        );
       const next = {
         ...a,
         evidence: a.evidence.filter(e => String(e.id) !== m[2]),
@@ -938,9 +921,17 @@ const routes: [string, RegExp, Handler][] = [
       const a = claimDetail(m[1]);
       if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
       if (!a.can_submit)
-        return wpError(409, 'istc_not_submittable', 'This achievement was already sent.');
+        return wpError(
+          409,
+          'istc_not_submittable',
+          'This achievement was already sent.',
+        );
       if (body.declaration !== true)
-        return wpError(422, 'istc_declaration_required', 'Confirm the declaration first.');
+        return wpError(
+          422,
+          'istc_declaration_required',
+          'Confirm the declaration first.',
+        );
       if (body.expected_version !== a.version) return ppConflict();
       const now = new Date().toISOString();
       const next = {
@@ -962,15 +953,28 @@ const routes: [string, RegExp, Handler][] = [
       const a = claimDetail(m[1]);
       if (!a) return wpError(404, 'istc_not_found', 'Achievement not found.');
       if (!a.can_request_correction)
-        return wpError(409, 'istc_no_correction', 'You can’t ask for a correction on this one.');
+        return wpError(
+          409,
+          'istc_no_correction',
+          'You can’t ask for a correction on this one.',
+        );
       const reason = String(body.reason ?? '').trim();
       if (reason.length < 10)
-        return wpError(422, 'istc_reason_short', 'Say what is wrong in at least 10 characters.');
+        return wpError(
+          422,
+          'istc_reason_short',
+          'Say what is wrong in at least 10 characters.',
+        );
       ppClaims[m[1]] = {
         ...a,
         corrections: [
           ...a.corrections,
-          { id: nextId++, status: 'open', reason, created_at: new Date().toISOString() },
+          {
+            id: nextId++,
+            status: 'open',
+            reason,
+            created_at: new Date().toISOString(),
+          },
         ],
       };
       return [201, { ok: true }];
@@ -996,7 +1000,11 @@ const routes: [string, RegExp, Handler][] = [
     /^\/me\/github\/connect$/,
     () => [
       200,
-      { url: 'https://github.com/login/oauth/authorize?client_id=demo' },
+      {
+        authorize_url:
+          'https://github.com/login/oauth/authorize?client_id=demo',
+        state_expires_in: 600,
+      },
     ],
   ],
 
@@ -1241,7 +1249,28 @@ const routes: [string, RegExp, Handler][] = [
 
   // Practice
   ['GET', /^\/quest\/runtimes$/, () => [200, sample('runtimes')]],
-  ['GET', /^\/quest\/problems$/, () => [200, sample('problems')]],
+  [
+    'GET',
+    /^\/quest\/problems$/,
+    (_m, { query }) => {
+      const all = sample('problems'); // newest first
+      const skill = query.get('skill');
+      const items = all.items.filter(
+        p => !skill || String(p.skill?.id) === skill,
+      );
+      const rank = { easy: 0, medium: 1, hard: 2 };
+      const by: Record<string, (a: Item, b: Item) => number> = {
+        oldest: (a, b) => a.id - b.id,
+        easiest: (a, b) => rank[a.difficulty] - rank[b.difficulty],
+        hardest: (a, b) => rank[b.difficulty] - rank[a.difficulty],
+        title: (a, b) => a.title.localeCompare(b.title),
+      };
+      type Item = (typeof items)[number];
+      const sort = by[query.get('sort') ?? ''];
+      if (sort) items.sort(sort);
+      return [200, { ...all, items, total: items.length }];
+    },
+  ],
   [
     'POST',
     /^\/quest\/problems\/(\d+)\/bookmark$/,
@@ -1375,12 +1404,27 @@ const routes: [string, RegExp, Handler][] = [
   [
     'GET',
     /^\/quest\/submissions\/(\d+)$/,
-    m => [200, submissions[Number(m[1])] ?? sample('submission')],
+    m => {
+      const listed = sample('submissions').items.find(
+        x => String(x.id) === m[1],
+      );
+      return [
+        200,
+        submissions[Number(m[1])] ?? { ...sample('submission'), ...listed },
+      ];
+    },
   ],
   [
     'GET',
     /^\/quest\/practice-summary$/,
     () => [200, sample('practiceSummary')],
+  ],
+  ['GET', /^\/quest\/topics$/, () => [200, sample('topics')]],
+  ['GET', /^\/quest\/topics\/(\d+)$/, () => [200, sample('topic')]],
+  [
+    'GET',
+    /^\/quest\/topics\/(\d+)\/sets\/(\d+)$/,
+    () => [200, sample('topicSet')],
   ],
   ['GET', /^\/quest\/assignments$/, () => [200, sample('assignments')]],
   ['GET', /^\/quest\/assignments\/(\d+)$/, () => [200, sample('assignment')]],
@@ -1445,7 +1489,7 @@ const routes: [string, RegExp, Handler][] = [
     /^\/quest\/contests\/(\d+)\/analysis$/,
     () => [200, sample('analysis')],
   ],
-  ['GET', /^\/quest\/teams$/, () => [200, sample('teams')]],
+  ['GET', /^\/quest\/teams$/, () => [200, teamsState()]],
   ['GET', /^\/quest\/icpc$/, () => [200, sample('icpc')]],
   [
     'POST',
@@ -1465,42 +1509,8 @@ const routes: [string, RegExp, Handler][] = [
   ],
 
   // Read-only
-  ['GET', /^\/quest\/mastery$/, () => [200, sample('mastery')]],
   ['GET', /^\/quest\/assessments$/, () => [200, sample('assessments')]],
   ['POST', /^\/quest\/assessments\/(\d+)\/attempts$/, m => startAttempt(m[1])],
-  [
-    'GET',
-    /^\/quest\/diagnostic$/,
-    () => {
-      const st = sample('diagnostic');
-      if (!st.diagnostic) return [200, st];
-      const mine = Object.values(attempts).find(
-        a => a.instance_id === st.diagnostic!.instance_id,
-      );
-      if (!mine) return [200, st];
-      const submitted = !!mine.submitted_at;
-      return [
-        200,
-        {
-          ...st,
-          diagnostic: {
-            ...st.diagnostic,
-            attempts_used: 1,
-            can_start: !submitted,
-            blocked_reason: submitted ? 'no_attempts_left' : null,
-            attempt: {
-              id: mine.attempt_id,
-              state: mine.state,
-              started_at: mine.started_at,
-              submitted_at: mine.submitted_at,
-            },
-          },
-          results: submitted ? diagnosticSuggestions(mine) : st.results,
-        },
-      ];
-    },
-  ],
-  ['POST', /^\/quest\/diagnostic$/, () => startDiagnostic()],
   ['GET', /^\/quest\/plan\/today$/, () => [200, sample('planToday')]],
   [
     'GET',
@@ -1550,7 +1560,6 @@ const routes: [string, RegExp, Handler][] = [
         paper.submitted_at = iso(Date.now());
         paper.state = 'submitted';
       }
-      const isDiagnostic = paper.instance_id === DIAGNOSTIC_INSTANCE;
       return [
         200,
         {
@@ -1559,15 +1568,6 @@ const routes: [string, RegExp, Handler][] = [
           submitted_at: paper.submitted_at,
           released: false,
           result: null,
-          ...(isDiagnostic
-            ? {
-                diagnostic: {
-                  released: true,
-                  partial: false,
-                  suggestions: diagnosticSuggestions(paper),
-                },
-              }
-            : {}),
           server_time: iso(Date.now()),
         },
       ];
@@ -1805,15 +1805,16 @@ const routes: [string, RegExp, Handler][] = [
       if (!name) return wpError(422, 'qst_bad_name', 'Give your team a name.');
       const ctx = String(body.context_type ?? 'general');
       const h = ctx === 'hackathon' ? hackathonDetail() : null;
-      const team = {
+      const [min, max] = TEAM_SIZES[ctx] ?? [2, 3];
+      const team: QuestTeamDto = {
         id: nextId++,
         name,
-        context_type: ctx,
+        context_type: ctx as QuestTeamDto['context_type'],
         context_id: body.context_id ? Number(body.context_id) : null,
         captain_id: 16,
         college_id: 1,
-        min_size: h?.team_min ?? 2,
-        max_size: h?.team_max ?? 3,
+        min_size: h?.team_min ?? min,
+        max_size: h?.team_max ?? max,
         status: 'forming',
         revision: 1,
         members: [
@@ -1827,7 +1828,8 @@ const routes: [string, RegExp, Handler][] = [
         pending_invites: [],
         is_captain: true,
       };
-      if (h) h.my_team = team as QuestHackathonDetailDto['my_team'];
+      teamsState().teams.unshift(team);
+      if (h) h.my_team = team;
       if (h)
         h.register_blockers = [
           { code: 'team_not_locked', message: 'Lock your team to register.' },
@@ -1839,9 +1841,8 @@ const routes: [string, RegExp, Handler][] = [
     'POST',
     /^\/quest\/teams\/(\d+)\/invite$/,
     (m, { body }) => {
-      const t = hackathonDetail().my_team;
-      if (!t || String(t.id) !== m[1])
-        return wpError(404, 'qst_not_found', 'Team not found.');
+      const t = findTeam(m[1]);
+      if (!t) return wpError(404, 'qst_not_found', 'Team not found.');
       const invite = {
         id: nextId++,
         user_id: 17,
@@ -1859,9 +1860,8 @@ const routes: [string, RegExp, Handler][] = [
     /^\/quest\/teams\/(\d+)\/lock$/,
     m => {
       const h = hackathonDetail();
-      const t = h.my_team;
-      if (!t || String(t.id) !== m[1])
-        return wpError(404, 'qst_not_found', 'Team not found.');
+      const t = findTeam(m[1]);
+      if (!t) return wpError(404, 'qst_not_found', 'Team not found.');
       t.members = [
         ...(t.members ?? []),
         ...(t.pending_invites ?? []).map(i => ({
@@ -1872,9 +1872,58 @@ const routes: [string, RegExp, Handler][] = [
       ];
       t.pending_invites = [];
       t.status = 'locked';
-      h.register_blockers = [];
-      h.can_register = true;
+      if (h.my_team?.id === t.id) {
+        h.register_blockers = [];
+        h.can_register = true;
+      }
       return [200, t];
+    },
+  ],
+  [
+    'POST',
+    /^\/quest\/teams\/(\d+)\/leave$/,
+    m => {
+      const s = teamsState();
+      if (!findTeam(m[1]))
+        return wpError(404, 'qst_not_found', 'Team not found.');
+      s.teams = s.teams.filter(t => String(t.id) !== m[1]);
+      return [200, { ok: true }];
+    },
+  ],
+  [
+    'POST',
+    /^\/quest\/team-invites\/(\d+)\/(accept|decline)$/,
+    m => {
+      const s = teamsState();
+      const invite = s.invites.find(i => String(i.id) === m[1]);
+      if (!invite)
+        return wpError(404, 'qst_not_found', 'Invitation not found.');
+      s.invites = s.invites.filter(i => i !== invite);
+      if (m[2] === 'decline') return [200, { status: 'declined' }];
+      const [min, max] = TEAM_SIZES[invite.context_type ?? 'general'] ?? [2, 3];
+      const team: QuestTeamDto = {
+        id: invite.team_id,
+        name: invite.team_name ?? 'Team',
+        context_type: (invite.context_type ??
+          'general') as QuestTeamDto['context_type'],
+        context_id: null,
+        captain_id: 20,
+        min_size: min,
+        max_size: max,
+        status: 'forming',
+        members: [
+          {
+            user_id: 20,
+            name: invite.invited_by ?? 'Captain',
+            role: 'captain',
+          },
+          { user_id: 16, name: 'Test Student', role: 'member' },
+        ],
+        pending_invites: [],
+        is_captain: false,
+      };
+      s.teams.unshift(team);
+      return [200, { status: 'accepted', team }];
     },
   ],
   ['GET', /^\/quest\/mentor$/, () => [200, sample('mentor')]],

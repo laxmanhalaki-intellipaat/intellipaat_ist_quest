@@ -149,9 +149,6 @@ export function ProgressScreen() {
                   data={overview.data!}
                   onOpenPassport={openPassport}
                   onOpenAchievement={openAchievement}
-                  onPractise={() =>
-                    navigation.navigate('Main', { screen: 'PracticeTab' })
-                  }
                 />
               </View>
             ))

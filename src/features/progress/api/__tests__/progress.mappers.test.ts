@@ -1,14 +1,7 @@
 import { sample } from '@services/api/quest/__samples__';
-import {
-  toAchievements,
-  toActivity,
-  toContestRows,
-  toSkillLevels,
-  toWeakTopics,
-} from '../progress.mappers';
+import { toAchievements, toActivity, toContestRows } from '../progress.mappers';
 
 describe('progress mappers (real samples)', () => {
-  const skills = sample('mastery').skills;
   const results = [
     { contest: sample('contestsPast').items[0], analysis: sample('analysis') },
   ];
@@ -21,19 +14,6 @@ describe('progress mappers (real samples)', () => {
     // 14 Dec: a submission, no accept yet
     expect(a[139]).toBe(30);
     expect(a.slice(0, 100).every(v => v === 0)).toBe(true);
-  });
-
-  it('maps verified levels with the server labels', () => {
-    const py = toSkillLevels(skills).find(s => s.id === 'demo-python')!;
-    expect(py).toMatchObject({
-      level: 2,
-      levelLabel: 'Practitioner',
-      verifiedOn: '5 Dec',
-    });
-  });
-
-  it('weak topics are the least solved, lowest first', () => {
-    expect(toWeakTopics(skills)[0].score).toBe(0);
   });
 
   it('verified achievements come from the Passport, like the web', () => {

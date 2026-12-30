@@ -33,6 +33,8 @@ import { OutsideHackathonSheet } from '../../components/OutsideHackathonSheet';
 import { RegisterSheet } from '../../components/RegisterSheet';
 import { SectionTitle } from '../../components/SectionTitle';
 import { tagStyle } from '../../components/tagStyle';
+import { TeamsTab } from '../../components/TeamsTab';
+import { useTeams } from '../../hooks/useTeams';
 import type {
   CompeteOverview,
   Contest,
@@ -45,11 +47,12 @@ import {
   waitlistToggled,
 } from '../../store/compete.slice';
 
-type Tab = 'contests' | 'hackathons' | 'results';
+type Tab = 'contests' | 'hackathons' | 'results' | 'teams';
 
 /**
  * Compete tab (prototype `compete`): Contests (live + open for registration),
- * Hackathons (IST + outside claims), My results. Programs is a separate flow.
+ * Hackathons (IST + outside claims), My results, Teams (invitations,
+ * my teams, create a team). Programs is a separate flow.
  */
 export function CompeteScreen() {
   const styles = useStyles();
@@ -57,11 +60,16 @@ export function CompeteScreen() {
   const navigation = useNavigation();
   const devScroll = useDevScroll();
   const q = useAsyncData(competeApi.getOverview, []);
+  const teams = useTeams();
   const [tab, setTab] = useState<Tab>('contests');
   const [registering, setRegistering] = useState<Contest | null>(null);
   const [outsideOpen, setOutsideOpen] = useState(false);
 
   const data = q.data;
+  const refresh = () => {
+    q.refresh();
+    teams.refresh();
+  };
 
   return (
     <Screen
@@ -76,10 +84,12 @@ export function CompeteScreen() {
         {...devScroll}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
+        // also for its sheets: else the first tap there only shuts the keyboard
+        keyboardShouldPersistTaps="handled"
         refreshControl={
           <RefreshControl
-            refreshing={q.refreshing}
-            onRefresh={q.refresh}
+            refreshing={q.refreshing || teams.pulling}
+            onRefresh={refresh}
             tintColor={colors.primary}
             colors={[colors.primary]}
           />
@@ -96,15 +106,26 @@ export function CompeteScreen() {
               { key: 'contests', label: 'Contests' },
               { key: 'hackathons', label: 'Hackathons' },
               { key: 'results', label: 'My results' },
+              {
+                key: 'teams',
+                label: 'Teams',
+                count: teams.data?.invites.length,
+              },
             ]}
             active={tab}
             onChange={setTab}
-            fill
+            fill="content"
             testID="compete.tabs"
           />
         </View>
 
-        {q.loading ? (
+        {tab === 'teams' ? (
+          <TeamsTab
+            teams={teams}
+            contests={data?.teamContests ?? []}
+            contextTitles={data?.contextTitles ?? {}}
+          />
+        ) : q.loading ? (
           <LoadingCards />
         ) : q.failed || !data ? (
           <Card>

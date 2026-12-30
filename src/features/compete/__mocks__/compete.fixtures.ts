@@ -82,6 +82,8 @@ export function buildOverview(): CompeteOverview {
         status: 'Final · added to Passport',
       },
     ],
+    teamContests: [],
+    contextTitles: {},
   };
 }
 

@@ -32,6 +32,7 @@ export * from './ProgressBar';
 export * from './ScreenHeader';
 export * from './SectionHeader';
 export * from './SegmentedControl';
+export * from './SelectField';
 export * from './PageTabs';
 export * from './Sheet';
 export * from './Skeleton';

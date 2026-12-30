@@ -2,7 +2,6 @@ import { sample } from '@services/api/quest/__samples__';
 import type { TodaySourcesDto } from '../today.dto';
 import {
   ago,
-  levelName,
   planSummary,
   toContinue,
   toTodayDashboard,
@@ -11,7 +10,8 @@ import {
 const sources = (over: Partial<TodaySourcesDto> = {}): TodaySourcesDto => ({
   home: sample('home'),
   me: sample('me'),
-  skills: sample('mastery').skills,
+  paths: sample('lpPaths'),
+  currentLevel: sample('lpDashboard').currentSubject,
   mentor: sample('mentor'),
   assessments: sample('assessments').items,
   submissions: sample('submissions').items,
@@ -94,10 +94,39 @@ describe('toTodayDashboard (real /quest/home sample)', () => {
     });
   });
 
-  it('maps skills with server level labels and the next step', () => {
-    const dsa = d.skills.find(s => s.id === '2')!;
-    expect(dsa).toMatchObject({ level: 0, goal: 2, levelName: null });
-    expect(dsa.next).toBe('Solve 4 L1 practice problems');
+  it('shows the Learn skills: the current one first, 4 at most', () => {
+    expect(d.skills).toEqual([
+      {
+        id: '1',
+        name: 'Year 1 Programming Path',
+        levelsDone: 0,
+        levels: 3,
+        progress: 0,
+        started: true,
+        done: false,
+        now: 'Python Foundations (3 of 6 exercises)',
+      },
+    ]);
+    const [first] = sample('lpPaths').paths;
+    const many = toTodayDashboard(
+      sources({
+        paths: {
+          paths: [5, 6, 7, 8, 1].map(id => ({
+            ...first,
+            id,
+            completedSubjects: id === 5 ? 3 : 0,
+          })),
+        },
+      }),
+    ).skills;
+    expect(many.map(x => x.id)).toEqual(['1', '5', '6', '7']);
+    expect(many.map(x => x.done)).toEqual([false, true, false, false]);
+    expect(many[1].now).toBeNull();
+  });
+
+  it('has no skills when Learn cannot load', () => {
+    const none = toTodayDashboard(sources({ paths: null, currentLevel: null }));
+    expect(none.skills).toEqual([]);
   });
 
   it('lists the live contest first, then by date', () => {
@@ -107,6 +136,15 @@ describe('toTodayDashboard (real /quest/home sample)', () => {
       dateLabel: 'LIVE',
       action: { target: { kind: 'contestRoom', contestId: '2' } },
     });
+  });
+
+  it('leaves the length out for an assessment with no time limit', () => {
+    const base = sample('assessments').items[2];
+    const e = toTodayDashboard(
+      sources({ assessments: [{ ...base, duration_minutes: null }] }),
+    );
+    expect(JSON.stringify(e)).toContain('Open now · closes 11:00 PM');
+    expect(JSON.stringify(e)).not.toContain('null min');
   });
 
   it('keeps the first 5 events like the web, upcoming assessments included', () => {
@@ -156,12 +194,10 @@ describe('helpers', () => {
     expect(toContinue([])).toBeNull();
   });
 
-  it('formats ago and level names', () => {
+  it('formats ago', () => {
     const now = Date.parse('2026-12-14T10:00:00Z');
     expect(ago('2026-12-14T09:59:50Z', now)).toBe('just now');
     expect(ago('2026-12-14T09:30:00Z', now)).toBe('30 min ago');
     expect(ago('2026-12-12T10:00:00Z', now)).toBe('2 days ago');
-    expect(levelName(2)).toBe('Practitioner');
-    expect(levelName(0)).toBeNull();
   });
 });

@@ -33,22 +33,22 @@ Suites are added as each module is built (see [docs/IST_QUEST_MODULES.md](../doc
 | [TODAY-01-dashboard](today/TODAY-01-dashboard.json) | Today | Plan, streak, weekly goal, skills, coming up, mentor note. | |
 | [TODAY-02-tick-plan-step](today/TODAY-02-tick-plan-step.json) | Today | Tick and untick a plan step; summary updates. | |
 | [TODAY-03-streak-info](today/TODAY-03-streak-info.json) | Today | Streak rule from the card and the header pill. | |
-| [TODAY-04-skill-opens-learn](today/TODAY-04-skill-opens-learn.json) | Today | Goals button and skill cards open Learn. | |
+| [TODAY-04-skill-opens-learn](today/TODAY-04-skill-opens-learn.json) | Today | My skills button and skill cards open Learn. | |
 | [TODAY-05-mentor-note](today/TODAY-05-mentor-note.json) | Today | Mark as read; Reply opens My mentor. | |
 | [TODAY-06-pull-to-refresh](today/TODAY-06-pull-to-refresh.json) | Today | Pull to refresh reloads without an error. | |
 | [ACC-01-profile](account/ACC-01-profile.json) | Account | My Profile shows personal and academic details. | |
 | [ACC-02-lms-links](account/ACC-02-lms-links.json) | Account | Fees, password and help open the IST LMS. | |
 | [ACC-03-logout-cancel](account/ACC-03-logout-cancel.json) | Account | Cancelling Log out keeps the session. | |
-| [LEARN-01-skill-tabs](learn/LEARN-01-skill-tabs.json) | Learn | Learn shows Python, DSA, Java and SQL tabs and switching updates the level view. Runs on mock data. | |
-| [LEARN-02-level-stepper](learn/LEARN-02-level-stepper.json) | Learn | Tapping verified, current and future levels changes the next step card. Runs on mock data. | |
-| [LEARN-03-topics-and-gates](learn/LEARN-03-topics-and-gates.json) | Learn | Topics show progress and the 4 steps to reach the next level. Runs on mock data. | |
-| [LEARN-04-start-practising](learn/LEARN-04-start-practising.json) | Learn | The next step button opens the practice problem. Runs on mock data. | |
-| [LEARN-05-diagnostic-flow](learn/LEARN-05-diagnostic-flow.json) | Learn | The 10 question diagnostic keeps answers and moves back and forward. Runs on mock data. | |
-| [LEARN-06-diagnostic-result](learn/LEARN-06-diagnostic-result.json) | Learn | Finishing the diagnostic shows scores, areas to improve and suggested levels. Runs on mock data. | |
+| [LEARN-01-skill-tabs](learn/LEARN-01-skill-tabs.json) | Learn | Learn shows the student's skills with levels done, and the open skill's level path. Runs on mock data. | |
+| [LEARN-02-level-stepper](learn/LEARN-02-level-stepper.json) | Learn | Tapping a locked level says what opens it. Runs on mock data. | |
+| [LEARN-03-level-exercises](learn/LEARN-03-level-exercises.json) | Learn | The open level shows progress and its exercises by difficulty. Runs on mock data. | |
+| [LEARN-04-next-exercise](learn/LEARN-04-next-exercise.json) | Learn | The next step button opens the exercise. Runs on mock data. | |
+| [LEARN-05-learn-xp](learn/LEARN-05-learn-xp.json) | Learn | Learn XP shows the rank, leaderboard and XP history. Runs on mock data. | |
 | [PRAC-01-for-you](practice/PRAC-01-for-you.json) | Practice | Suggested problems with reasons and the 'Pick up where you stopped' list. | |
-| [PRAC-02-search-filter](practice/PRAC-02-search-filter.json) | Practice | Search, level and skill chips, empty result and 'Clear filters'. | |
+| [PRAC-02-search-filter](practice/PRAC-02-search-filter.json) | Practice | Search, level chips, sort dropdown, empty result and 'Clear filters'. | |
 | [PRAC-03-bookmarks](practice/PRAC-03-bookmarks.json) | Practice | Bookmark a problem, see it under Saved, remove it, and see the empty state. | |
 | [PRAC-04-daily-quests](practice/PRAC-04-daily-quests.json) | Practice | Streak month calendar, stats and quest cards open Code Lab in quest mode. | |
+| [PRAC-05-topics-assignments-submissions](practice/PRAC-05-topics-assignments-submissions.json) | Practice | The three tabs load, and a topic, an assignment and a submission open. | |
 | [LAB-01-problem-and-hints](codelab/LAB-01-problem-and-hints.json) | Code Lab | Question cards, examples, limits and the hint unlock rules. | |
 | [LAB-02-run-and-submit](codelab/LAB-02-run-and-submit.json) | Code Lab | Run the starter on examples, a failed submit, load the demo solution and get accepted. | |
 | [LAB-03-input-language-menu](codelab/LAB-03-input-language-menu.json) | Code Lab | Custom input run, switching language, My submissions and Start over. | |
@@ -70,6 +70,7 @@ Suites are added as each module is built (see [docs/IST_QUEST_MODULES.md](../doc
 | [COMP-08-hackathon-referral](compete/COMP-08-hackathon-referral.json) | Compete | Ask a programme to look at the project. | |
 | [COMP-09-results-and-appeal](compete/COMP-09-results-and-appeal.json) | Compete | Provisional result problem by problem; raise an appeal. | |
 | [COMP-10-final-result-and-programs](compete/COMP-10-final-result-and-programs.json) | Compete | A final result has no appeal; Programs card opens Programs. | |
+| [COMP-11-teams-tab](compete/COMP-11-teams-tab.json) | Compete | Teams tab: create a practice team, then leave it. | |
 | [PRGM-01-explore-programs](programs/PRGM-01-explore-programs.json) | Programs | Program cards, tags, filters and How it works on Programs. | |
 | [PRGM-02-details-and-faq](programs/PRGM-02-details-and-faq.json) | Programs | Details dialog content and the FAQ accordion. | |
 | [PRGM-03-apply](programs/PRGM-03-apply.json) | Programs | Apply flow shows a sent confirmation and the card becomes Applied. | |
@@ -81,7 +82,7 @@ Suites are added as each module is built (see [docs/IST_QUEST_MODULES.md](../doc
 | [MENT-03-thread-reply](mentor/MENT-03-thread-reply.json) | Mentor | Reply on a task, submit it for review, reopen a solved question. | |
 | [MENT-04-notifications](mentor/MENT-04-notifications.json) | Mentor | Notifications list, unread dots, open and mark all read. | |
 | [PROG-01-overview](progress/PROG-01-overview.json) | Progress | Stats, activity heatmap and verified achievements show on Progress. | |
-| [PROG-02-passport-tab](progress/PROG-02-passport-tab.json) | Progress | Verified skills, contributions, contest results and skills to work on. | |
+| [PROG-02-passport-tab](progress/PROG-02-passport-tab.json) | Progress | Learn skills, contributions and contest results. | |
 | [PROG-03-badges](progress/PROG-03-badges.json) | Progress | Earned and locked badges with progress. | |
 | [PROG-04-leaderboard-privacy](progress/PROG-04-leaderboard-privacy.json) | Progress | Scope chips, alias and hide-me choices. | |
 | [PROG-05-xp-history](progress/PROG-05-xp-history.json) | Progress | Daily caps, how XP works, rewards and the XP ledger with a correction. | |

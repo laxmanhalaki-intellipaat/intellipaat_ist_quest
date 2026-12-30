@@ -25,7 +25,13 @@ import { DocumentViewerScreen, WebPageScreen } from '@features/documents';
 import { ExerciseScreen } from '@features/learnPath';
 import { MentorScreen, MentorThreadScreen } from '@features/mentor';
 import { NotificationsScreen } from '@features/notifications';
-import { AssignmentScreen, QuestScreen } from '@features/practice';
+import {
+  AssignmentScreen,
+  QuestScreen,
+  SubmissionScreen,
+  TopicScreen,
+  TopicSetScreen,
+} from '@features/practice';
 import {
   AccountScreen,
   ProfileScreen,
@@ -37,7 +43,6 @@ import {
   ProgramTaskScreen,
 } from '@features/programs';
 import { AchievementScreen, PassportScreen } from '@features/progress';
-import { DiagnosticScreen } from '@features/skills';
 import { useAppSelector } from '@store/hooks';
 import { MainTabNavigator } from './MainTabNavigator';
 import type { RootStackParamList } from './types';
@@ -88,7 +93,6 @@ export function RootNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Main" component={MainTabNavigator} />
-      <Stack.Screen name="Diagnostic" component={DiagnosticScreen} />
       <Stack.Screen
         name="CodeLab"
         component={CodeLabScreen}
@@ -97,6 +101,9 @@ export function RootNavigator() {
       />
       <Stack.Screen name="Quest" component={QuestScreen} />
       <Stack.Screen name="Assignment" component={AssignmentScreen} />
+      <Stack.Screen name="Topic" component={TopicScreen} />
+      <Stack.Screen name="TopicSet" component={TopicSetScreen} />
+      <Stack.Screen name="Submission" component={SubmissionScreen} />
       <Stack.Screen name="ContestRoom" component={ContestRoomScreen} />
       <Stack.Screen name="ContestResults" component={ContestResultsScreen} />
       <Stack.Screen name="Hackathon" component={HackathonScreen} />

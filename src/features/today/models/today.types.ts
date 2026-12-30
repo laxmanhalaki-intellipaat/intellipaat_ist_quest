@@ -50,16 +50,19 @@ export type WeeklyGoal = { done: number; target: number; note: string };
 
 export type ContinueItem = { problemId: ID; title: string; subtitle: string };
 
+/** One of the student's Learn skills. */
 export type SkillSummary = {
   id: ID;
   name: string;
-  /** verified level 0 – 6 */
-  level: number;
-  /** semester goal level */
-  goal: number;
-  /** "Practitioner" — the verified level's name */
-  levelName: string | null;
-  next: string;
+  levelsDone: number;
+  levels: number;
+  /** 0 – 1 */
+  progress: number;
+  started: boolean;
+  /** every level is done */
+  done: boolean;
+  /** "Python Foundations (3 of 6 exercises)": only the skill being worked on */
+  now: string | null;
 };
 
 export type ComingUpItem = {

@@ -1,0 +1,24 @@
+{
+  "id": 1,
+  "title": "Python",
+  "description": "Practise the basics of Python.",
+  "sets_total": 2,
+  "problems_total": 4,
+  "solved": 2,
+  "sets": [
+    {
+      "id": 1,
+      "title": "First steps",
+      "description": "Loops, strings and lists.",
+      "problems_total": 2,
+      "solved": 2
+    },
+    {
+      "id": 2,
+      "title": "Search and count",
+      "description": null,
+      "problems_total": 2,
+      "solved": 0
+    }
+  ]
+}
