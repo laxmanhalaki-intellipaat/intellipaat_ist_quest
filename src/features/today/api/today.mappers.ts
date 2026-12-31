@@ -61,7 +61,7 @@ export function toPlan(src: TodaySourcesDto, now: number): PlanStep[] {
     action: { label: 'Start', target: { kind: 'practice' } },
   });
 
-  const quests = home.mini_quests
+  const quests = (home.mini_quests ?? [])
     .filter(
       q => q.window === 'open' && !['missed', 'expired'].includes(q.state),
     )
@@ -92,7 +92,7 @@ export function toPlan(src: TodaySourcesDto, now: number): PlanStep[] {
     });
   }
 
-  for (const a of home.assignments.slice(0, 3)) {
+  for (const a of (home.assignments ?? []).slice(0, 3)) {
     const due = a.progress?.extended_due_at ?? a.due_at;
     plan.push({
       id: `assignment-${a.id}`,
@@ -256,7 +256,7 @@ export function toComingUp(src: TodaySourcesDto, now: number): ComingUpItem[] {
     const item = contestItem(c, now);
     if (item) items.push({ at: item.live ? 0 : ms(c.starts_at), item });
   });
-  src.home.assignments
+  (src.home.assignments ?? [])
     .filter(a => a.progress.status !== 'completed')
     .forEach(a => {
       const dueIso = a.progress.extended_due_at ?? a.due_at;

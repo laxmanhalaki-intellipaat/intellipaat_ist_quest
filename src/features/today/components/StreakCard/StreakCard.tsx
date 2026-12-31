@@ -14,6 +14,7 @@ export const STREAK_RULE =
 export function StreakCard({ streak }: { streak: Streak }) {
   const styles = useStyles();
   const { colors } = useTheme();
+  const todayCounts = streak.week[streak.todayIndex];
   return (
     <Card testID="today.streak">
       <Text variant="stat" testID="today.streak.days">
@@ -37,14 +38,14 @@ export function StreakCard({ streak }: { streak: Streak }) {
       <View style={styles.dots}>
         {DAYS.map((d, i) => {
           const today = i === streak.todayIndex;
-          const kept = streak.week[i] && !today;
+          const kept = streak.week[i];
           return (
             <View key={i} style={styles.day}>
               <View
                 style={[
                   styles.dot,
                   kept && styles.dotKept,
-                  today && styles.dotToday,
+                  today && !kept && styles.dotToday,
                 ]}
               >
                 {today || kept ? (
@@ -63,10 +64,16 @@ export function StreakCard({ streak }: { streak: Streak }) {
       </View>
 
       <View style={styles.help}>
-        <Text variant="body" style={styles.flex}>
-          Solve 1 problem before{' '}
-          <Text variant="bodyStrong">{streak.deadline}</Text> to make it{' '}
-          {streak.days + 1}.
+        <Text variant="body" style={styles.flex} testID="today.streak.help">
+          {todayCounts ? (
+            'Today already counts. Nice work.'
+          ) : (
+            <>
+              Solve 1 problem before{' '}
+              <Text variant="bodyStrong">{streak.deadline}</Text> to make it{' '}
+              {streak.days + 1}.
+            </>
+          )}
         </Text>
       </View>
     </Card>

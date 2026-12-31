@@ -18,6 +18,19 @@ const sources = (over: Partial<TodaySourcesDto> = {}): TodaySourcesDto => ({
   ...over,
 });
 
+describe('toTodayDashboard without assignments and mini quests', () => {
+  it('still builds the day when the server leaves both lists out', () => {
+    const { assignments, mini_quests, ...home } = sample('home');
+    expect(assignments).toBeTruthy();
+    expect(mini_quests).toBeTruthy();
+    const d = toTodayDashboard(sources({ home, assessments: [] }));
+    expect(d.plan.map(s => s.id)).toEqual(['streak']);
+    expect(d.streak.days).toBe(4);
+    expect(d.comingUp.length).toBeGreaterThan(0);
+    expect(d.comingUp.every(c => c.id.startsWith('contest-'))).toBe(true);
+  });
+});
+
 describe('toTodayDashboard (real /quest/home sample)', () => {
   const d = toTodayDashboard(sources());
 

@@ -1,0 +1,1 @@
+export { ZoomablePdf } from './ZoomablePdf';

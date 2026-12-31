@@ -1,4 +1,4 @@
-import { ApiError } from '@services/api';
+import { ApiError, errorCode } from '@services/api';
 import {
   parseServerDate,
   lpApi,
@@ -49,6 +49,17 @@ async function allProblems(
   return items;
 }
 
+/**
+ * GET /quest/mini-quests, or null when the server has no such route (seen
+ * 31 Dec 2026). Any other failure still throws, so saved quests aren't lost to
+ * a network error.
+ */
+const miniQuestsIfAny = () =>
+  questApi.miniQuests().catch(e => {
+    if (errorCode(e) === 'rest_no_route') return null;
+    throw e;
+  });
+
 export const practiceApi = {
   /**
    * GET /quest/problems + /quest/mini-quests + /quest/streak + /quest/home
@@ -57,16 +68,17 @@ export const practiceApi = {
   async getOverview(): Promise<PracticeOverview> {
     const [problems, mini, streak, home] = await Promise.all([
       allProblems(),
-      questApi.miniQuests(),
+      miniQuestsIfAny(),
       questApi.streak(),
       questApi.home().catch(() => null),
     ]);
     return toPracticeOverview({
       problems,
-      miniQuests: mini.items,
+      miniQuests: mini?.items ?? [],
       streak,
       assignments: home?.assignments ?? [],
-      now: parseServerDate(mini.server_time) ?? Date.now(),
+      now:
+        parseServerDate(mini?.server_time ?? home?.server_time) ?? Date.now(),
     });
   },
   /** GET /lp/paths: the Skill filter's options (the web lists the same paths) */

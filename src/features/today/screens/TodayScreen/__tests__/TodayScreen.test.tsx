@@ -1,6 +1,7 @@
 import React from 'react';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { http, HttpResponse } from 'msw';
+import { sample } from '@services/api/quest/__samples__';
 import { resetQuestMock } from '@services/api/quest/questMock';
 import { server } from '@test/msw/server';
 import { renderWithProviders } from '@test/renderWithProviders';
@@ -33,6 +34,28 @@ describe('TodayScreen', () => {
     );
     expect(screen.getByText('December Long Challenge')).toBeTruthy();
     expect(screen.getByTestId('today.mentorNote')).toBeTruthy();
+  });
+
+  it('asks for a problem only while today does not count yet', async () => {
+    const { unmount } = await renderWithProviders(<TodayScreen />);
+    expect(await screen.findByTestId('today.streak.help')).toHaveTextContent(
+      'Solve 1 problem before 11:59 PM to make it 5.',
+    );
+    await unmount();
+
+    const home = sample('home');
+    server.use(
+      http.get('*/quest/home', () =>
+        HttpResponse.json({
+          ...home,
+          streak: { ...home.streak, qualified_today: true },
+        }),
+      ),
+    );
+    await renderWithProviders(<TodayScreen />);
+    expect(await screen.findByTestId('today.streak.help')).toHaveTextContent(
+      'Today already counts. Nice work.',
+    );
   });
 
   it('ticking a step updates the summary', async () => {

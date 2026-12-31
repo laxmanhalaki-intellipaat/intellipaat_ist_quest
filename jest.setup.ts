@@ -8,9 +8,14 @@ configureIstAuth({
   onAuthFailure: () => {},
 });
 
-// Bottom sheet is the only Reanimated consumer so far. Its official mock keeps
-// Reanimated 4 / worklets native runtime out of Jest. If a test needs real
-// Reanimated later, add `jest.mock('react-native-worklets', …)` per test file.
+// Reanimated 4 / worklets need a native runtime: their official mocks run
+// animations straight to the end value.
+jest.mock('react-native-worklets', () =>
+  require('react-native-worklets/lib/module/mock'),
+);
+jest.mock('react-native-reanimated', () =>
+  require('react-native-reanimated/mock'),
+);
 jest.mock('@gorhom/bottom-sheet', () => require('@gorhom/bottom-sheet/mock'));
 jest.mock('react-native-bootsplash', () => ({
   __esModule: true,
@@ -78,4 +83,3 @@ jest.mock('react-native-webview', () => {
   );
   return { __esModule: true, WebView: MockWebView, default: MockWebView };
 });
-

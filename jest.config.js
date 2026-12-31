@@ -1,5 +1,6 @@
 module.exports = {
   preset: '@react-native/jest-preset',
+  resolver: './jest.resolver.js',
   setupFiles: [
     './node_modules/react-native-gesture-handler/jestSetup.js',
     // components render without GestureHandlerRootView in isolated tests

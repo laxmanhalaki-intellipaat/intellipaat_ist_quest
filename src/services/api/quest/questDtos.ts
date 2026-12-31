@@ -212,8 +212,10 @@ export type QuestStreakDto = {
 export type QuestHomeDto = {
   metrics: QuestMetricsDto;
   streak: QuestStreakDto;
-  assignments: QuestAssignmentDto[];
-  mini_quests: QuestMiniQuestDto[];
+  /** not sent when the server has no assignments module (seen 31 Dec 2026) */
+  assignments?: QuestAssignmentDto[];
+  /** not sent when the server has no mini quests module (seen 31 Dec 2026) */
+  mini_quests?: QuestMiniQuestDto[];
   contests: QuestContestDto[];
   is_icpc: boolean;
   /** problems first solved this ISO week; null when staff set the goal to 0 */

@@ -53,6 +53,35 @@ describe('PracticeScreen', () => {
     expect(screen.queryByTestId('practice.for')).toBeNull();
   });
 
+  it('loads without daily quests when the server has no such route', async () => {
+    server.use(
+      http.get('*/quest/mini-quests', () =>
+        HttpResponse.json(
+          { code: 'rest_no_route', message: 'No route', data: { status: 404 } },
+          { status: 404 },
+        ),
+      ),
+    );
+    await renderWithProviders(<PracticeScreen />);
+    expect(await screen.findByText('Something new to try')).toBeTruthy();
+    expect(screen.queryByText("Counts for today's quest")).toBeNull();
+    await fireEvent.press(screen.getByTestId('practice.tabs.all'));
+    expect(screen.getAllByTestId(/^practice\.problem\./)).toHaveLength(5);
+  });
+
+  it('still shows an error when daily quests fail for another reason', async () => {
+    server.use(
+      http.get('*/quest/mini-quests', () =>
+        HttpResponse.json(
+          { code: 'x', message: 'down', data: { status: 500 } },
+          { status: 500 },
+        ),
+      ),
+    );
+    await renderWithProviders(<PracticeScreen />);
+    expect(await screen.findByTestId('practice.error')).toBeTruthy();
+  });
+
   it('opens on the tab the link asks for, again after switching tabs', async () => {
     mockRoute.params = { tab: 'all' };
     const { rerender } = await renderWithProviders(<PracticeScreen />);

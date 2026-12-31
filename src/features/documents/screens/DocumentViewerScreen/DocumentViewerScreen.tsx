@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   useNavigation,
   useRoute,
   type RouteProp,
 } from '@react-navigation/native';
-import { ExternalLink } from 'lucide-react-native';
-import { ActivityIndicator, Image, ScrollView, View } from 'react-native';
-import Pdf from 'react-native-pdf';
+import { ExternalLink, RotateCw } from 'lucide-react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { env } from '@config/env';
 import {
   fileNameOf,
@@ -16,6 +15,10 @@ import {
 import { secureStorage } from '@services/storage/secureStorage';
 import { makeStyles, useTheme } from '@theme';
 import { Button, HeaderBar, IconButton, Screen, Text } from '@ui';
+import { ZoomableImage } from '../../components/ZoomableImage';
+import { ZoomablePdf } from '../../components/ZoomablePdf';
+import { ZoomBar } from '../../components/ZoomBar';
+import type { ZoomHandle } from '../../utils/zoom';
 
 type Params = { url: string; kind: PreviewKind; title?: string };
 type Route = RouteProp<Record<'DocumentViewer', Params>, 'DocumentViewer'>;
@@ -34,8 +37,9 @@ async function headersFor(url: string): Promise<Record<string, string>> {
 }
 
 /**
- * In-app viewer for PDFs and images (opened through openLink). If the file
- * can't be shown, it offers the browser instead.
+ * The app's one viewer for PDFs and images, with zoom. Open files with
+ * openLink(url, { title, mime }) from any feature; don't navigate here directly.
+ * If a file can't be shown, it offers another try or the browser.
  */
 export function DocumentViewerScreen() {
   const styles = useStyles();
@@ -45,6 +49,9 @@ export function DocumentViewerScreen() {
   const [headers, setHeaders] = useState<Record<string, string> | null>(null);
   const [failed, setFailed] = useState(false);
   const [page, setPage] = useState({ at: 1, of: 0 });
+  const [zoom, setZoom] = useState(1);
+  const [ready, setReady] = useState(false);
+  const viewer = useRef<ZoomHandle>(null);
   const isData = url.startsWith('data:');
 
   useEffect(() => {
@@ -59,6 +66,12 @@ export function DocumentViewerScreen() {
     if (await openExternal(url)) navigation.goBack();
   };
 
+  const tryAgain = () => {
+    setZoom(1);
+    setReady(false);
+    setFailed(false);
+  };
+
   let body;
   if (failed) {
     body = (
@@ -69,15 +82,24 @@ export function DocumentViewerScreen() {
         <Text variant="body" color="textSecondary" align="center">
           {isData
             ? 'The file may be damaged.'
-            : 'Open it in your browser instead.'}
+            : 'Check your connection and try again, or open it in your browser.'}
         </Text>
         {!isData ? (
-          <Button
-            label="Open in browser"
-            icon={ExternalLink}
-            onPress={openInBrowser}
-            testID="viewer.openBrowser"
-          />
+          <>
+            <Button
+              label="Try again"
+              icon={RotateCw}
+              onPress={tryAgain}
+              testID="viewer.retry"
+            />
+            <Button
+              label="Open in browser"
+              icon={ExternalLink}
+              variant="outline"
+              onPress={openInBrowser}
+              testID="viewer.openBrowser"
+            />
+          </>
         ) : null}
       </View>
     );
@@ -89,44 +111,46 @@ export function DocumentViewerScreen() {
     );
   } else if (kind === 'pdf') {
     body = (
-      <View style={styles.fill} testID="viewer.pdf">
-        <Pdf
-          source={{ uri: url, cache: true, headers }}
-          trustAllCerts={false}
-          onLoadComplete={pages => setPage({ at: 1, of: pages })}
-          onPageChanged={(at, of) => setPage({ at, of })}
+      <View style={styles.area} testID="viewer.pdf">
+        <ZoomablePdf
+          ref={viewer}
+          url={url}
+          headers={headers}
+          onZoomChange={setZoom}
+          onPageChange={(at, of) => {
+            setPage({ at, of });
+            setReady(true);
+          }}
           onError={() => setFailed(true)}
-          renderActivityIndicator={() => (
-            <ActivityIndicator color={colors.primary} />
-          )}
-          style={styles.pdf}
         />
       </View>
     );
   } else {
     body = (
-      <ScrollView
-        style={styles.fill}
-        contentContainerStyle={styles.imageWrap}
-        maximumZoomScale={4}
-        minimumZoomScale={1}
-        centerContent
-      >
-        <Image
-          source={{ uri: url, headers }}
-          resizeMode="contain"
-          onError={() => setFailed(true)}
-          style={styles.image}
+      <View style={styles.area}>
+        <ZoomableImage
+          ref={viewer}
+          url={url}
+          headers={headers}
           accessibilityLabel={title ?? fileNameOf(url)}
+          onZoomChange={setZoom}
+          onLoad={() => setReady(true)}
+          onError={() => setFailed(true)}
           testID="viewer.image"
         />
-      </ScrollView>
+        {!ready ? (
+          <View style={styles.loading} pointerEvents="none">
+            <ActivityIndicator color={colors.onPrimary} />
+          </View>
+        ) : null}
+      </View>
     );
   }
 
   return (
     <Screen
-      edges={['top', 'bottom']}
+      // the zoom bar adds the bottom inset itself
+      edges={ready && !failed ? ['top'] : ['top', 'bottom']}
       scroll={false}
       contentStyle={styles.screen}
       header={
@@ -148,15 +172,16 @@ export function DocumentViewerScreen() {
         />
       }
       footer={
-        kind === 'pdf' && page.of > 0 && !failed ? (
-          <Text
-            variant="caption"
-            color="textSecondary"
-            align="center"
-            testID="viewer.page"
-          >
-            {`Page ${page.at} of ${page.of}`}
-          </Text>
+        ready && !failed ? (
+          <ZoomBar
+            zoom={zoom}
+            onZoom={to => viewer.current?.zoomTo(to)}
+            pageLabel={
+              kind === 'pdf' && page.of > 0
+                ? `Page ${page.at} of ${page.of}`
+                : undefined
+            }
+          />
         ) : undefined
       }
       testID="viewer.screen"
@@ -168,10 +193,17 @@ export function DocumentViewerScreen() {
 
 const useStyles = makeStyles(t => ({
   screen: { paddingHorizontal: 0, paddingVertical: 0, gap: 0 },
-  fill: { flex: 1 },
-  pdf: { flex: 1, backgroundColor: t.colors.background },
-  imageWrap: { flexGrow: 1, justifyContent: 'center' },
-  image: { width: '100%', aspectRatio: 0.75 },
+  // dark, so a pale file doesn't look like part of the app
+  area: { flex: 1, backgroundColor: t.colors.backdrop },
+  loading: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   center: {
     flex: 1,
     alignItems: 'center',
